@@ -389,3 +389,35 @@
     font-size: 1.15rem;
   }
 }
+
+/* ===== 仙侠主题封面细节（韩立动图封面适配） ===== */
+
+/* 封面图右侧叠加柔和暗色渐变，让动图/静图封面与文字区衔接更自然 */
+#recent-posts > .recent-post-item .post_cover {
+  position: relative;
+}
+#recent-posts > .recent-post-item .post_cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 60%, rgba(25, 32, 58, .22) 100%);
+  pointer-events: none;
+}
+@media (max-width: 768px) {
+  #recent-posts > .recent-post-item .post_cover::after {
+    background: linear-gradient(180deg, transparent 60%, rgba(25, 32, 58, .22) 100%);
+  }
+}
+
+/* GIF 封面保证铺满裁剪不变形 */
+#recent-posts > .recent-post-item .post_cover img.post_bg {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 摘要与标题之间加一条淡色分隔，层次更清晰 */
+#recent-posts > .recent-post-item .recent-post-info .content {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(90, 123, 189, .14);
+}

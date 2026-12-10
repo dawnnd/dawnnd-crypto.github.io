@@ -626,6 +626,423 @@
       </tags>
   </entry>
   <entry>
+    <title>项目学习</title>
+    <url>/2026/11/06/%E9%A1%B9%E7%9B%AE%E5%AD%A6%E4%B9%A0/</url>
+    <content><![CDATA[<h1 id="高并发服务器项目"><a href="#高并发服务器项目" class="headerlink" title="高并发服务器项目"></a>高并发服务器项目</h1><p>这个项目的核心业务是接收浏览器的 GET 请求，将 URL 对应到本地目录或文件，再生成 HTTP 响应。C++ 版本通过固定工作线程与事件循环组织多个连接。学习时先掌握一次请求的完整路径，再理解线程交接、事件回调和缓冲区。</p>
+<p>阅读结论  基础收发与主从 Reactor 骨架已经存在。实际高并发能力还取决于非阻塞读写、分包处理、连接生命周期和压测，不能仅根据项目名称判断。文中的源码节选来自本地工作区，Ubuntu 中运行的副本需要同步修改。</p>
+<h1 id="阅读路线"><a href="#阅读路线" class="headerlink" title="阅读路线"></a><strong>阅读路线</strong></h1><p>一 项目目标与两个版本</p>
+<p>二 程序启动和配置</p>
+<p>三 架构与线程分工</p>
+<p>四 TcpServer 与监听连接</p>
+<p>五 ThreadPool 与 WorkerThread</p>
+<p>六 Channel 与回调</p>
+<p>七 EventLoop 与跨线程任务</p>
+<p>八 Dispatcher 与多路复用</p>
+<p>九 TcpConnection 与连接生命周期</p>
+<p>十 Buffer 与 TCP 字节流</p>
+<p>十一 HttpRequest 与资源处理</p>
+<p>十二 HttpResponse 与响应发送</p>
+<p>十三 一次完整请求的执行过程</p>
+<p>十四 编译运行与问题排查</p>
+<p>十五 当前限制与扩展路线</p>
+<p>附录 源码文件索引与学习练习</p>
+<h1 id="一-项目目标与两个版本"><a href="#一-项目目标与两个版本" class="headerlink" title="一 项目目标与两个版本"></a><strong>一 项目目标与两个版本</strong></h1><p>业务示例  浏览器访问 &#x2F;index.html，服务器读取资源目录内的 index.html 并返回；访问 &#x2F;，当前实现扫描目录并生成列表；请求的文件不存在时走 404 分支。当前没有用户登录、数据库、上传或完整动态路由业务。</p>
+<h2 id="简单-C-版"><a href="#简单-C-版" class="headerlink" title="简单 C 版"></a><strong>简单 C 版</strong></h2><p>simpleHttp 由 main.c、Server.h 和 Server.c 组成。main 处理参数和工作目录，Server.c 集中实现监听、epoll、线程创建、请求解析及文件发送。按事件创建 pthread，理解直接，但线程数量和资源回收较难控制。</p>
+<h2 id="C-Reactor-版"><a href="#C-Reactor-版" class="headerlink" title="C++ Reactor 版"></a><strong>C++ Reactor 版</strong></h2><p>ReactorHttp-Cpp 拆分 TcpServer、EventLoop、Channel、Dispatcher、TcpConnection、Buffer 和 HTTP 类。工作线程固定，每个线程运行自己的 EventLoop，管理多条连接。线程池的工作单位是事件循环，不是从业务任务队列中不断取任务的普通线程池。</p>
+<p>协议边界  当前源码使用普通 socket 收发，没有证书、私钥、SSL_accept 或 TLS 加密层，因此属于 HTTP。目录名字含 https 不会使服务自动具备 HTTPS。</p>
+<h1 id="二-程序启动和配置"><a href="#二-程序启动和配置" class="headerlink" title="二 程序启动和配置"></a><strong>二 程序启动和配置</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;main.cpp  第 6 行起</p>
+<p>int main(int argc, char* argv[])</p>
+<p>{</p>
+<p>  if (argc &lt; 3)</p>
+<p>  {</p>
+<p>​    printf(“.&#x2F;a.out port path\n”);</p>
+<p>​    return -1;</p>
+<p>  }</p>
+<p>  unsigned short port &#x3D; atoi(argv[1]);</p>
+<p>  &#x2F;&#x2F; 切换服务器的工作路径</p>
+<p>  if (chdir(argv[2]) &#x3D;&#x3D; -1)</p>
+<p>  {</p>
+<p>​    perror(“chdir”);</p>
+<p>​    return 1;</p>
+<p>  }</p>
+<p>  &#x2F;&#x2F; 启动服务器</p>
+<p>  TcpServer* server &#x3D; new TcpServer(port, 4);</p>
+<p>  server-&gt;run();</p>
+<p>  return 0;</p>
+<p>}</p>
+<p>入口读取 port 与 path，chdir 设置后续相对路径的基准，再创建四个工作线程的 TcpServer。端口决定连接入口，资源目录决定文件查找位置。chdir 不构成文件访问隔离，仍需要限制 ..&#x2F; 和符号链接等路径行为。</p>
+<p>旧入口将端口固定为 10000、目录固定为 &#x2F;home&#x2F;robin&#x2F;luffy，因此 .&#x2F;reactor_server 8888 .&#x2F;www 也可能被忽略。当前本地入口已改为读取参数，但 Ubuntu 副本必须保存并重新编译后才会生效。</p>
+<p>需要进一步完善  用 strtol 等校验端口范围 1 至 65535，检查线程数，检查所有启动系统调用，失败时终止启动并释放已创建的 fd。</p>
+<h1 id="三-架构与线程分工"><a href="#三-架构与线程分工" class="headerlink" title="三 架构与线程分工"></a><strong>三 架构与线程分工</strong></h1><p>主线程 TcpServer + Main EventLoop———&#x3D;一个主线程+一个包含4个线程的线程池</p>
+<p> │ accept 新连接</p>
+<p> └─ ThreadPool 轮询分配</p>
+<p>​    ├─ WorkerThread 0 → EventLoop 0 → 多条 TcpConnection</p>
+<p>​    ├─ WorkerThread 1 → EventLoop 1 → 多条 TcpConnection</p>
+<p>​    ├─ WorkerThread 2 → EventLoop 2 → 多条 TcpConnection</p>
+<p>​    └─ WorkerThread 3 → EventLoop 3 → 多条 TcpConnection</p>
+<p>主线程负责接入，工作线程负责所属连接的事件处理。一个连接登记到某个子 EventLoop 后，由该循环负责它的监听操作与回调。固定线程减少反复创建线程的成本，但回调中耗时操作仍会拖慢同一循环管理的其他连接。</p>
+<p>对象关系  TcpServer 持有主 EventLoop 和 ThreadPool；ThreadPool 管理 WorkerThread；WorkerThread 创建子 EventLoop；EventLoop 保存 Dispatcher、Channel 映射和任务队列；TcpConnection 组合 Channel、两个 Buffer、HttpRequest 和 HttpResponse。源码主要使用原始指针，组合关系不代表已经具备自动资源回收。</p>
+<h1 id="四-TcpServer-与监听连接"><a href="#四-TcpServer-与监听连接" class="headerlink" title="四 TcpServer 与监听连接"></a><strong>四 TcpServer 与监听连接</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;TcpServer.cpp  第 8 行起</p>
+<p>int TcpServer::acceptConnection(void* arg)</p>
+<p>{</p>
+<p>  TcpServer* server &#x3D; static_cast&lt;TcpServer*&gt;(arg);</p>
+<p>  &#x2F;&#x2F; 和客户端建立连接</p>
+<p>  int cfd &#x3D; accept(server-&gt;m_lfd, NULL, NULL);</p>
+<p>  &#x2F;&#x2F; 从线程池中取出一个子线程的反应堆实例, 去处理这个cfd</p>
+<p>  EventLoop* evLoop &#x3D; server-&gt;m_threadPool-&gt;takeWorkerEventLoop();</p>
+<p>  &#x2F;&#x2F; 将cfd放到 TcpConnection中处理</p>
+<p>  new TcpConnection(cfd, evLoop);</p>
+<p>  return 0;</p>
+<p>}</p>
+<p>TcpServer::TcpServer(unsigned short port, int threadNum)</p>
+<p>acceptConnection 是监听 Channel 的读回调。accept 从监听 socket 获取一个连接 fd，ThreadPool 选择目标 EventLoop，随后 new TcpConnection。这里分配的是连接，并不会在每条 HTTP 请求到来时重新轮询选择线程。</p>
+<h2 id="setListen-的四步"><a href="#setListen-的四步" class="headerlink" title="setListen 的四步"></a><strong>setListen 的四步</strong></h2><p>socket 创建 IPv4 TCP socket；setsockopt 设置 SO_REUSEADDR；bind 将地址和端口关联；listen 开始等待连接。INADDR_ANY 表示本机所有 IPv4 接口。listen 的 128 是待接受连接队列参数，不是最大在线用户数。</p>
+<p>run 启动工作线程池，创建监听 Channel，以 ADD 任务注册到主循环，然后运行主 EventLoop。当前启动日志位于 run 开头，不足以证明 bind 或 listen 成功，需用 ss 检查。accept 返回 -1 时也必须停止创建该次连接对象。</p>
+<h1 id="五-ThreadPool-与-WorkerThread"><a href="#五-ThreadPool-与-WorkerThread" class="headerlink" title="五 ThreadPool 与 WorkerThread"></a><strong>五 ThreadPool 与 WorkerThread</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;WorkerThread.cpp  第 5 行起</p>
+<p>void WorkerThread::running()</p>
+<p>{</p>
+<p>  m_mutex.lock();  &#x2F;&#x2F; 加锁保护m_evLoop的初始化</p>
+<p>  &#x2F;&#x2F; 1. 在从线程中创建EventLoop（从Reactor）</p>
+<p>  m_evLoop &#x3D; new EventLoop(m_name);</p>
+<p>  m_mutex.unlock();</p>
+<p>  &#x2F;&#x2F; 2. 通知主线程：EventLoop已初始化完成</p>
+<p>  m_cond.notify_one();</p>
+<p>   &#x2F;&#x2F; 3. 启动从Reactor的事件循环（阻塞直到EventLoop退出）</p>
+<p>  m_evLoop-&gt;run();</p>
+<p>}</p>
+<p>WorkerThread::WorkerThread(int index)</p>
+<p>running 在工作线程内创建 EventLoop，使 EventLoop 构造时保存的线程 ID 正好是工作线程。条件变量通知主线程初始化完成，然后工作线程进入 run 循环。</p>
+<p>源码位置  ReactorHttp-Cpp&#x2F;WorkerThread.cpp  第 33 行起</p>
+<p>void WorkerThread::run()</p>
+<p>{</p>
+<p>  &#x2F;&#x2F; 1. 创建从线程，绑定running()作为线程入口函数</p>
+<p>  m_thread &#x3D; new thread(&amp;WorkerThread::running, this);</p>
+<p>  &#x2F;&#x2F; 2. 同步等待：主线程阻塞，直到从线程初始化好EventLoop</p>
+<p>  unique_lock<mutex> locker(m_mutex);</p>
+<p>  while (m_evLoop &#x3D;&#x3D; nullptr)</p>
+<p>  {</p>
+<p>​    m_cond.wait(locker);</p>
+<p>  }</p>
+<p>}</p>
+<p>主线程调用 run 后等待 m_evLoop 非空。while 重新检查条件可防止虚假唤醒，互斥锁保护初始化状态。否则主线程可能取得尚未创建的 EventLoop。</p>
+<p>takeWorkerEventLoop 使用轮询索引分配连接。m_index &#x3D; (m_index + 1) % m_threadNum 使索引循环。它不采集忙闲程度；线程数为零时返回主 EventLoop。当前析构仅删除 thread 对象，未实现先停止循环再 join 的完整退出流程。</p>
+<h1 id="六-Channel-与回调"><a href="#六-Channel-与回调" class="headerlink" title="六 Channel 与回调"></a><strong>六 Channel 与回调</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;Channel.h  第 6 行起</p>
+<p>&#x2F;&#x2F; using handleFunc &#x3D; int(<em>)(void</em>);</p>
+<p>&#x2F;&#x2F; 1.定义文件描述符的读写事件 （位掩码形式）</p>
+<p>enum class FDEvent</p>
+<p>{</p>
+<p>  TimeOut &#x3D; 0x01,  &#x2F;&#x2F; 超时事件（二进制 0001）</p>
+<p>  ReadEvent &#x3D; 0x02, &#x2F;&#x2F; 读事件（二进制 0010)</p>
+<p>  WriteEvent &#x3D; 0x04 &#x2F;&#x2F; 写事件（二进制 0100）</p>
+<p>};</p>
+<p>&#x2F;&#x2F; 可调用对象包装器打包的是什么? 1. 函数指针 2. 可调用对象(可以向函数一样使用)</p>
+<p>&#x2F;&#x2F; 最终得到了地址, 但是没有调用</p>
+<p>class Channel</p>
+<p>Channel 保存 fd、事件位掩码、读写与销毁回调，以及 void* 回调参数。std::function 可以包装函数指针或绑定后的可调用对象。将回调保存起来不会立即调用，只有事件分发时才执行。</p>
+<p>Channel(fd, ReadEvent, processRead, processWrite, destroy, this)</p>
+<p>连接 Channel 的 this 指向 TcpConnection，静态回调通过 static_cast 找回对象；监听 Channel 的参数指向 TcpServer；唤醒 Channel 的参数关联 EventLoop。相同事件机制因此可以服务不同类型的对象。</p>
+<p>ReadEvent 和 WriteEvent 使用不同二进制位，允许同时关注多个事件。writeEventEnable 修改关注集合后，还必须让 Dispatcher 同步修改实际监听状态。TimeOut 枚举的存在不代表已经实现定时器。</p>
+<h1 id="七-EventLoop-与跨线程任务"><a href="#七-EventLoop-与跨线程任务" class="headerlink" title="七 EventLoop 与跨线程任务"></a><strong>七 EventLoop 与跨线程任务</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;EventLoop.cpp  第 48 行起</p>
+<p>int EventLoop::run()</p>
+<p>{</p>
+<p>  m_isQuit &#x3D; false;</p>
+<p>  &#x2F;&#x2F; 比较线程ID是否正常</p>
+<p>  if (m_threadID !&#x3D; this_thread::get_id())</p>
+<p>  {</p>
+<p>​    return -1;</p>
+<p>  }</p>
+<p>  &#x2F;&#x2F; 事件循环核心：死循环处理 IO 事件 + 任务队列</p>
+<p>  while (!m_isQuit)</p>
+<p>  {</p>
+<p>​    m_dispatcher-&gt;dispatch();   &#x2F;&#x2F; 超时时长 2s</p>
+<p>​    processTaskQ();  &#x2F;&#x2F; 处理任务队列（增&#x2F;删&#x2F;改 Channel）</p>
+<p>  }</p>
+<p>  return 0;</p>
+<p>}</p>
+<p>int EventLoop::eventActive(int fd, int event)</p>
+<p>{</p>
+<p>  if (fd &lt; 0)</p>
+<p>  {</p>
+<p>​    return -1;</p>
+<p>  }</p>
+<p>run 先核对所属线程，再循环 dispatch 和 processTaskQ。dispatch 等待并分发 IO 事件，processTaskQ 处理 Channel 的 ADD、DELETE 和 MODIFY。事件循环不需要理解 HTML 和文件业务。</p>
+<h2 id="fd-如何找到对应连接"><a href="#fd-如何找到对应连接" class="headerlink" title="fd 如何找到对应连接"></a><strong>fd 如何找到对应连接</strong></h2><p>m_channelMap 保存 fd 到 Channel 的对应关系。Dispatcher 发现 fd 就绪后调用 eventActive，EventLoop 找到 Channel，再执行读写回调。当前使用 map 的下标访问，遇到缺失 fd 可能插入空指针；更稳妥的实现应 find 并检查回调期间对象是否仍有效。</p>
+<h2 id="为什么需要任务队列"><a href="#为什么需要任务队列" class="headerlink" title="为什么需要任务队列"></a><strong>为什么需要任务队列</strong></h2><p>主线程接受连接，却不能随意替工作线程执行监听集合操作。addTask 将任务放入带 mutex 的队列；若来自所属线程就直接处理，否则通过 socketpair 唤醒所属线程。这样设计希望把监听变更集中在对应线程。</p>
+<p>主线程：入队 ADD Channel → 写 socketpair[0]</p>
+<p>工作线程：socketpair[1] 可读 → 消费通知 → 执行任务</p>
+<p>队列存储真实任务，socketpair 是通知通道。当前 processTaskQ 在锁外检查 empty，存在同步问题；应在同一锁保护下检查与取出，或一次交换任务队列，再在锁外执行。唤醒通道还应处理写满、错误及关闭。</p>
+<p>同线程 addTask 会立即执行，因此 DELETE 可能在回调尚未返回时销毁对象。这要求回调返回前不再访问已释放的连接或 Channel；更易管理的方式是将销毁延迟到本轮分发结束。</p>
+<h1 id="八-Dispatcher-与多路复用"><a href="#八-Dispatcher-与多路复用" class="headerlink" title="八 Dispatcher 与多路复用"></a><strong>八 Dispatcher 与多路复用</strong></h1><p>Dispatcher 定义 add、remove、modify、dispatch 接口。SelectDispatcher、PollDispatcher、EpollDispatcher 实现不同底层机制，EventLoop 通过统一接口调用。这是基类多态对底层策略的隔离。</p>
+<p>源码位置  ReactorHttp-Cpp&#x2F;EventLoop.cpp  第 21 行起</p>
+<p>  m_dispatcher &#x3D; new SelectDispatcher(this);</p>
+<p>  &#x2F;&#x2F; map</p>
+<p>  m_channelMap.clear();</p>
+<p>  int ret &#x3D; socketpair(AF_UNIX, SOCK_STREAM, 0, m_socketPair);</p>
+<p>  if (ret &#x3D;&#x3D; -1)</p>
+<p>本地代码当前选择 SelectDispatcher。实现了 EpollDispatcher 不等于正在使用它。完成基本正确性验证后，可改为 new EpollDispatcher(this)，再单独验证该后端的增删改与异常事件。</p>
+<p>select 复制 fd_set 后等待，再遍历集合找就绪 fd，受 FD_SETSIZE 限制；poll 使用数组并扫描；epoll 预登记 fd，等待时获得就绪事件列表。没有哪一个调用能替代非阻塞读写与合理回调设计。</p>
+<p>已知实现问题  SelectDispatcher::modify 先 setFdSet 后 clearFdSet，可能清除本应监听的事件；应根据新事件掩码分别设置或清除读写位。EpollDispatcher 目前对 EPOLLERR 和 EPOLLHUP 仅 continue，未完成连接清理。</p>
+<h1 id="九-TcpConnection-与连接生命周期"><a href="#九-TcpConnection-与连接生命周期" class="headerlink" title="九 TcpConnection 与连接生命周期"></a><strong>九 TcpConnection 与连接生命周期</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;TcpConnection.cpp  第 80 行起</p>
+<p>TcpConnection::TcpConnection(int fd, EventLoop* evloop)</p>
+<p>{</p>
+<p>  m_evLoop &#x3D; evloop;</p>
+<p>  &#x2F;&#x2F; 初始化读写缓冲区（10240 字节 &#x3D; 10KB）</p>
+<p>  m_readBuf &#x3D; new Buffer(10240);</p>
+<p>  m_writeBuf &#x3D; new Buffer(10240);</p>
+<p>  &#x2F;&#x2F; 初始化 HTTP 解析&#x2F;响应组件</p>
+<p>  m_request &#x3D; new HttpRequest;</p>
+<p>  m_response &#x3D; new HttpResponse;</p>
+<p>  m_name &#x3D; “Connection-“ + to_string(fd);</p>
+<p>  &#x2F;&#x2F; 创建 Channel：监听读事件，绑定三个回调，参数为 this</p>
+<p>  m_channel &#x3D; new Channel(fd, FDEvent::ReadEvent, processRead, processWrite, destroy, this);</p>
+<p>  &#x2F;&#x2F; 将 Channel 添加到 EventLoop 的任务队列（注册 fd 到 IO 多路复用）</p>
+<p>  evloop-&gt;addTask(m_channel, ElemType::ADD);</p>
+<p>}</p>
+<p>TcpConnection::~TcpConnection()</p>
+<p>{</p>
+<p>每个连接创建读 Buffer、写 Buffer、HttpRequest、HttpResponse 和 Channel，然后登记到所属循环。连接对象使状态跨事件保存，替代简单 C 版中的临时数组。</p>
+<h2 id="默认读回调"><a href="#默认读回调" class="headerlink" title="默认读回调"></a><strong>默认读回调</strong></h2><p>processRead 先 socketRead，读取成功后调用 parseHttpRequest；读取结束或出错则安排删除。MSG_SEND_AUTO 在本地头文件中默认未开启，所以默认在请求解析过程中直接发送响应，并在读回调结尾发起删除。当前不是完整长连接实现。</p>
+<h2 id="可选写事件发送"><a href="#可选写事件发送" class="headerlink" title="可选写事件发送"></a><strong>可选写事件发送</strong></h2><p>启用 MSG_SEND_AUTO 后，解析路径把数据累积到写 Buffer，processWrite 调用 sendData，写完取消写事件并删除连接。开启宏仍需处理请求尚未完整、发送错误、写回调空转和后端 modify 等问题，不宜把宏切换视作完成异步 IO。</p>
+<h2 id="销毁路径"><a href="#销毁路径" class="headerlink" title="销毁路径"></a><strong>销毁路径</strong></h2><p>DELETE task → Dispatcher::remove → destroyCallback → delete TcpConnection → freeChannel → close(fd)</p>
+<p>当前析构函数只有读写缓冲区都为空才释放对象与 Channel，可能导致异常请求或未发送数据时泄漏。资源清理不应依赖缓冲区为空；发送完成条件应在状态管理层决定，最终销毁则应无条件清理已持有资源。还需避免重复删除、失效队列任务和 fd 复用引起的误操作。</p>
+<h1 id="十-Buffer-与-TCP-字节流"><a href="#十-Buffer-与-TCP-字节流" class="headerlink" title="十 Buffer 与 TCP 字节流"></a><strong>十 Buffer 与 TCP 字节流</strong></h1><p>| 已消费区域 | 尚未消费的数据 | 空闲区域 |</p>
+<p>readableSize 等于 writePos 减 readPos，writeableSize 等于 capacity 减 writePos。追加数据推进写位置，解析或发送成功推进读位置。空间不足时先尝试移动有效数据复用前部空间，再扩容。重叠移动应使用 memmove。</p>
+<p>源码位置  ReactorHttp-Cpp&#x2F;Buffer.cpp  第 86 行起</p>
+<p>int Buffer::socketRead(int fd)</p>
+<p>{</p>
+<p>  &#x2F;&#x2F; read&#x2F;recv&#x2F;readv</p>
+<p>  struct iovec vec[2];</p>
+<p>  &#x2F;&#x2F; 初始化数组元素</p>
+<p>  int writeable &#x3D; writeableSize();</p>
+<p>  vec[0].iov_base &#x3D; m_data + m_writePos;</p>
+<p>  vec[0].iov_len &#x3D; writeable;</p>
+<p>  char* tmpbuf &#x3D; (char*)malloc(40960);</p>
+<p>  vec[1].iov_base &#x3D; tmpbuf;</p>
+<p>  vec[1].iov_len &#x3D; 40960;</p>
+<p>  int result &#x3D; readv(fd, vec, 2);</p>
+<p>  if (result &#x3D;&#x3D; -1)</p>
+<p>  {</p>
+<p>​    free(tmpbuf);</p>
+<p>​    return -1;</p>
+<p>  }</p>
+<p>  else if (result &lt;&#x3D; writeable)</p>
+<p>  {</p>
+<p>​    m_writePos +&#x3D; result;</p>
+<p>  }</p>
+<p>  else</p>
+<p>  {</p>
+<p>​    m_writePos &#x3D; m_capacity;</p>
+<p>​    appendString(tmpbuf, result - writeable);</p>
+<p>  }</p>
+<p>  free(tmpbuf);</p>
+<p>readv 的两个 iovec 分别指向内部剩余空间和临时缓冲区。超过内部空间的数据再追加到 Buffer。旧代码第二个指针仍指向内部数组，会越界；本地已改为 tmpbuf，并在错误返回前释放它。</p>
+<p>TCP 是字节流，不保证一次 read 得到一个请求。需要区分完整、尚缺数据和非法三种解析结果。readv 返回 0 是对端结束发送，返回 -1 要区分 EINTR、EAGAIN 和真正错误。当前 C++ 连接没有显式设置非阻塞，不应把它描述为已经完善的非阻塞服务器。</p>
+<p>send 返回成功只表示字节交给了本机内核，不代表浏览器已经读到。返回值可能小于待发送长度。sendData 根据成功字节推进读位置是正确方向，但仍需要对剩余数据和错误做完整调度。usleep 不能保证完整发送。</p>
+<h1 id="十一-HttpRequest-与资源处理"><a href="#十一-HttpRequest-与资源处理" class="headerlink" title="十一 HttpRequest 与资源处理"></a><strong>十一 HttpRequest 与资源处理</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;HttpRequest.cpp  第 138 行起</p>
+<p>bool HttpRequest::parseHttpRequest(Buffer* readBuf, HttpResponse* response, Buffer* sendBuf, int socket)</p>
+<p>{</p>
+<p>  bool flag &#x3D; true;</p>
+<p>  while (m_curState !&#x3D; PrecessState::ParseReqDone)</p>
+<p>  {</p>
+<p>​    switch (m_curState)</p>
+<p>​    {</p>
+<p>​    case PrecessState::ParseReqLine:</p>
+<p>​      flag &#x3D; parseRequestLine(readBuf);</p>
+<p>​      break;</p>
+<p>​    case PrecessState::ParseReqHeaders:</p>
+<p>​      flag &#x3D; parseRequestHeader(readBuf);</p>
+<p>​      break;</p>
+<p>​    case PrecessState::ParseReqBody:</p>
+<p>​      break;</p>
+<p>​    default:</p>
+<p>​      break;</p>
+<p>​    }</p>
+<p>​    if (!flag)</p>
+<p>​    {</p>
+<p>​      return flag;</p>
+<p>​    }</p>
+<p>​    &#x2F;&#x2F; 判断是否解析完毕了, 如果完毕了, 需要准备回复的数据</p>
+<p>状态机按请求行、请求头、完成依次推进。方法、URL、版本保存在成员中，请求头放入 map。虽然定义了 ParseReqBody，但未完整实现请求体解析，不具备完整 POST 支持。</p>
+<p>parseRequestLine 通过空格拆字段并跳过 CRLF。当前未先检查 findCRLF 是否为空，格式缺失还可能触发 assert。parseRequestHeader 将找不到冒号空格的行当作头部结束，严格性不足。应仅用空行结束头部，并校验格式、长度和字段数量。</p>
+<p>processHttpRequest 解码 URL，&#x2F; 映射 .&#x2F;，其他路径去掉第一个斜杠，再 stat。目录设置 sendDir，普通文件设置 sendFile 并增加 Content-length，不存在时设置 404.html 与 404 状态。访问 &#x2F; 不会自动选 index.html。</p>
+<p>实现细节  processHttpRequest 返回 bool 却使用 -1、0、false 等不同含义，调用处也未检查结果；不支持的方法可能继续准备不完整响应。应改为清晰的结果类型或确保每种路径都生成有效状态及正文处理器。重复请求还需 reset 方法、URL、头部和响应状态，不能只重置解析阶段。</p>
+<h1 id="十二-HttpResponse-与响应发送"><a href="#十二-HttpResponse-与响应发送" class="headerlink" title="十二 HttpResponse 与响应发送"></a><strong>十二 HttpResponse 与响应发送</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;Httpresponse.cpp  第 28 行起</p>
+<p>void HttpResponse::prepareMsg(Buffer* sendBuf, int socket)</p>
+<p>{</p>
+<p>  &#x2F;&#x2F; 状态行</p>
+<p>  char tmp[1024] &#x3D; { 0 };</p>
+<p>  int code &#x3D; static_cast<int>(m_statusCode);</p>
+<p>  sprintf(tmp, “HTTP&#x2F;1.1 %d %s\r\n”, code, m_info.at(code).data());</p>
+<p>  sendBuf-&gt;appendString(tmp);</p>
+<p>  &#x2F;&#x2F; 响应头</p>
+<p>  for (auto it &#x3D; m_headers.begin(); it !&#x3D; m_headers.end(); ++it)</p>
+<p>  {</p>
+<p>​    sprintf(tmp, “%s: %s\r\n”, it-&gt;first.data(), it-&gt;second.data());</p>
+<p>​    sendBuf-&gt;appendString(tmp);</p>
+<p>  }</p>
+<p>  &#x2F;&#x2F; 空行</p>
+<p>  sendBuf-&gt;appendString(“\r\n”);</p>
+<p>#ifndef MSG_SEND_AUTO</p>
+<p>  sendBuf-&gt;sendData(socket);</p>
+<p>#endif</p>
+<p>  &#x2F;&#x2F; 回复的数据</p>
+<p>  sendDataFunc(m_fileName, sendBuf, socket);</p>
+<p>}</p>
+<p>prepareMsg 拼状态行，遍历响应头，添加空行，然后调用 sendDataFunc。sendDataFunc 是正文生成策略：文件或目录共用响应头组织过程，正文实现不同。当前类同时做格式组织和发送，后续可进一步拆成纯响应对象与连接发送层。</p>
+<p>HTTP&#x2F;1.1 200 OK</p>
+<p>Content-Type: text&#x2F;html; charset&#x3D;utf-8</p>
+<p>Content-Length: 31</p>
+<p>正文的字节数应与声明一致</p>
+<p>上例中 31 仅用于说明长度字段格式，实际发送必须按真实正文计算。Content-Length 计算的是正文的字节数，不含响应头，不是目录 st_size，也不能用 -1 表示未知。目录正文若长度未知，可采用关闭连接定界，或先生成正文计算长度；长连接也可以使用正确实现的分块编码。</p>
+<p>Connection: close 是声明，不会替程序调用 close。客户端不能根据 </html> 判断 HTTP 响应结束。之前简单版超时正是正文已经返回，但没有长度也没有及时关闭；后来实际关闭连接后 curl 正常结束。</p>
+<p>sendFile 当前启用循环 read 加 Buffer 发送的分支，sendfile 代码位于未启用分支。sendDir 使用 scandir 生成链接表格。两者都应检查文件和目录操作失败、发送部分完成及路径安全。目录项文本需要 HTML 转义，链接需要正确编码。</p>
+<h1 id="十三-一次完整请求的执行过程"><a href="#十三-一次完整请求的执行过程" class="headerlink" title="十三 一次完整请求的执行过程"></a><strong>十三 一次完整请求的执行过程</strong></h1><p>1 浏览器连接目标 IP 与端口，TCP 建立连接。</p>
+<p>2 主 Dispatcher 报告监听 fd 可读，主 EventLoop 调用 acceptConnection。</p>
+<p>3 accept 获得连接 fd，线程池轮询取得子 EventLoop。</p>
+<p>4 创建 TcpConnection，把 Channel ADD 任务交给子循环，并通过 socketpair 唤醒。</p>
+<p>5 子循环登记 fd。客户端请求可读时，Dispatcher 通知 EventLoop 执行 processRead。</p>
+<p>6 socketRead 将字节放入读 Buffer，HttpRequest 按状态解析。</p>
+<p>7 URL 映射为本地路径，通过 stat 选择文件、目录或 404。</p>
+<p>8 HttpResponse 组织头部，正文函数生成数据并发送。</p>
+<p>9 当前默认短连接路径发起删除，销毁回调清理连接；必须确保正文完整且生命周期安全。</p>
+<p>10 主监听继续运行，下一次连接重复上述过程。</p>
+<p>跟踪变量练习  固定一个连接 fd，记录接受它的线程、目标 EventLoop 的线程名、Channel 地址、读入字节数、未发送字节数和关闭时间。这样可以把分散的源码连接成一条可观察的执行路径。</p>
+<h1 id="十四-编译运行与问题排查"><a href="#十四-编译运行与问题排查" class="headerlink" title="十四 编译运行与问题排查"></a><strong>十四 编译运行与问题排查</strong></h1><p>以下命令在 Ubuntu 的 ReactorHttp-Cpp 源码目录执行；如果你的目录叫 reactorhttps，应先进入那个实际目录。Windows 工作区中的修改不会自动出现在虚拟机中。</p>
+<p>g++ -std&#x3D;gnu++11 -D_GNU_SOURCE -g -pthread *.cpp -o reactor_server</p>
+<p>.&#x2F;reactor_server 8888 .&#x2F;www</p>
+<p>www 中应有 index.html 和 404.html。服务器终端保持运行，另开终端检查：</p>
+<p>ss -ltnp | grep -E ‘:8888|:10000’</p>
+<p>curl -v –max-time 5 <a href="http://127.0.0.1:8888/index.html">http://127.0.0.1:8888/index.html</a></p>
+<p>curl -v –max-time 5 <a href="http://127.0.0.1:8888/">http://127.0.0.1:8888/</a></p>
+<p>curl -v –max-time 5 <a href="http://127.0.0.1:8888/missing.html">http://127.0.0.1:8888/missing.html</a></p>
+<h2 id="已经遇到的问题与原因"><a href="#已经遇到的问题与原因" class="headerlink" title="已经遇到的问题与原因"></a><strong>已经遇到的问题与原因</strong></h2><p>编译报 stray 字符且 m_epfd 未声明  EpollDispatcher.h 中中文说明前漏 &#x2F;&#x2F;，使类定义解析失败。先修第一条语法错误，后续错误可能自动消失。本地已补注释。</p>
+<p>编译警告 %s 与 std::string 不匹配  日志使用 m_name.c_str()。读取请求的日志则应用 %.*s 与 readableSize 限定长度，避免把非零结尾的网络缓冲区当字符串。</p>
+<p>访问 8888 失败但 ss 显示 10000  旧入口使用固定端口。修改 main 并保存、重新编译、停止旧进程再启动。</p>
+<p>收到请求后下一次连接被拒绝  可能是进程已崩溃。旧文件发送使用 assert，404.html 缺失会触发退出；也可能有其他内存或异常错误。必须结合服务端最后日志与 ss 结果确认，不能仅凭拒绝连接判定某一个原因。</p>
+<p>curl 收到正文后超时  检查正文长度、完整发送和连接结束。Closing connection 只有在无超时等错误且请求正常完成的上下文中，才能作为正常结束的一部分。</p>
+<p>终端输入 hello world 网页不变  项目没有读取 stdin 并推送到网页的功能。printf 输出到终端，send 才发送到连接。浏览器刷新发请求，不会更新已结束的 curl 日志。</p>
+<h2 id="调试崩溃"><a href="#调试崩溃" class="headerlink" title="调试崩溃"></a><strong>调试崩溃</strong></h2><p>gdb –args .&#x2F;reactor_server 8888 .&#x2F;www</p>
+<p>run</p>
+<p># 在另一个终端发请求，若崩溃则在 gdb 中执行</p>
+<p>bt</p>
+<p>bt 显示当前崩溃调用栈。保留最早错误和完整栈，先修确定原因，再验证同一请求。示例页面能显示仅证明该路径可用，不等于并发、异常和大文件场景已经通过。</p>
+<h1 id="十五-当前限制与扩展路线"><a href="#十五-当前限制与扩展路线" class="headerlink" title="十五 当前限制与扩展路线"></a><strong>十五 当前限制与扩展路线</strong></h1><p>第一步 正确性  完整请求缓冲、三态解析、错误状态响应、accept 失败处理、可靠发送、无条件资源清理和安全销毁。缺失文件应返回错误，不应通过断言终止服务。</p>
+<p>第二步 事件与并发  使用非阻塞 socket，正确处理 EAGAIN 与 EINTR，修正任务队列锁与 Dispatcher::modify，发送缓冲区加入上限，补齐异常事件、工作线程停止和 join。</p>
+<p>第三步 HTTP 能力  支持 HEAD、正确的 405、明确消息边界、keep-alive、超时管理。后续再考虑 POST、Range、缓存或 TLS。长连接需要解析和响应状态重置，不能仅删除 close。</p>
+<p>第四步 性能验证  基础正确性通过后，固定同一资源和机器，比较不同并发连接数下的吞吐、延迟、错误数和内存 fd 变化。确认实际启用 epoll，并观察慢客户端与大文件是否阻塞其他连接。性能数字必须来自可复现测量。</p>
+<h1 id="附录-源码文件索引与学习练习"><a href="#附录-源码文件索引与学习练习" class="headerlink" title="附录 源码文件索引与学习练习"></a><strong>附录 源码文件索引与学习练习</strong></h1><p>Buffer.cpp  读写位置、空间回收、扩容和网络收发。</p>
+<p>Buffer.h  读写位置、空间回收、扩容和网络收发。</p>
+<p>Channel.cpp  fd、事件掩码和回调参数的封装。</p>
+<p>Channel.h  fd、事件掩码和回调参数的封装。</p>
+<p>Dispatcher.cpp  IO 后端接口与公共状态。</p>
+<p>Dispatcher.h  IO 后端接口与公共状态。</p>
+<p>EpollDispatcher.cpp  epoll_ctl 注册变更和 epoll_wait 就绪分发。</p>
+<p>EpollDispatcher.h  epoll_ctl 注册变更和 epoll_wait 就绪分发。</p>
+<p>EventLoop.cpp  线程绑定、事件循环、任务队列、Channel 映射和唤醒。</p>
+<p>EventLoop.h  线程绑定、事件循环、任务队列、Channel 映射和唤醒。</p>
+<p>HttpRequest.cpp  请求状态解析、URL 解码、资源选择和正文函数。</p>
+<p>HttpRequest.h  请求状态解析、URL 解码、资源选择和正文函数。</p>
+<p>Httpresponse.cpp  响应状态、头部和正文发送策略。</p>
+<p>HttpResponse.h  响应状态、头部和正文发送策略。</p>
+<p>Log.h  基于 printf 的可变参数日志宏。</p>
+<p>main.cpp  读取参数，选择资源目录并启动服务器。</p>
+<p>PollDispatcher.cpp  poll 数组维护与事件扫描。</p>
+<p>PollDispatcher.h  poll 数组维护与事件扫描。</p>
+<p>SelectDispatcher.cpp  select 集合维护与事件扫描。</p>
+<p>SelectDispatcher.h  select 集合维护与事件扫描。</p>
+<p>TcpConnection.cpp  连接缓冲区、HTTP 对象、读写与销毁回调。</p>
+<p>TcpConnection.h  连接缓冲区、HTTP 对象、读写与销毁回调。</p>
+<p>TcpServer.cpp  监听初始化，主循环启动，新连接接受和分配。</p>
+<p>TcpServer.h  监听初始化，主循环启动，新连接接受和分配。</p>
+<p>ThreadPool.cpp  创建工作线程并轮询选择子 EventLoop。</p>
+<p>ThreadPool.h  创建工作线程并轮询选择子 EventLoop。</p>
+<p>WorkerThread.cpp  在线程内部构造 EventLoop，用条件变量同步初始化。</p>
+<p>WorkerThread.h  在线程内部构造 EventLoop，用条件变量同步初始化。</p>
+<h2 id="推荐阅读顺序"><a href="#推荐阅读顺序" class="headerlink" title="推荐阅读顺序"></a><strong>推荐阅读顺序</strong></h2><p>第一轮 main → TcpServer → TcpConnection → HttpRequest → Httpresponse，只追踪一次成功访问。第二轮 WorkerThread → ThreadPool → EventLoop → Channel → Dispatcher，追踪线程与回调。第三轮 Buffer、错误分支与析构，追踪数据和对象的生命周期。</p>
+<h2 id="自查问题"><a href="#自查问题" class="headerlink" title="自查问题"></a><strong>自查问题</strong></h2><p>为什么一个 EventLoop 要绑定一个线程？</p>
+<p>主线程把 Channel 放入队列后，为什么还需要 socketpair？</p>
+<p>监听 fd 与客户端 fd 分别由谁管理？</p>
+<p>一次 readv 不足以收到完整请求时，状态应保存在哪里？</p>
+<p>send 只发送一部分数据后，剩余内容放在哪里？</p>
+<p>默认模式与 MSG_SEND_AUTO 模式的发送时机有什么不同？</p>
+<p>客户端怎样知道目录响应已经结束？</p>
+<p>工作线程中一个慢客户端会影响哪些其他连接？</p>
+<p>删除 Channel 时如何确保事件列表与任务队列不再引用它？</p>
+<p>为什么网页显示成功还不能证明高并发服务器已经完成？</p>
+<p>学习目标  能用自己的话解释每一个 fd 的用途，能够沿一次请求定位每个回调，能够区分架构目标、源码当前行为和需要测试才能确认的结论。</p>
+<h1 id="扩展：自己对项目学习中的部分知识点的补充"><a href="#扩展：自己对项目学习中的部分知识点的补充" class="headerlink" title="扩展：自己对项目学习中的部分知识点的补充"></a>扩展：自己对项目学习中的部分知识点的补充</h1><p>1.<strong>事件</strong>的本质就是内核通知我们文件描述符fd处于某种就绪状态</p>
+<p>2.<strong>监听套接字</strong>是指我们在等待别人发起连接，我们自己本身不具有首发业务数据的能力   <strong>连接套接字</strong>是用来和客户端收发业务数据的，例如，读，写数据</p>
+<p>3<strong>channel类</strong>本身是<strong>文件描述符+事件+回调</strong>的封装模版，原本参数有，文件描述符，监听的事件，读回调，写回调，异常回调，外部参数。封装了这个类后，我们就知道这个文件描述符，需要干什么，去调用哪个函数。<strong>相当于一个任务清单</strong>，<strong>真正操作文件描述符fd的是回调函数</strong>，<strong>事件都是在内核中触发的</strong>，</p>
+<p>4.<strong><code>epoll_create</code>：系统调用，内核创建 epoll 实例；<code>epoll_ctl</code>：系统调用，内核修改这个 epoll 实例的监视列表；<code>epoll_wait</code>：系统调用，内核阻塞等待 IO 就绪；</strong><code>EventLoop</code>、<code>Channel</code>、<code>addTask</code>：全部是用户态、项目自己写的框架代码，用来更好地组织、调度这些系统调用。</p>
+<p>详细解释一下<strong>epoll_ctl是对一个epoll实例进行增，删，改操作在这个实例的监视列表</strong>，eg：将链接套接字，及其对应的读写事件加入监听，在epoll_wait阻塞等待中就绪，就可以通过socketpair将其唤醒，然后调用回调函数，实现其对应的读写事件</p>
+<p>5.<strong>eventloop（事件循环）是反应堆中的一个核心载体</strong>—&gt; 主线程单独绑定一个反应堆为主反应堆，线程池，为工作线程处理，读写时间，每个<strong>子线程都独立绑定一个反应堆eventloop</strong><code>EventLoop</code> 是跨线程会被访问到的共享资源；多个线程同时修改它里面的任务队列、Channel 集合、状态，不加锁就会出现数据竞争、错乱、崩溃，所以要加锁。eg：主线程可以通过自己eventloop-&gt;addtask()方法，将新的accept连接加入到子线程（work线程中）的任务队列</p>
+<p><strong>Reactor（反应堆）是一种 IO 编程设计模式（思想 &#x2F; 架构），不是 Linux 系统函数，也不是某个固定内置组件</strong></p>
+<p>6.Reactor（反应堆）是<strong>事件驱动 IO 的设计模式</strong>，不是系统调用，不是库，是一种编程的思想。<strong>底层依托：Linux 的 IO 多路复用</strong>（<code>select/poll/epoll）</code></p>
+<ul>
+<li>IO 多路复用（epoll）：<strong>内核</strong>提供的能力，用来批量监听一堆 fd，哪些就绪了通知用户态；</li>
+<li>Reactor：在用户态，围绕这个通知能力，搭建的事件分发调度架构。</li>
+</ul>
+<p>核心思想<strong>不要主动去轮询问 fd 有没有数据，等 IO 事件就绪通知到来；收到通知后，分发到预先注册好的回调函数去处理</strong>   不用主动去查询fd有没有数据，等I&#x2F;O事件的通知，给出通知后，分别调用开始注册好的回调函数来处理，channel就是其中的组件</p>
+<ol>
+<li><p><strong>EventLoop（反应堆 &#x2F; 事件循环）</strong></p>
+<p>一个线程对应一个 EventLoop 里面：<strong>epoll 实例 + 用户任务队列 + 循环主体。 循环固定流程</strong>：</p>
+<ul>
+<li>先处理任务队列里的任务（增、删、改监听 fd，也就是你 <code>addTask</code> 投递的任务）</li>
+<li>调用 <code>epoll_wait</code> 阻塞等待 IO 事件</li>
+<li>epoll 返回，遍历就绪 fd，找到对应的 Channel</li>
+<li>执行 Channel 绑定好的回调函数（accept、read、write、close）</li>
+<li>一轮结束，回到开头继续循环</li>
+</ul>
+</li>
+<li><p><strong>Channel（通道）</strong> 包装一个 fd + 关心的事件（读 &#x2F; 写） + 事件触发后的回调函数。 相当于一张 “事件登记表”：fd 是谁、我关心什么事件、出事了调用哪个函数。 监听 fd（lfd）的 Channel 回调是 <code>acceptConnection</code>；客户端通信 fd（cfd）的 Channel 回调是读数据、发数据。</p>
+</li>
+<li><p><strong>Demultiplexer（多路复用器）</strong> 就是 epoll。负责等内核通知哪些 fd 就绪。</p>
+</li>
+<li><p><strong>事件回调（Handler）</strong> 就是你写的 <code>acceptConnection</code>、读回调、写回调，是真正的业务处理逻辑。</p>
+</li>
+</ol>
+<p>7.<strong>正常 IO 事件（lfd、cfd 可读可写）</strong>：fd 本身就绪，内核直接通知 epoll，<code>epoll_wait</code> 返回，不需要 <code>socketpair</code>。</p>
+<p><strong>反应堆中任务队列的唤醒流程</strong><strong><strong><code>socketpair</code>（也有框架用 eventfd）是专门的唤醒通道</strong></strong>**： 别的线程调用 <code>addTask</code> 给这个 EventLoop 投递任务，任务进队列之后，往 socketpair 的写端写数据； 读端注册在这个 epoll 上，它变成可读，<code>epoll_wait</code> 就被唤醒。 唤醒之后，循环先去消费任务队列，执行 <code>epoll_ctl</code> 增删改监听 fd，再继续等待 IO。</p>
+<p><strong><code>socketpair**</code> 是 Linux 系统调用，一次性创建一对相互连通的匿名 Unix 域套接字，得到两个 fd：<code>fd[0]</code>读端、<code>fd[1]写端</code>。写端 往写端发数据eg：addtask在写端加入任务即为在其中写入数据，读端立刻就能读到，eg：阻塞在epoll模型里面的loop，就会收到是可读事件，然后去唤醒；</strong>相当于*<em>一条本地管道</em>***，是双向的。</p>
+<p>8，<strong>端口复用：是为了放宽地址绑定校验规则</strong>；就比如，在<strong>旧服务退出</strong>，还有<strong>连接处在 <code>TIME_WAIT</code> 状</strong>态（TCP 四次挥手收尾，要等一段时间），<strong>默认情况下这个 <code>IP:port</code> 不能再次 <code>bind</code><strong>；设置端口复用后，新的监听 socket 可以绑定上去。</strong>好处是开发调试、服务重启时，不用等 <code>TIME_WAIT</code> 超时，快速重启服务器</strong></p>
+<p>9.<strong>只开 <code>SO_REUSEADDR</code>，不开 <code>SO_REUSEPORT</code><strong>同一个IP + 同一端口，同一时刻只能有一个监听套接字 <code>bind</code> + <code>listen</code><strong>开启 <code>SO_REUSEPORT</code>（Linux 3.9+ 支持）</strong> 多个 socket 可以同时绑定同一个 IP + 同一个端口，并且都调用 <code>listen</code>，也就是</strong>同一个端口上存在多个监听套接字</strong>，内核会把新连接分散给这些监听 socket，做多进程负载均衡。</p>
+<p>10.连接对象指针，项目中创建了一个tcpconnection类，里面封装了，文件描述符，channel封装读写成员回调，收发缓冲区，http的请求与响应，归属事件循环</p>
+<ol start="11">
+<li><strong>生产者 - 消费者 + std::mutex + std::condition_variable</strong> 来讲，对应你线程池 &#x2F; 任务队列场景。角色有</li>
+</ol>
+<ul>
+<li><p><strong>共享队列</strong>：存放任务，多个线程访问，是临界资源</p>
+</li>
+<li><p><strong>mutex</strong>：保护队列，防止数据竞争</p>
+</li>
+<li><p><strong>cond（条件变量）</strong>：用来休眠、通知</p>
+</li>
+<li><p><strong>消费者</strong>：worker 线程，拿任务去执行</p>
+</li>
+<li><p><strong>生产者</strong>：别的线程，往队列投放任务</p>
+<p><strong>对应我的服务器项目模型</strong></p>
+</li>
+<li><p><strong>主反应堆（主线程）：生产者</strong> <code>accept</code> 拿到新连接，封装成任务（任务内容：把这个连接注册到子 Reactor 的 epoll 上），投递到子 EventLoop 的任务队列。</p>
+</li>
+<li><p><strong>子反应堆（worker 线程）：消费者</strong> 自己的 EventLoop 循环，消费自己这个 loop 内部的任务队列，执行注册、修改、删除 Channel。</p>
+</li>
+<li><p><strong>共享队列：子 EventLoop 的 taskQueue</strong> 是这个子 loop 内部用来存待执行任务的队列，被 “主线程（生产者）” 和 “子 worker 线程（消费者）” 并发访问。</p>
+</li>
+<li><p><strong>cond 条件变量</strong>：是用来同步的工具，<strong>不是任务本身</strong>。作用：队列空的时候，消费者休眠；生产者塞任务之后 <code>notify_one()</code> 唤醒它。</p>
+</li>
+</ul>
+]]></content>
+      <categories>
+        <category>学习笔记</category>
+        <category>项目实战</category>
+      </categories>
+      <tags>
+        <tag>C++</tag>
+        <tag>高并发</tag>
+        <tag>项目</tag>
+      </tags>
+  </entry>
+  <entry>
     <title>计算机网络</title>
     <url>/2026/11/06/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/</url>
     <content><![CDATA[<h2 id="一、网络概述-了解即可"><a href="#一、网络概述-了解即可" class="headerlink" title="一、网络概述(了解即可)"></a>一、网络概述(了解即可)</h2><h3 id="1、网络的发展"><a href="#1、网络的发展" class="headerlink" title="1、网络的发展"></a>1、网络的发展</h3><p>在1946世界上第一台计算机ENIAC诞生之后的20多年里,计算机技术一直在寻找关于与通信技术相结合方面的道路,在之后的一些时间里,美国在本土和加拿大境内,建立了一个半自动地面防控系统,简称SAGE(赛其)系统(始于1942年,并在1959年由Rand的一个独立子公司SDC继续开发),可以说是网络的雏形。</p>
@@ -1097,18 +1514,6 @@
       </tags>
   </entry>
   <entry>
-    <title>面试经验</title>
-    <url>/2026/11/28/%E9%9D%A2%E8%AF%95%E7%BB%8F%E9%AA%8C/</url>
-    <content><![CDATA[]]></content>
-      <categories>
-        <category>求职</category>
-        <category>面试</category>
-      </categories>
-      <tags>
-        <tag>面试</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>数据结构与算法</title>
     <url>/2026/11/06/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95/</url>
     <content><![CDATA[<h1 id="leetcode的100题"><a href="#leetcode的100题" class="headerlink" title="leetcode的100题"></a>leetcode的100题</h1><p><strong>总结算法：哈希，双指针，递归，迭代，快慢指针，深度优先搜索，广度优先搜索（二叉树常用），贪心算法，动态规划，分治算法</strong></p>
@@ -1180,420 +1585,15 @@
       </tags>
   </entry>
   <entry>
-    <title>项目学习</title>
-    <url>/2026/11/06/%E9%A1%B9%E7%9B%AE%E5%AD%A6%E4%B9%A0/</url>
-    <content><![CDATA[<h1 id="高并发服务器项目"><a href="#高并发服务器项目" class="headerlink" title="高并发服务器项目"></a>高并发服务器项目</h1><p>这个项目的核心业务是接收浏览器的 GET 请求，将 URL 对应到本地目录或文件，再生成 HTTP 响应。C++ 版本通过固定工作线程与事件循环组织多个连接。学习时先掌握一次请求的完整路径，再理解线程交接、事件回调和缓冲区。</p>
-<p>阅读结论  基础收发与主从 Reactor 骨架已经存在。实际高并发能力还取决于非阻塞读写、分包处理、连接生命周期和压测，不能仅根据项目名称判断。文中的源码节选来自本地工作区，Ubuntu 中运行的副本需要同步修改。</p>
-<h1 id="阅读路线"><a href="#阅读路线" class="headerlink" title="阅读路线"></a><strong>阅读路线</strong></h1><p>一 项目目标与两个版本</p>
-<p>二 程序启动和配置</p>
-<p>三 架构与线程分工</p>
-<p>四 TcpServer 与监听连接</p>
-<p>五 ThreadPool 与 WorkerThread</p>
-<p>六 Channel 与回调</p>
-<p>七 EventLoop 与跨线程任务</p>
-<p>八 Dispatcher 与多路复用</p>
-<p>九 TcpConnection 与连接生命周期</p>
-<p>十 Buffer 与 TCP 字节流</p>
-<p>十一 HttpRequest 与资源处理</p>
-<p>十二 HttpResponse 与响应发送</p>
-<p>十三 一次完整请求的执行过程</p>
-<p>十四 编译运行与问题排查</p>
-<p>十五 当前限制与扩展路线</p>
-<p>附录 源码文件索引与学习练习</p>
-<h1 id="一-项目目标与两个版本"><a href="#一-项目目标与两个版本" class="headerlink" title="一 项目目标与两个版本"></a><strong>一 项目目标与两个版本</strong></h1><p>业务示例  浏览器访问 &#x2F;index.html，服务器读取资源目录内的 index.html 并返回；访问 &#x2F;，当前实现扫描目录并生成列表；请求的文件不存在时走 404 分支。当前没有用户登录、数据库、上传或完整动态路由业务。</p>
-<h2 id="简单-C-版"><a href="#简单-C-版" class="headerlink" title="简单 C 版"></a><strong>简单 C 版</strong></h2><p>simpleHttp 由 main.c、Server.h 和 Server.c 组成。main 处理参数和工作目录，Server.c 集中实现监听、epoll、线程创建、请求解析及文件发送。按事件创建 pthread，理解直接，但线程数量和资源回收较难控制。</p>
-<h2 id="C-Reactor-版"><a href="#C-Reactor-版" class="headerlink" title="C++ Reactor 版"></a><strong>C++ Reactor 版</strong></h2><p>ReactorHttp-Cpp 拆分 TcpServer、EventLoop、Channel、Dispatcher、TcpConnection、Buffer 和 HTTP 类。工作线程固定，每个线程运行自己的 EventLoop，管理多条连接。线程池的工作单位是事件循环，不是从业务任务队列中不断取任务的普通线程池。</p>
-<p>协议边界  当前源码使用普通 socket 收发，没有证书、私钥、SSL_accept 或 TLS 加密层，因此属于 HTTP。目录名字含 https 不会使服务自动具备 HTTPS。</p>
-<h1 id="二-程序启动和配置"><a href="#二-程序启动和配置" class="headerlink" title="二 程序启动和配置"></a><strong>二 程序启动和配置</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;main.cpp  第 6 行起</p>
-<p>int main(int argc, char* argv[])</p>
-<p>{</p>
-<p>  if (argc &lt; 3)</p>
-<p>  {</p>
-<p>​    printf(“.&#x2F;a.out port path\n”);</p>
-<p>​    return -1;</p>
-<p>  }</p>
-<p>  unsigned short port &#x3D; atoi(argv[1]);</p>
-<p>  &#x2F;&#x2F; 切换服务器的工作路径</p>
-<p>  if (chdir(argv[2]) &#x3D;&#x3D; -1)</p>
-<p>  {</p>
-<p>​    perror(“chdir”);</p>
-<p>​    return 1;</p>
-<p>  }</p>
-<p>  &#x2F;&#x2F; 启动服务器</p>
-<p>  TcpServer* server &#x3D; new TcpServer(port, 4);</p>
-<p>  server-&gt;run();</p>
-<p>  return 0;</p>
-<p>}</p>
-<p>入口读取 port 与 path，chdir 设置后续相对路径的基准，再创建四个工作线程的 TcpServer。端口决定连接入口，资源目录决定文件查找位置。chdir 不构成文件访问隔离，仍需要限制 ..&#x2F; 和符号链接等路径行为。</p>
-<p>旧入口将端口固定为 10000、目录固定为 &#x2F;home&#x2F;robin&#x2F;luffy，因此 .&#x2F;reactor_server 8888 .&#x2F;www 也可能被忽略。当前本地入口已改为读取参数，但 Ubuntu 副本必须保存并重新编译后才会生效。</p>
-<p>需要进一步完善  用 strtol 等校验端口范围 1 至 65535，检查线程数，检查所有启动系统调用，失败时终止启动并释放已创建的 fd。</p>
-<h1 id="三-架构与线程分工"><a href="#三-架构与线程分工" class="headerlink" title="三 架构与线程分工"></a><strong>三 架构与线程分工</strong></h1><p>主线程 TcpServer + Main EventLoop———&#x3D;一个主线程+一个包含4个线程的线程池</p>
-<p> │ accept 新连接</p>
-<p> └─ ThreadPool 轮询分配</p>
-<p>​    ├─ WorkerThread 0 → EventLoop 0 → 多条 TcpConnection</p>
-<p>​    ├─ WorkerThread 1 → EventLoop 1 → 多条 TcpConnection</p>
-<p>​    ├─ WorkerThread 2 → EventLoop 2 → 多条 TcpConnection</p>
-<p>​    └─ WorkerThread 3 → EventLoop 3 → 多条 TcpConnection</p>
-<p>主线程负责接入，工作线程负责所属连接的事件处理。一个连接登记到某个子 EventLoop 后，由该循环负责它的监听操作与回调。固定线程减少反复创建线程的成本，但回调中耗时操作仍会拖慢同一循环管理的其他连接。</p>
-<p>对象关系  TcpServer 持有主 EventLoop 和 ThreadPool；ThreadPool 管理 WorkerThread；WorkerThread 创建子 EventLoop；EventLoop 保存 Dispatcher、Channel 映射和任务队列；TcpConnection 组合 Channel、两个 Buffer、HttpRequest 和 HttpResponse。源码主要使用原始指针，组合关系不代表已经具备自动资源回收。</p>
-<h1 id="四-TcpServer-与监听连接"><a href="#四-TcpServer-与监听连接" class="headerlink" title="四 TcpServer 与监听连接"></a><strong>四 TcpServer 与监听连接</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;TcpServer.cpp  第 8 行起</p>
-<p>int TcpServer::acceptConnection(void* arg)</p>
-<p>{</p>
-<p>  TcpServer* server &#x3D; static_cast&lt;TcpServer*&gt;(arg);</p>
-<p>  &#x2F;&#x2F; 和客户端建立连接</p>
-<p>  int cfd &#x3D; accept(server-&gt;m_lfd, NULL, NULL);</p>
-<p>  &#x2F;&#x2F; 从线程池中取出一个子线程的反应堆实例, 去处理这个cfd</p>
-<p>  EventLoop* evLoop &#x3D; server-&gt;m_threadPool-&gt;takeWorkerEventLoop();</p>
-<p>  &#x2F;&#x2F; 将cfd放到 TcpConnection中处理</p>
-<p>  new TcpConnection(cfd, evLoop);</p>
-<p>  return 0;</p>
-<p>}</p>
-<p>TcpServer::TcpServer(unsigned short port, int threadNum)</p>
-<p>acceptConnection 是监听 Channel 的读回调。accept 从监听 socket 获取一个连接 fd，ThreadPool 选择目标 EventLoop，随后 new TcpConnection。这里分配的是连接，并不会在每条 HTTP 请求到来时重新轮询选择线程。</p>
-<h2 id="setListen-的四步"><a href="#setListen-的四步" class="headerlink" title="setListen 的四步"></a><strong>setListen 的四步</strong></h2><p>socket 创建 IPv4 TCP socket；setsockopt 设置 SO_REUSEADDR；bind 将地址和端口关联；listen 开始等待连接。INADDR_ANY 表示本机所有 IPv4 接口。listen 的 128 是待接受连接队列参数，不是最大在线用户数。</p>
-<p>run 启动工作线程池，创建监听 Channel，以 ADD 任务注册到主循环，然后运行主 EventLoop。当前启动日志位于 run 开头，不足以证明 bind 或 listen 成功，需用 ss 检查。accept 返回 -1 时也必须停止创建该次连接对象。</p>
-<h1 id="五-ThreadPool-与-WorkerThread"><a href="#五-ThreadPool-与-WorkerThread" class="headerlink" title="五 ThreadPool 与 WorkerThread"></a><strong>五 ThreadPool 与 WorkerThread</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;WorkerThread.cpp  第 5 行起</p>
-<p>void WorkerThread::running()</p>
-<p>{</p>
-<p>  m_mutex.lock();  &#x2F;&#x2F; 加锁保护m_evLoop的初始化</p>
-<p>  &#x2F;&#x2F; 1. 在从线程中创建EventLoop（从Reactor）</p>
-<p>  m_evLoop &#x3D; new EventLoop(m_name);</p>
-<p>  m_mutex.unlock();</p>
-<p>  &#x2F;&#x2F; 2. 通知主线程：EventLoop已初始化完成</p>
-<p>  m_cond.notify_one();</p>
-<p>   &#x2F;&#x2F; 3. 启动从Reactor的事件循环（阻塞直到EventLoop退出）</p>
-<p>  m_evLoop-&gt;run();</p>
-<p>}</p>
-<p>WorkerThread::WorkerThread(int index)</p>
-<p>running 在工作线程内创建 EventLoop，使 EventLoop 构造时保存的线程 ID 正好是工作线程。条件变量通知主线程初始化完成，然后工作线程进入 run 循环。</p>
-<p>源码位置  ReactorHttp-Cpp&#x2F;WorkerThread.cpp  第 33 行起</p>
-<p>void WorkerThread::run()</p>
-<p>{</p>
-<p>  &#x2F;&#x2F; 1. 创建从线程，绑定running()作为线程入口函数</p>
-<p>  m_thread &#x3D; new thread(&amp;WorkerThread::running, this);</p>
-<p>  &#x2F;&#x2F; 2. 同步等待：主线程阻塞，直到从线程初始化好EventLoop</p>
-<p>  unique_lock<mutex> locker(m_mutex);</p>
-<p>  while (m_evLoop &#x3D;&#x3D; nullptr)</p>
-<p>  {</p>
-<p>​    m_cond.wait(locker);</p>
-<p>  }</p>
-<p>}</p>
-<p>主线程调用 run 后等待 m_evLoop 非空。while 重新检查条件可防止虚假唤醒，互斥锁保护初始化状态。否则主线程可能取得尚未创建的 EventLoop。</p>
-<p>takeWorkerEventLoop 使用轮询索引分配连接。m_index &#x3D; (m_index + 1) % m_threadNum 使索引循环。它不采集忙闲程度；线程数为零时返回主 EventLoop。当前析构仅删除 thread 对象，未实现先停止循环再 join 的完整退出流程。</p>
-<h1 id="六-Channel-与回调"><a href="#六-Channel-与回调" class="headerlink" title="六 Channel 与回调"></a><strong>六 Channel 与回调</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;Channel.h  第 6 行起</p>
-<p>&#x2F;&#x2F; using handleFunc &#x3D; int(<em>)(void</em>);</p>
-<p>&#x2F;&#x2F; 1.定义文件描述符的读写事件 （位掩码形式）</p>
-<p>enum class FDEvent</p>
-<p>{</p>
-<p>  TimeOut &#x3D; 0x01,  &#x2F;&#x2F; 超时事件（二进制 0001）</p>
-<p>  ReadEvent &#x3D; 0x02, &#x2F;&#x2F; 读事件（二进制 0010)</p>
-<p>  WriteEvent &#x3D; 0x04 &#x2F;&#x2F; 写事件（二进制 0100）</p>
-<p>};</p>
-<p>&#x2F;&#x2F; 可调用对象包装器打包的是什么? 1. 函数指针 2. 可调用对象(可以向函数一样使用)</p>
-<p>&#x2F;&#x2F; 最终得到了地址, 但是没有调用</p>
-<p>class Channel</p>
-<p>Channel 保存 fd、事件位掩码、读写与销毁回调，以及 void* 回调参数。std::function 可以包装函数指针或绑定后的可调用对象。将回调保存起来不会立即调用，只有事件分发时才执行。</p>
-<p>Channel(fd, ReadEvent, processRead, processWrite, destroy, this)</p>
-<p>连接 Channel 的 this 指向 TcpConnection，静态回调通过 static_cast 找回对象；监听 Channel 的参数指向 TcpServer；唤醒 Channel 的参数关联 EventLoop。相同事件机制因此可以服务不同类型的对象。</p>
-<p>ReadEvent 和 WriteEvent 使用不同二进制位，允许同时关注多个事件。writeEventEnable 修改关注集合后，还必须让 Dispatcher 同步修改实际监听状态。TimeOut 枚举的存在不代表已经实现定时器。</p>
-<h1 id="七-EventLoop-与跨线程任务"><a href="#七-EventLoop-与跨线程任务" class="headerlink" title="七 EventLoop 与跨线程任务"></a><strong>七 EventLoop 与跨线程任务</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;EventLoop.cpp  第 48 行起</p>
-<p>int EventLoop::run()</p>
-<p>{</p>
-<p>  m_isQuit &#x3D; false;</p>
-<p>  &#x2F;&#x2F; 比较线程ID是否正常</p>
-<p>  if (m_threadID !&#x3D; this_thread::get_id())</p>
-<p>  {</p>
-<p>​    return -1;</p>
-<p>  }</p>
-<p>  &#x2F;&#x2F; 事件循环核心：死循环处理 IO 事件 + 任务队列</p>
-<p>  while (!m_isQuit)</p>
-<p>  {</p>
-<p>​    m_dispatcher-&gt;dispatch();   &#x2F;&#x2F; 超时时长 2s</p>
-<p>​    processTaskQ();  &#x2F;&#x2F; 处理任务队列（增&#x2F;删&#x2F;改 Channel）</p>
-<p>  }</p>
-<p>  return 0;</p>
-<p>}</p>
-<p>int EventLoop::eventActive(int fd, int event)</p>
-<p>{</p>
-<p>  if (fd &lt; 0)</p>
-<p>  {</p>
-<p>​    return -1;</p>
-<p>  }</p>
-<p>run 先核对所属线程，再循环 dispatch 和 processTaskQ。dispatch 等待并分发 IO 事件，processTaskQ 处理 Channel 的 ADD、DELETE 和 MODIFY。事件循环不需要理解 HTML 和文件业务。</p>
-<h2 id="fd-如何找到对应连接"><a href="#fd-如何找到对应连接" class="headerlink" title="fd 如何找到对应连接"></a><strong>fd 如何找到对应连接</strong></h2><p>m_channelMap 保存 fd 到 Channel 的对应关系。Dispatcher 发现 fd 就绪后调用 eventActive，EventLoop 找到 Channel，再执行读写回调。当前使用 map 的下标访问，遇到缺失 fd 可能插入空指针；更稳妥的实现应 find 并检查回调期间对象是否仍有效。</p>
-<h2 id="为什么需要任务队列"><a href="#为什么需要任务队列" class="headerlink" title="为什么需要任务队列"></a><strong>为什么需要任务队列</strong></h2><p>主线程接受连接，却不能随意替工作线程执行监听集合操作。addTask 将任务放入带 mutex 的队列；若来自所属线程就直接处理，否则通过 socketpair 唤醒所属线程。这样设计希望把监听变更集中在对应线程。</p>
-<p>主线程：入队 ADD Channel → 写 socketpair[0]</p>
-<p>工作线程：socketpair[1] 可读 → 消费通知 → 执行任务</p>
-<p>队列存储真实任务，socketpair 是通知通道。当前 processTaskQ 在锁外检查 empty，存在同步问题；应在同一锁保护下检查与取出，或一次交换任务队列，再在锁外执行。唤醒通道还应处理写满、错误及关闭。</p>
-<p>同线程 addTask 会立即执行，因此 DELETE 可能在回调尚未返回时销毁对象。这要求回调返回前不再访问已释放的连接或 Channel；更易管理的方式是将销毁延迟到本轮分发结束。</p>
-<h1 id="八-Dispatcher-与多路复用"><a href="#八-Dispatcher-与多路复用" class="headerlink" title="八 Dispatcher 与多路复用"></a><strong>八 Dispatcher 与多路复用</strong></h1><p>Dispatcher 定义 add、remove、modify、dispatch 接口。SelectDispatcher、PollDispatcher、EpollDispatcher 实现不同底层机制，EventLoop 通过统一接口调用。这是基类多态对底层策略的隔离。</p>
-<p>源码位置  ReactorHttp-Cpp&#x2F;EventLoop.cpp  第 21 行起</p>
-<p>  m_dispatcher &#x3D; new SelectDispatcher(this);</p>
-<p>  &#x2F;&#x2F; map</p>
-<p>  m_channelMap.clear();</p>
-<p>  int ret &#x3D; socketpair(AF_UNIX, SOCK_STREAM, 0, m_socketPair);</p>
-<p>  if (ret &#x3D;&#x3D; -1)</p>
-<p>本地代码当前选择 SelectDispatcher。实现了 EpollDispatcher 不等于正在使用它。完成基本正确性验证后，可改为 new EpollDispatcher(this)，再单独验证该后端的增删改与异常事件。</p>
-<p>select 复制 fd_set 后等待，再遍历集合找就绪 fd，受 FD_SETSIZE 限制；poll 使用数组并扫描；epoll 预登记 fd，等待时获得就绪事件列表。没有哪一个调用能替代非阻塞读写与合理回调设计。</p>
-<p>已知实现问题  SelectDispatcher::modify 先 setFdSet 后 clearFdSet，可能清除本应监听的事件；应根据新事件掩码分别设置或清除读写位。EpollDispatcher 目前对 EPOLLERR 和 EPOLLHUP 仅 continue，未完成连接清理。</p>
-<h1 id="九-TcpConnection-与连接生命周期"><a href="#九-TcpConnection-与连接生命周期" class="headerlink" title="九 TcpConnection 与连接生命周期"></a><strong>九 TcpConnection 与连接生命周期</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;TcpConnection.cpp  第 80 行起</p>
-<p>TcpConnection::TcpConnection(int fd, EventLoop* evloop)</p>
-<p>{</p>
-<p>  m_evLoop &#x3D; evloop;</p>
-<p>  &#x2F;&#x2F; 初始化读写缓冲区（10240 字节 &#x3D; 10KB）</p>
-<p>  m_readBuf &#x3D; new Buffer(10240);</p>
-<p>  m_writeBuf &#x3D; new Buffer(10240);</p>
-<p>  &#x2F;&#x2F; 初始化 HTTP 解析&#x2F;响应组件</p>
-<p>  m_request &#x3D; new HttpRequest;</p>
-<p>  m_response &#x3D; new HttpResponse;</p>
-<p>  m_name &#x3D; “Connection-“ + to_string(fd);</p>
-<p>  &#x2F;&#x2F; 创建 Channel：监听读事件，绑定三个回调，参数为 this</p>
-<p>  m_channel &#x3D; new Channel(fd, FDEvent::ReadEvent, processRead, processWrite, destroy, this);</p>
-<p>  &#x2F;&#x2F; 将 Channel 添加到 EventLoop 的任务队列（注册 fd 到 IO 多路复用）</p>
-<p>  evloop-&gt;addTask(m_channel, ElemType::ADD);</p>
-<p>}</p>
-<p>TcpConnection::~TcpConnection()</p>
-<p>{</p>
-<p>每个连接创建读 Buffer、写 Buffer、HttpRequest、HttpResponse 和 Channel，然后登记到所属循环。连接对象使状态跨事件保存，替代简单 C 版中的临时数组。</p>
-<h2 id="默认读回调"><a href="#默认读回调" class="headerlink" title="默认读回调"></a><strong>默认读回调</strong></h2><p>processRead 先 socketRead，读取成功后调用 parseHttpRequest；读取结束或出错则安排删除。MSG_SEND_AUTO 在本地头文件中默认未开启，所以默认在请求解析过程中直接发送响应，并在读回调结尾发起删除。当前不是完整长连接实现。</p>
-<h2 id="可选写事件发送"><a href="#可选写事件发送" class="headerlink" title="可选写事件发送"></a><strong>可选写事件发送</strong></h2><p>启用 MSG_SEND_AUTO 后，解析路径把数据累积到写 Buffer，processWrite 调用 sendData，写完取消写事件并删除连接。开启宏仍需处理请求尚未完整、发送错误、写回调空转和后端 modify 等问题，不宜把宏切换视作完成异步 IO。</p>
-<h2 id="销毁路径"><a href="#销毁路径" class="headerlink" title="销毁路径"></a><strong>销毁路径</strong></h2><p>DELETE task → Dispatcher::remove → destroyCallback → delete TcpConnection → freeChannel → close(fd)</p>
-<p>当前析构函数只有读写缓冲区都为空才释放对象与 Channel，可能导致异常请求或未发送数据时泄漏。资源清理不应依赖缓冲区为空；发送完成条件应在状态管理层决定，最终销毁则应无条件清理已持有资源。还需避免重复删除、失效队列任务和 fd 复用引起的误操作。</p>
-<h1 id="十-Buffer-与-TCP-字节流"><a href="#十-Buffer-与-TCP-字节流" class="headerlink" title="十 Buffer 与 TCP 字节流"></a><strong>十 Buffer 与 TCP 字节流</strong></h1><p>| 已消费区域 | 尚未消费的数据 | 空闲区域 |</p>
-<p>readableSize 等于 writePos 减 readPos，writeableSize 等于 capacity 减 writePos。追加数据推进写位置，解析或发送成功推进读位置。空间不足时先尝试移动有效数据复用前部空间，再扩容。重叠移动应使用 memmove。</p>
-<p>源码位置  ReactorHttp-Cpp&#x2F;Buffer.cpp  第 86 行起</p>
-<p>int Buffer::socketRead(int fd)</p>
-<p>{</p>
-<p>  &#x2F;&#x2F; read&#x2F;recv&#x2F;readv</p>
-<p>  struct iovec vec[2];</p>
-<p>  &#x2F;&#x2F; 初始化数组元素</p>
-<p>  int writeable &#x3D; writeableSize();</p>
-<p>  vec[0].iov_base &#x3D; m_data + m_writePos;</p>
-<p>  vec[0].iov_len &#x3D; writeable;</p>
-<p>  char* tmpbuf &#x3D; (char*)malloc(40960);</p>
-<p>  vec[1].iov_base &#x3D; tmpbuf;</p>
-<p>  vec[1].iov_len &#x3D; 40960;</p>
-<p>  int result &#x3D; readv(fd, vec, 2);</p>
-<p>  if (result &#x3D;&#x3D; -1)</p>
-<p>  {</p>
-<p>​    free(tmpbuf);</p>
-<p>​    return -1;</p>
-<p>  }</p>
-<p>  else if (result &lt;&#x3D; writeable)</p>
-<p>  {</p>
-<p>​    m_writePos +&#x3D; result;</p>
-<p>  }</p>
-<p>  else</p>
-<p>  {</p>
-<p>​    m_writePos &#x3D; m_capacity;</p>
-<p>​    appendString(tmpbuf, result - writeable);</p>
-<p>  }</p>
-<p>  free(tmpbuf);</p>
-<p>readv 的两个 iovec 分别指向内部剩余空间和临时缓冲区。超过内部空间的数据再追加到 Buffer。旧代码第二个指针仍指向内部数组，会越界；本地已改为 tmpbuf，并在错误返回前释放它。</p>
-<p>TCP 是字节流，不保证一次 read 得到一个请求。需要区分完整、尚缺数据和非法三种解析结果。readv 返回 0 是对端结束发送，返回 -1 要区分 EINTR、EAGAIN 和真正错误。当前 C++ 连接没有显式设置非阻塞，不应把它描述为已经完善的非阻塞服务器。</p>
-<p>send 返回成功只表示字节交给了本机内核，不代表浏览器已经读到。返回值可能小于待发送长度。sendData 根据成功字节推进读位置是正确方向，但仍需要对剩余数据和错误做完整调度。usleep 不能保证完整发送。</p>
-<h1 id="十一-HttpRequest-与资源处理"><a href="#十一-HttpRequest-与资源处理" class="headerlink" title="十一 HttpRequest 与资源处理"></a><strong>十一 HttpRequest 与资源处理</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;HttpRequest.cpp  第 138 行起</p>
-<p>bool HttpRequest::parseHttpRequest(Buffer* readBuf, HttpResponse* response, Buffer* sendBuf, int socket)</p>
-<p>{</p>
-<p>  bool flag &#x3D; true;</p>
-<p>  while (m_curState !&#x3D; PrecessState::ParseReqDone)</p>
-<p>  {</p>
-<p>​    switch (m_curState)</p>
-<p>​    {</p>
-<p>​    case PrecessState::ParseReqLine:</p>
-<p>​      flag &#x3D; parseRequestLine(readBuf);</p>
-<p>​      break;</p>
-<p>​    case PrecessState::ParseReqHeaders:</p>
-<p>​      flag &#x3D; parseRequestHeader(readBuf);</p>
-<p>​      break;</p>
-<p>​    case PrecessState::ParseReqBody:</p>
-<p>​      break;</p>
-<p>​    default:</p>
-<p>​      break;</p>
-<p>​    }</p>
-<p>​    if (!flag)</p>
-<p>​    {</p>
-<p>​      return flag;</p>
-<p>​    }</p>
-<p>​    &#x2F;&#x2F; 判断是否解析完毕了, 如果完毕了, 需要准备回复的数据</p>
-<p>状态机按请求行、请求头、完成依次推进。方法、URL、版本保存在成员中，请求头放入 map。虽然定义了 ParseReqBody，但未完整实现请求体解析，不具备完整 POST 支持。</p>
-<p>parseRequestLine 通过空格拆字段并跳过 CRLF。当前未先检查 findCRLF 是否为空，格式缺失还可能触发 assert。parseRequestHeader 将找不到冒号空格的行当作头部结束，严格性不足。应仅用空行结束头部，并校验格式、长度和字段数量。</p>
-<p>processHttpRequest 解码 URL，&#x2F; 映射 .&#x2F;，其他路径去掉第一个斜杠，再 stat。目录设置 sendDir，普通文件设置 sendFile 并增加 Content-length，不存在时设置 404.html 与 404 状态。访问 &#x2F; 不会自动选 index.html。</p>
-<p>实现细节  processHttpRequest 返回 bool 却使用 -1、0、false 等不同含义，调用处也未检查结果；不支持的方法可能继续准备不完整响应。应改为清晰的结果类型或确保每种路径都生成有效状态及正文处理器。重复请求还需 reset 方法、URL、头部和响应状态，不能只重置解析阶段。</p>
-<h1 id="十二-HttpResponse-与响应发送"><a href="#十二-HttpResponse-与响应发送" class="headerlink" title="十二 HttpResponse 与响应发送"></a><strong>十二 HttpResponse 与响应发送</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;Httpresponse.cpp  第 28 行起</p>
-<p>void HttpResponse::prepareMsg(Buffer* sendBuf, int socket)</p>
-<p>{</p>
-<p>  &#x2F;&#x2F; 状态行</p>
-<p>  char tmp[1024] &#x3D; { 0 };</p>
-<p>  int code &#x3D; static_cast<int>(m_statusCode);</p>
-<p>  sprintf(tmp, “HTTP&#x2F;1.1 %d %s\r\n”, code, m_info.at(code).data());</p>
-<p>  sendBuf-&gt;appendString(tmp);</p>
-<p>  &#x2F;&#x2F; 响应头</p>
-<p>  for (auto it &#x3D; m_headers.begin(); it !&#x3D; m_headers.end(); ++it)</p>
-<p>  {</p>
-<p>​    sprintf(tmp, “%s: %s\r\n”, it-&gt;first.data(), it-&gt;second.data());</p>
-<p>​    sendBuf-&gt;appendString(tmp);</p>
-<p>  }</p>
-<p>  &#x2F;&#x2F; 空行</p>
-<p>  sendBuf-&gt;appendString(“\r\n”);</p>
-<p>#ifndef MSG_SEND_AUTO</p>
-<p>  sendBuf-&gt;sendData(socket);</p>
-<p>#endif</p>
-<p>  &#x2F;&#x2F; 回复的数据</p>
-<p>  sendDataFunc(m_fileName, sendBuf, socket);</p>
-<p>}</p>
-<p>prepareMsg 拼状态行，遍历响应头，添加空行，然后调用 sendDataFunc。sendDataFunc 是正文生成策略：文件或目录共用响应头组织过程，正文实现不同。当前类同时做格式组织和发送，后续可进一步拆成纯响应对象与连接发送层。</p>
-<p>HTTP&#x2F;1.1 200 OK</p>
-<p>Content-Type: text&#x2F;html; charset&#x3D;utf-8</p>
-<p>Content-Length: 31</p>
-<p>正文的字节数应与声明一致</p>
-<p>上例中 31 仅用于说明长度字段格式，实际发送必须按真实正文计算。Content-Length 计算的是正文的字节数，不含响应头，不是目录 st_size，也不能用 -1 表示未知。目录正文若长度未知，可采用关闭连接定界，或先生成正文计算长度；长连接也可以使用正确实现的分块编码。</p>
-<p>Connection: close 是声明，不会替程序调用 close。客户端不能根据 </html> 判断 HTTP 响应结束。之前简单版超时正是正文已经返回，但没有长度也没有及时关闭；后来实际关闭连接后 curl 正常结束。</p>
-<p>sendFile 当前启用循环 read 加 Buffer 发送的分支，sendfile 代码位于未启用分支。sendDir 使用 scandir 生成链接表格。两者都应检查文件和目录操作失败、发送部分完成及路径安全。目录项文本需要 HTML 转义，链接需要正确编码。</p>
-<h1 id="十三-一次完整请求的执行过程"><a href="#十三-一次完整请求的执行过程" class="headerlink" title="十三 一次完整请求的执行过程"></a><strong>十三 一次完整请求的执行过程</strong></h1><p>1 浏览器连接目标 IP 与端口，TCP 建立连接。</p>
-<p>2 主 Dispatcher 报告监听 fd 可读，主 EventLoop 调用 acceptConnection。</p>
-<p>3 accept 获得连接 fd，线程池轮询取得子 EventLoop。</p>
-<p>4 创建 TcpConnection，把 Channel ADD 任务交给子循环，并通过 socketpair 唤醒。</p>
-<p>5 子循环登记 fd。客户端请求可读时，Dispatcher 通知 EventLoop 执行 processRead。</p>
-<p>6 socketRead 将字节放入读 Buffer，HttpRequest 按状态解析。</p>
-<p>7 URL 映射为本地路径，通过 stat 选择文件、目录或 404。</p>
-<p>8 HttpResponse 组织头部，正文函数生成数据并发送。</p>
-<p>9 当前默认短连接路径发起删除，销毁回调清理连接；必须确保正文完整且生命周期安全。</p>
-<p>10 主监听继续运行，下一次连接重复上述过程。</p>
-<p>跟踪变量练习  固定一个连接 fd，记录接受它的线程、目标 EventLoop 的线程名、Channel 地址、读入字节数、未发送字节数和关闭时间。这样可以把分散的源码连接成一条可观察的执行路径。</p>
-<h1 id="十四-编译运行与问题排查"><a href="#十四-编译运行与问题排查" class="headerlink" title="十四 编译运行与问题排查"></a><strong>十四 编译运行与问题排查</strong></h1><p>以下命令在 Ubuntu 的 ReactorHttp-Cpp 源码目录执行；如果你的目录叫 reactorhttps，应先进入那个实际目录。Windows 工作区中的修改不会自动出现在虚拟机中。</p>
-<p>g++ -std&#x3D;gnu++11 -D_GNU_SOURCE -g -pthread *.cpp -o reactor_server</p>
-<p>.&#x2F;reactor_server 8888 .&#x2F;www</p>
-<p>www 中应有 index.html 和 404.html。服务器终端保持运行，另开终端检查：</p>
-<p>ss -ltnp | grep -E ‘:8888|:10000’</p>
-<p>curl -v –max-time 5 <a href="http://127.0.0.1:8888/index.html">http://127.0.0.1:8888/index.html</a></p>
-<p>curl -v –max-time 5 <a href="http://127.0.0.1:8888/">http://127.0.0.1:8888/</a></p>
-<p>curl -v –max-time 5 <a href="http://127.0.0.1:8888/missing.html">http://127.0.0.1:8888/missing.html</a></p>
-<h2 id="已经遇到的问题与原因"><a href="#已经遇到的问题与原因" class="headerlink" title="已经遇到的问题与原因"></a><strong>已经遇到的问题与原因</strong></h2><p>编译报 stray 字符且 m_epfd 未声明  EpollDispatcher.h 中中文说明前漏 &#x2F;&#x2F;，使类定义解析失败。先修第一条语法错误，后续错误可能自动消失。本地已补注释。</p>
-<p>编译警告 %s 与 std::string 不匹配  日志使用 m_name.c_str()。读取请求的日志则应用 %.*s 与 readableSize 限定长度，避免把非零结尾的网络缓冲区当字符串。</p>
-<p>访问 8888 失败但 ss 显示 10000  旧入口使用固定端口。修改 main 并保存、重新编译、停止旧进程再启动。</p>
-<p>收到请求后下一次连接被拒绝  可能是进程已崩溃。旧文件发送使用 assert，404.html 缺失会触发退出；也可能有其他内存或异常错误。必须结合服务端最后日志与 ss 结果确认，不能仅凭拒绝连接判定某一个原因。</p>
-<p>curl 收到正文后超时  检查正文长度、完整发送和连接结束。Closing connection 只有在无超时等错误且请求正常完成的上下文中，才能作为正常结束的一部分。</p>
-<p>终端输入 hello world 网页不变  项目没有读取 stdin 并推送到网页的功能。printf 输出到终端，send 才发送到连接。浏览器刷新发请求，不会更新已结束的 curl 日志。</p>
-<h2 id="调试崩溃"><a href="#调试崩溃" class="headerlink" title="调试崩溃"></a><strong>调试崩溃</strong></h2><p>gdb –args .&#x2F;reactor_server 8888 .&#x2F;www</p>
-<p>run</p>
-<p># 在另一个终端发请求，若崩溃则在 gdb 中执行</p>
-<p>bt</p>
-<p>bt 显示当前崩溃调用栈。保留最早错误和完整栈，先修确定原因，再验证同一请求。示例页面能显示仅证明该路径可用，不等于并发、异常和大文件场景已经通过。</p>
-<h1 id="十五-当前限制与扩展路线"><a href="#十五-当前限制与扩展路线" class="headerlink" title="十五 当前限制与扩展路线"></a><strong>十五 当前限制与扩展路线</strong></h1><p>第一步 正确性  完整请求缓冲、三态解析、错误状态响应、accept 失败处理、可靠发送、无条件资源清理和安全销毁。缺失文件应返回错误，不应通过断言终止服务。</p>
-<p>第二步 事件与并发  使用非阻塞 socket，正确处理 EAGAIN 与 EINTR，修正任务队列锁与 Dispatcher::modify，发送缓冲区加入上限，补齐异常事件、工作线程停止和 join。</p>
-<p>第三步 HTTP 能力  支持 HEAD、正确的 405、明确消息边界、keep-alive、超时管理。后续再考虑 POST、Range、缓存或 TLS。长连接需要解析和响应状态重置，不能仅删除 close。</p>
-<p>第四步 性能验证  基础正确性通过后，固定同一资源和机器，比较不同并发连接数下的吞吐、延迟、错误数和内存 fd 变化。确认实际启用 epoll，并观察慢客户端与大文件是否阻塞其他连接。性能数字必须来自可复现测量。</p>
-<h1 id="附录-源码文件索引与学习练习"><a href="#附录-源码文件索引与学习练习" class="headerlink" title="附录 源码文件索引与学习练习"></a><strong>附录 源码文件索引与学习练习</strong></h1><p>Buffer.cpp  读写位置、空间回收、扩容和网络收发。</p>
-<p>Buffer.h  读写位置、空间回收、扩容和网络收发。</p>
-<p>Channel.cpp  fd、事件掩码和回调参数的封装。</p>
-<p>Channel.h  fd、事件掩码和回调参数的封装。</p>
-<p>Dispatcher.cpp  IO 后端接口与公共状态。</p>
-<p>Dispatcher.h  IO 后端接口与公共状态。</p>
-<p>EpollDispatcher.cpp  epoll_ctl 注册变更和 epoll_wait 就绪分发。</p>
-<p>EpollDispatcher.h  epoll_ctl 注册变更和 epoll_wait 就绪分发。</p>
-<p>EventLoop.cpp  线程绑定、事件循环、任务队列、Channel 映射和唤醒。</p>
-<p>EventLoop.h  线程绑定、事件循环、任务队列、Channel 映射和唤醒。</p>
-<p>HttpRequest.cpp  请求状态解析、URL 解码、资源选择和正文函数。</p>
-<p>HttpRequest.h  请求状态解析、URL 解码、资源选择和正文函数。</p>
-<p>Httpresponse.cpp  响应状态、头部和正文发送策略。</p>
-<p>HttpResponse.h  响应状态、头部和正文发送策略。</p>
-<p>Log.h  基于 printf 的可变参数日志宏。</p>
-<p>main.cpp  读取参数，选择资源目录并启动服务器。</p>
-<p>PollDispatcher.cpp  poll 数组维护与事件扫描。</p>
-<p>PollDispatcher.h  poll 数组维护与事件扫描。</p>
-<p>SelectDispatcher.cpp  select 集合维护与事件扫描。</p>
-<p>SelectDispatcher.h  select 集合维护与事件扫描。</p>
-<p>TcpConnection.cpp  连接缓冲区、HTTP 对象、读写与销毁回调。</p>
-<p>TcpConnection.h  连接缓冲区、HTTP 对象、读写与销毁回调。</p>
-<p>TcpServer.cpp  监听初始化，主循环启动，新连接接受和分配。</p>
-<p>TcpServer.h  监听初始化，主循环启动，新连接接受和分配。</p>
-<p>ThreadPool.cpp  创建工作线程并轮询选择子 EventLoop。</p>
-<p>ThreadPool.h  创建工作线程并轮询选择子 EventLoop。</p>
-<p>WorkerThread.cpp  在线程内部构造 EventLoop，用条件变量同步初始化。</p>
-<p>WorkerThread.h  在线程内部构造 EventLoop，用条件变量同步初始化。</p>
-<h2 id="推荐阅读顺序"><a href="#推荐阅读顺序" class="headerlink" title="推荐阅读顺序"></a><strong>推荐阅读顺序</strong></h2><p>第一轮 main → TcpServer → TcpConnection → HttpRequest → Httpresponse，只追踪一次成功访问。第二轮 WorkerThread → ThreadPool → EventLoop → Channel → Dispatcher，追踪线程与回调。第三轮 Buffer、错误分支与析构，追踪数据和对象的生命周期。</p>
-<h2 id="自查问题"><a href="#自查问题" class="headerlink" title="自查问题"></a><strong>自查问题</strong></h2><p>为什么一个 EventLoop 要绑定一个线程？</p>
-<p>主线程把 Channel 放入队列后，为什么还需要 socketpair？</p>
-<p>监听 fd 与客户端 fd 分别由谁管理？</p>
-<p>一次 readv 不足以收到完整请求时，状态应保存在哪里？</p>
-<p>send 只发送一部分数据后，剩余内容放在哪里？</p>
-<p>默认模式与 MSG_SEND_AUTO 模式的发送时机有什么不同？</p>
-<p>客户端怎样知道目录响应已经结束？</p>
-<p>工作线程中一个慢客户端会影响哪些其他连接？</p>
-<p>删除 Channel 时如何确保事件列表与任务队列不再引用它？</p>
-<p>为什么网页显示成功还不能证明高并发服务器已经完成？</p>
-<p>学习目标  能用自己的话解释每一个 fd 的用途，能够沿一次请求定位每个回调，能够区分架构目标、源码当前行为和需要测试才能确认的结论。</p>
-<h1 id="扩展：自己对项目学习中的部分知识点的补充"><a href="#扩展：自己对项目学习中的部分知识点的补充" class="headerlink" title="扩展：自己对项目学习中的部分知识点的补充"></a>扩展：自己对项目学习中的部分知识点的补充</h1><p>1.<strong>事件</strong>的本质就是内核通知我们文件描述符fd处于某种就绪状态</p>
-<p>2.<strong>监听套接字</strong>是指我们在等待别人发起连接，我们自己本身不具有首发业务数据的能力   <strong>连接套接字</strong>是用来和客户端收发业务数据的，例如，读，写数据</p>
-<p>3<strong>channel类</strong>本身是<strong>文件描述符+事件+回调</strong>的封装模版，原本参数有，文件描述符，监听的事件，读回调，写回调，异常回调，外部参数。封装了这个类后，我们就知道这个文件描述符，需要干什么，去调用哪个函数。<strong>相当于一个任务清单</strong>，<strong>真正操作文件描述符fd的是回调函数</strong>，<strong>事件都是在内核中触发的</strong>，</p>
-<p>4.<strong><code>epoll_create</code>：系统调用，内核创建 epoll 实例；<code>epoll_ctl</code>：系统调用，内核修改这个 epoll 实例的监视列表；<code>epoll_wait</code>：系统调用，内核阻塞等待 IO 就绪；</strong><code>EventLoop</code>、<code>Channel</code>、<code>addTask</code>：全部是用户态、项目自己写的框架代码，用来更好地组织、调度这些系统调用。</p>
-<p>详细解释一下<strong>epoll_ctl是对一个epoll实例进行增，删，改操作在这个实例的监视列表</strong>，eg：将链接套接字，及其对应的读写事件加入监听，在epoll_wait阻塞等待中就绪，就可以通过socketpair将其唤醒，然后调用回调函数，实现其对应的读写事件</p>
-<p>5.<strong>eventloop（事件循环）是反应堆中的一个核心载体</strong>—&gt; 主线程单独绑定一个反应堆为主反应堆，线程池，为工作线程处理，读写时间，每个<strong>子线程都独立绑定一个反应堆eventloop</strong><code>EventLoop</code> 是跨线程会被访问到的共享资源；多个线程同时修改它里面的任务队列、Channel 集合、状态，不加锁就会出现数据竞争、错乱、崩溃，所以要加锁。eg：主线程可以通过自己eventloop-&gt;addtask()方法，将新的accept连接加入到子线程（work线程中）的任务队列</p>
-<p><strong>Reactor（反应堆）是一种 IO 编程设计模式（思想 &#x2F; 架构），不是 Linux 系统函数，也不是某个固定内置组件</strong></p>
-<p>6.Reactor（反应堆）是<strong>事件驱动 IO 的设计模式</strong>，不是系统调用，不是库，是一种编程的思想。<strong>底层依托：Linux 的 IO 多路复用</strong>（<code>select/poll/epoll）</code></p>
-<ul>
-<li>IO 多路复用（epoll）：<strong>内核</strong>提供的能力，用来批量监听一堆 fd，哪些就绪了通知用户态；</li>
-<li>Reactor：在用户态，围绕这个通知能力，搭建的事件分发调度架构。</li>
-</ul>
-<p>核心思想<strong>不要主动去轮询问 fd 有没有数据，等 IO 事件就绪通知到来；收到通知后，分发到预先注册好的回调函数去处理</strong>   不用主动去查询fd有没有数据，等I&#x2F;O事件的通知，给出通知后，分别调用开始注册好的回调函数来处理，channel就是其中的组件</p>
-<ol>
-<li><p><strong>EventLoop（反应堆 &#x2F; 事件循环）</strong></p>
-<p>一个线程对应一个 EventLoop 里面：<strong>epoll 实例 + 用户任务队列 + 循环主体。 循环固定流程</strong>：</p>
-<ul>
-<li>先处理任务队列里的任务（增、删、改监听 fd，也就是你 <code>addTask</code> 投递的任务）</li>
-<li>调用 <code>epoll_wait</code> 阻塞等待 IO 事件</li>
-<li>epoll 返回，遍历就绪 fd，找到对应的 Channel</li>
-<li>执行 Channel 绑定好的回调函数（accept、read、write、close）</li>
-<li>一轮结束，回到开头继续循环</li>
-</ul>
-</li>
-<li><p><strong>Channel（通道）</strong> 包装一个 fd + 关心的事件（读 &#x2F; 写） + 事件触发后的回调函数。 相当于一张 “事件登记表”：fd 是谁、我关心什么事件、出事了调用哪个函数。 监听 fd（lfd）的 Channel 回调是 <code>acceptConnection</code>；客户端通信 fd（cfd）的 Channel 回调是读数据、发数据。</p>
-</li>
-<li><p><strong>Demultiplexer（多路复用器）</strong> 就是 epoll。负责等内核通知哪些 fd 就绪。</p>
-</li>
-<li><p><strong>事件回调（Handler）</strong> 就是你写的 <code>acceptConnection</code>、读回调、写回调，是真正的业务处理逻辑。</p>
-</li>
-</ol>
-<p>7.<strong>正常 IO 事件（lfd、cfd 可读可写）</strong>：fd 本身就绪，内核直接通知 epoll，<code>epoll_wait</code> 返回，不需要 <code>socketpair</code>。</p>
-<p><strong>反应堆中任务队列的唤醒流程</strong><strong><strong><code>socketpair</code>（也有框架用 eventfd）是专门的唤醒通道</strong></strong>**： 别的线程调用 <code>addTask</code> 给这个 EventLoop 投递任务，任务进队列之后，往 socketpair 的写端写数据； 读端注册在这个 epoll 上，它变成可读，<code>epoll_wait</code> 就被唤醒。 唤醒之后，循环先去消费任务队列，执行 <code>epoll_ctl</code> 增删改监听 fd，再继续等待 IO。</p>
-<p><strong><code>socketpair**</code> 是 Linux 系统调用，一次性创建一对相互连通的匿名 Unix 域套接字，得到两个 fd：<code>fd[0]</code>读端、<code>fd[1]写端</code>。写端 往写端发数据eg：addtask在写端加入任务即为在其中写入数据，读端立刻就能读到，eg：阻塞在epoll模型里面的loop，就会收到是可读事件，然后去唤醒；</strong>相当于*<em>一条本地管道</em>***，是双向的。</p>
-<p>8，<strong>端口复用：是为了放宽地址绑定校验规则</strong>；就比如，在<strong>旧服务退出</strong>，还有<strong>连接处在 <code>TIME_WAIT</code> 状</strong>态（TCP 四次挥手收尾，要等一段时间），<strong>默认情况下这个 <code>IP:port</code> 不能再次 <code>bind</code><strong>；设置端口复用后，新的监听 socket 可以绑定上去。</strong>好处是开发调试、服务重启时，不用等 <code>TIME_WAIT</code> 超时，快速重启服务器</strong></p>
-<p>9.<strong>只开 <code>SO_REUSEADDR</code>，不开 <code>SO_REUSEPORT</code><strong>同一个IP + 同一端口，同一时刻只能有一个监听套接字 <code>bind</code> + <code>listen</code><strong>开启 <code>SO_REUSEPORT</code>（Linux 3.9+ 支持）</strong> 多个 socket 可以同时绑定同一个 IP + 同一个端口，并且都调用 <code>listen</code>，也就是</strong>同一个端口上存在多个监听套接字</strong>，内核会把新连接分散给这些监听 socket，做多进程负载均衡。</p>
-<p>10.连接对象指针，项目中创建了一个tcpconnection类，里面封装了，文件描述符，channel封装读写成员回调，收发缓冲区，http的请求与响应，归属事件循环</p>
-<ol start="11">
-<li><strong>生产者 - 消费者 + std::mutex + std::condition_variable</strong> 来讲，对应你线程池 &#x2F; 任务队列场景。角色有</li>
-</ol>
-<ul>
-<li><p><strong>共享队列</strong>：存放任务，多个线程访问，是临界资源</p>
-</li>
-<li><p><strong>mutex</strong>：保护队列，防止数据竞争</p>
-</li>
-<li><p><strong>cond（条件变量）</strong>：用来休眠、通知</p>
-</li>
-<li><p><strong>消费者</strong>：worker 线程，拿任务去执行</p>
-</li>
-<li><p><strong>生产者</strong>：别的线程，往队列投放任务</p>
-<p><strong>对应我的服务器项目模型</strong></p>
-</li>
-<li><p><strong>主反应堆（主线程）：生产者</strong> <code>accept</code> 拿到新连接，封装成任务（任务内容：把这个连接注册到子 Reactor 的 epoll 上），投递到子 EventLoop 的任务队列。</p>
-</li>
-<li><p><strong>子反应堆（worker 线程）：消费者</strong> 自己的 EventLoop 循环，消费自己这个 loop 内部的任务队列，执行注册、修改、删除 Channel。</p>
-</li>
-<li><p><strong>共享队列：子 EventLoop 的 taskQueue</strong> 是这个子 loop 内部用来存待执行任务的队列，被 “主线程（生产者）” 和 “子 worker 线程（消费者）” 并发访问。</p>
-</li>
-<li><p><strong>cond 条件变量</strong>：是用来同步的工具，<strong>不是任务本身</strong>。作用：队列空的时候，消费者休眠；生产者塞任务之后 <code>notify_one()</code> 唤醒它。</p>
-</li>
-</ul>
-]]></content>
+    <title>面试经验</title>
+    <url>/2026/11/28/%E9%9D%A2%E8%AF%95%E7%BB%8F%E9%AA%8C/</url>
+    <content><![CDATA[]]></content>
       <categories>
-        <category>学习笔记</category>
-        <category>项目实战</category>
+        <category>求职</category>
+        <category>面试</category>
       </categories>
       <tags>
-        <tag>C++</tag>
-        <tag>高并发</tag>
-        <tag>项目</tag>
+        <tag>面试</tag>
       </tags>
   </entry>
 </search>
