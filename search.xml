@@ -1,0 +1,1599 @@
+<?xml version="1.0" encoding="utf-8"?>
+<search>
+  <entry>
+    <title>C++学习</title>
+    <url>/2026/11/06/C++-%E5%AD%A6%E4%B9%A0/</url>
+    <content><![CDATA[<h1 id="数据类型"><a href="#数据类型" class="headerlink" title="数据类型"></a>数据类型</h1><p>整型：short(2)  int (4)  long int (4)    long long (8)</p>
+<p>浮点型： float( 4) 低精度 double (8)高精度（1.0f&#x2F;1.0F    是以float为类型）小数默认是double类型</p>
+<p>字符型：char(1)   <strong>归类到整型</strong>   —— 字符（128）可以通过ASCII字符集可以转为编号(整型)</p>
+<p>ASCII字符集常用的字符：’a’:97    ‘A’:65   ‘0’48</p>
+<p>布尔型： bool (1)       true&#x2F;false  1&#x2F;0   —&gt; 真假值(c++中的类型)</p>
+<hr>
+<p>1字节数据类型(8位) 数值的取值范围（-128~127）</p>
+<p>%d  –&gt;是用来格式化输出的整型    %c –&gt;是格式化输出字符型 </p>
+<p> %f–&gt;浮点型（小数）   %s–&gt;字符串      %x输出的是16进制</p>
+<p>%p–&gt;输出的是地址      \n是换行符</p>
+<p><strong>变量定义</strong></p>
+<p>定义一个变量 ，有变量名和数据及数据类型，等号为赋值作用 </p>
+<p>没有赋值的变量可以作为声明  eg：int result；&#x2F;&#x2F;变量的声明</p>
+<p>常量定义：宏常量（  eg：#define SIZE 50；）和常变量（eg：const  int &#x3D;10；&#x2F;&#x2F;常变量）</p>
+<p>const –&gt;关键字   修饰常变量     scanf–&gt;输入（eg：scanf(“%d”,&amp;num);    &amp;num取的是地址）    printf–&gt;输出</p>
+<h1 id="运算符和语句"><a href="#运算符和语句" class="headerlink" title="运算符和语句"></a>运算符和语句</h1><p>运算符：算术运算符(+ - * &#x2F;)   输出的格式化类型要匹配（语言中的小数会默认为double类型）</p>
+<p>类型转换： short  res&#x3D;1；(2字节)  </p>
+<p>​                    int  num &#x3D;res；(4字节)</p>
+<p>隐式转换：  小类型用大类型直接定义，不需要额外的操作</p>
+<p>强制转换：需要数据的截取  int res&#x3D;1； short num&#x3D;(short)res-&gt;括号内为截取数据  </p>
+<p> %为取余符号  ++自增1   –自减1(单目运算符) eg：num++等价于num&#x3D;num+1</p>
+<p>++ 和其他运算符结合使用的时候(num++与++num有区别) eg： int  res&#x3D;num++;  </p>
+<p>int  res&#x3D;num++;   先取num值，在赋值给res，最后自增</p>
+<p>int  res&#x3D;++num;   先取num值，在自增，最后赋值给res</p>
+<p>关系运算符  ：&lt; ,&gt;,&#x3D;，&gt;&#x3D;,&lt;&#x3D;,&#x3D;&#x3D;,!&#x3D;      逻辑运算符：&amp;&amp;(逻辑与)   ||(逻辑或) </p>
+<p>复合运算符：num&#x3D;num+1等价于num+&#x3D;1；+可以替换 * &#x2F;  -</p>
+<p>位运算：&amp;按位与  |按位或  ^异或   &lt;&lt;左移(扩大)     &gt;&gt;右移(缩小)   </p>
+<p>eg：按位与 10&amp;3  将其写成二进制进行 按位与(一方为0，则为0，双方为1，才为1) 结果为2 </p>
+<p> 按位或  进行 或运算(一方为1，结果为1，否则0) 结果为11</p>
+<p>异或  10^3 将其写为二进制，相同为0，不同为1</p>
+<p>左移 10&lt;&lt;1将10写成二进制然后向左移一位 右移 10&gt;&gt;1将10写成二进制然后向右一位 （空位用0来补位）</p>
+<p>当对负数左移或者右移时（负数补位前用1补后用0补），先求补码(按位取反在加一)，左移或者右移之后进行补码转原码（按位取反在加一（符号位不动））解得原码进行计算</p>
+<p>二进制区分奇偶数看二进制末尾一位 为0则为偶 为1则为奇</p>
+<p>运算符会存在优先级顺序（可以查）</p>
+<p>查询网址：<a href="https://blog.csdn.net/belAYYY/article/details/140059198?ops_request_misc=%7B%22request_id%22:%226c0c7f394b44c77b60d437ebd7b2ae46%22,%22scm%22:%2220140713.130102334..%22%7D&request_id=6c0c7f394b44c77b60d437ebd7b2ae46&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~all~sobaiduend~default-1-140059198-null-null.142%5Ev102%5Epc_search_result_base7&utm_term=c%E8%AF%AD%E8%A8%80%E8%BF%90%E7%AE%97%E6%B3%95%E4%BC%98%E5%85%88%E7%BA%A7&spm=1018.2226.3001.4187">C语言运算符，运算符优先级（超详细运算符详解）_c语言运算符优先级-CSDN博客</a></p>
+<p>语句：分支语句: if……else    switch……case （多分支采用 if…..else if….else语句）  循环语句：for()    while()    do()…..while</p>
+<p>关键字  break；可以跳出当前的循环语句，如果不加break关键子可能会死循环或者一直匹配break</p>
+<p>for语句; for(初始化语句；条件判断；迭代)  初始化只有一次，满足循环条件才能执行循环体，不满足循环条件则跳出循环 </p>
+<p> while语句；while(判断循环的条件) 或者do(判断循环的条件)…….while;</p>
+<h1 id="语句"><a href="#语句" class="headerlink" title="语句"></a>语句</h1><p>变量命名：字母，下划线                          语句必须以分号结尾，没有分号则为表达式</p>
+<p>调试：可以先确定问题部分，然后进行加断点</p>
+<p>断点：程序执行起来，执行断点位置阻塞</p>
+<p>三目运算符：….？… ：…,   eg max&#x3D;a&gt;b?a:b;翻译为如果a&gt;b则将a赋值否则就将b赋值</p>
+<h6 id="调试-五个步骤"><a href="#调试-五个步骤" class="headerlink" title="调试(五个步骤)"></a>调试(五个步骤)</h6><p>1.下断点  2.点击开始调试 3.点击逐过程，一步步调试，看流程  4.定位问题，修改问题,停止调试  5.修改问题</p>
+<p>次方函数pow(a,b)–&gt;是a的b次方    要引入头文件#include&lt;math.h&gt;</p>
+<p>doule是8个字节–&gt;转变为int类型为4个字节，即为强转  eg：(int&#x2F;float&#x2F;double..)(….)即将结果强转为int类型</p>
+<h1 id="函数"><a href="#函数" class="headerlink" title="函数"></a>函数</h1><p>函数有形参和实参，形参是对实参值进行一个拷贝</p>
+<p>函数与函数之间的作用域不互通</p>
+<p>scanf();–&gt;只是从键盘输入数据–&gt;相当于一个输入缓冲区    </p>
+<p>eg；如果采用scanf(“请输入….”)，缓冲区输入要和双引号中的输入格式保持一致</p>
+<p>printf(); 控制台输出数据(打印)</p>
+<p>主函数为函数入口 main  ，  printf尽量不要放在功能封装中 ， 每个函数都拥有自己的作用域</p>
+<p>栈区  .stack–&gt;函数调用(给函数局部变量进行内存开辟) ，形参对于实参来讲是一种值拷贝</p>
+<p>断言作用仅限于调试版本，在发布(release)版本失效</p>
+<p>指针在32位操作系统下为4字节，在64位操作系统下为8字节</p>
+<p>‘\n’在缓冲区读取下也是一个字符</p>
+<p>判断数字或者字母等，获取字符串或者字符等–&gt;都有自己的库函数(需要记忆)</p>
+<h1 id="函数的使用"><a href="#函数的使用" class="headerlink" title="函数的使用"></a>函数的使用</h1><p>void–&gt;代表无返回值    </p>
+<p>函数的结构为（返回值   函数名(<strong>形</strong>式<strong>参</strong>数[类型  变量名，类型  变量名])  ）   变量名(不能数字开头) </p>
+<p>在功能实现部分，无提示信息的情况下，不要出现打印函数</p>
+<p>排列组合问题可以采用循环嵌套的方式进行解决</p>
+<p>枚举求解问题，即将所有可能的情况列举出来，根据我们的要求选出我们想要的结果(最笨的算法)</p>
+<p>字符的底层对应的数字是ASCII码值，eg  ‘a’&#x3D;97</p>
+<p>getchar()是一个库函数可以从键盘获取字符</p>
+<p>ctype.h–&gt;判断字母、数字等函数的库文件    string.h–&gt;字符串库函数文件</p>
+<p>常用的字符串函数：strlen(求字符串长度)、strcpy(字符串复制)、strcat(字符串拼接)、strcmp(字符串比较)</p>
+<p>受限制长度的strncpy、strncat、strncmp。用法相同。strstr(字符串查找)</p>
+<p>32位的操作系统对应内存32条</p>
+<p>内存大致可以分为：.text(文件区) .data(数据区) .heap(堆区)  .stack(栈区)</p>
+<p>函数调用在栈区，动态内存开辟在堆区，最后将代码区加载到文件区</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20250918100241240.png" alt="null"><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469497727-1862190e-74a0-4600-9012-93c199125d51.png" alt="img"></p>
+<p>交换函数，函数在栈区实现调用，位置也跟着转化</p>
+<p>函数调用中数据是单向的，只能把实参的值传递给形参</p>
+<p>内存在申请空间时，在栈区会有栈顶指针和栈底指针(开辟内存就会牵扯指针)</p>
+<h1 id="一维数组"><a href="#一维数组" class="headerlink" title="一维数组"></a>一维数组</h1><h6 id="数组的定义"><a href="#数组的定义" class="headerlink" title="数组的定义"></a>数组的定义</h6><p>1.引入数组就可以对批量数据处理，数组即批量数据类型的集合</p>
+<p>2.开辟的是一段连续的空间 100个int-&gt;400字节</p>
+<p>0x开头的编码一般代表的是地址      </p>
+<p>eg：int  arr[10];定义数组，当没有给初始值的时候，数组里为随机值，在发布版本没有值</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20250918114758373.png" alt="null"><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469518932-a1e33203-a55c-47ee-839c-7c0e6accf5c1.png" alt="img"></p>
+<p>当定义数组并输入元素时，元素的个数与数组长度不匹配的情况下，空余元素则为输入元素的类型默认值</p>
+<p>数组的长度不能为变量，只能为常量(常变量和宏常量)，根据编译语言场景不同选择</p>
+<p>宏变量的定义 结尾不需要加分号     </p>
+<p>乘号有三种作用效果，一是定义指针，二是解引用，三是乘法计算</p>
+<p>const 关键字可以是常量的值不被修改</p>
+<p>数组的元素一般都是通过下标访问的[0,元素的个数）</p>
+<p>数组名代表的含义是？数组名代表的是指向数组首元素的地址–&gt;&amp;arr[0]&#x3D;arr</p>
+<p>arr代表的是整个数组元素 –&gt;sizeof(int)可以求得数据类型的元素的字节长度 </p>
+<p>sizeof(arr)即数组长度，但同时要和定义的数组在同一作用域</p>
+<p>在进行元素查找时，循环语句中判断条件放成功或者失败二选一</p>
+<p>%和d之间添加数字，可以使得打印出的数据有间隔产生，一般默认是靠右对齐，数字前加负号则靠左对齐</p>
+<p>指针是地址的别名，变量是数据的别名</p>
+<h6 id="指针的简单使用"><a href="#指针的简单使用" class="headerlink" title="指针的简单使用"></a>指针的简单使用</h6><p>指针就是地址    指针变量又是（地址变量）</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20250924093155281.png" alt="null"><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469544411-5a891918-30be-4fb7-be01-58b8430a8d6f.png" alt="img"></p>
+<p>字符数组的定义</p>
+<p>可以使  char arr[]&#x3D;{‘a’,’b’,’c’};   同时也可以是 char brr[]&#x3D;{“asd”}  还有 char crr[]&#x3D;”asd”</p>
+<p>字符串有个特点是以‘\0’结尾</p>
+<p>数组在赋值字符串的时候，‘\0’会作为元素，加入到数组之中</p>
+<p>访问到不该访问的内容程序是会崩掉的，即注意边界值问题</p>
+<p>指针就是地址，地址是一个特殊的整型值，在x86系统下指针占4个字节并且不区分数据类型</p>
+<h6 id="函数调用的过程"><a href="#函数调用的过程" class="headerlink" title="函数调用的过程"></a>函数调用的过程</h6><p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20250925100942625.png" alt="null"><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469556693-974d32ff-52db-4a95-8d3e-c15688d10775.png" alt="img"></p>
+<p>冒泡排序，思路即将最大值或者最小值根据两两交换，直至换到一边，然后减少个元素进行重复动作</p>
+<p>​                 （核心是存在不存在交换）</p>
+<p>当数组下标用到i+1或者i-1，要考虑一下子边界问题</p>
+<p>选择排序，思路即从未排序的数据中选取最小值，跟i位置交换</p>
+<p>插入排序，将待排序文件中的一个记录按照排序码的大小插入到一个有序序列的适当位置,使得插入后的序列仍然有序。用同样的方法可将所有记录全部插入到有序序列中，完成排序运算。</p>
+<h6 id="算法效率"><a href="#算法效率" class="headerlink" title="算法效率"></a>算法效率</h6><p>时间复杂度：语句总的执行次数  关于 问题规模的函数  记法O(f(n))  f(n)-&gt;次数关于规模的函数</p>
+<p>随着n的增大，f(n)增长最慢的算法为最优算法   常见的时间复杂度 ： O(1)  O(n) O(n^2)   O(logn)</p>
+<p>时间复杂度的推导方式：（核心代码的执行次数）</p>
+<p>1.常数项 化简为 1  2.次数 只保留根问题规模相关的最高项并且去除与 最高项相乘的常数  —–&gt;q求的是平均时间复杂度</p>
+<p>根据当前问题规模，来判断时间复杂度问题</p>
+<p>eg： 一维数组操作：一维数组的数据个数 -&gt;问题规模–&gt;访问数据的总次数(一般遍历的时间复杂度为O(n))</p>
+<h6 id="时间复杂度的排序"><a href="#时间复杂度的排序" class="headerlink" title="时间复杂度的排序"></a>时间复杂度的排序</h6><p><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469606712-0cfdd07c-6dfb-4b4d-be01-8fc46376ae4f.png" alt="img"></p>
+<p>二分查找的时间复杂度：O(logn)</p>
+<p>空间复杂度：额外开辟的内存空(问题规模相关)，没有额外开辟跟问题规模相关的内存：O(1)</p>
+<p>局部函数周期结束之后，函数内部元素就会被系统回收  -&gt;函数是在栈内存内开辟</p>
+<p>字符串函数，对象为字符串，或者是以’\0’结尾的字符串数组</p>
+<p>字符串没有结尾标记时，如果给的是静态长度，未初始化的默认值，在输出的时候会变成随机值</p>
+<p>char* p 是声明，是指p指针指向某个元素的地址，*p是解引用，即操作，表示获取指向地址中的元素</p>
+<p>strlen求字符串的长度，并且不包含‘\0’元素</p>
+<p>‘\0’以%c打印出来为空字符，以%的打印出来为数字字符</p>
+<p>my_atoi 可以字符串 转整型 eg：“123”-&gt;int 123</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251015102722767.png" alt="null"></p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251015102750220.png" alt="null"></p>
+<p>0x 0000  0000 —&gt;是32位，因为16进制一个位，换算到二进制为8个位，16进制是按4个0划分，8进制是按照3个0在划分，16进制与二进制是4倍的关系，8进制是3倍的关系</p>
+<p>地址不存在负数，所以对于地址而言都是无符号位</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251016111310669.png" alt="null"></p>
+<p>有符号类型和无符号类型的区别，无符号类型只有数值位，没有符号位，范围为0<del>255，有符号类型的有正负符号标记，范围为-128</del>127</p>
+<p>指针不允许去指向一个常量的，并且也不可以采用强转来骗过编译器(给常量一个强转，只能是语法上不报错，但不能如此操作)</p>
+<p>指针变量，一定保存的是相同类型的变量的地址，解引用即获取保存的变量地址中的数据元素</p>
+<p>指针的星号是与变量做结合的，并做以声明，因此在定义的时候要注意。</p>
+<p>野指针（悬挂指针）是指指针指向随机的地址内</p>
+<p>不管是普通变量还是指针变量，没有赋值之前（即初始化），不能直接进行访问，因为随机值可能会出现不能访问的情况</p>
+<p>NULL 在#include&lt;stdio.h&gt;中为定义的一个宏常量0</p>
+<p>指针保存的是谁的地址，则与谁关联</p>
+<p> scanf中输入元素，获取的地址可以是&amp;地址符号，也可以是保存地址符号的指针</p>
+<p>在scanf中double和float两种数据类型有点区别，得区分%lf和%f</p>
+<p>为什么不同类型的指针为什么不能赋值，因为指针加一或者减一都是在加一个单元格(指针类型)，就比如整型加一会加四个字节，eg指针+n  p向后偏移字节 -&gt;sizeof(数据类型)*n</p>
+<p>不同指针类型不能直接赋值，核心原因是指针的 “类型” 不仅代表它存储的是地址，更关联了 “如何解析该地址指向的内存数据”</p>
+<p>函数的封装  形参对实参的修改就是，传指针，解引用</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251016162638978.png" alt="null"></p>
+<p>如图是指一种错误的处理方式，返回的是局部变量数组，作用域的问题，会出现调用其他函数时，将局部值给覆盖掉</p>
+<p>arr[i]和*(arr+i)在一般情况下是互通的，但我们优先会采用数组的方式，数组名为首元素地址，即指针，偏移量对应数组下标</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251016165107106.png" alt="null"></p>
+<p>*arr++,会报错，即表达式那必须是可修改的左值，arr是数组首元素的地址，是一个值  *arr++相当于是10++</p>
+<p>前置++是先自增后取值，后置++是先取值后自增，当和指针运算符结合使用的时候得考虑运算符的优先级</p>
+<p>数组开辟的存储空间是连续的</p>
+<p>b&#x3D;*&amp;a,根据运算符的优先级，先和地址符结合在和星号结合</p>
+<p>数组名是指针，但同时也要考虑数组的大小分配，还要考虑边界越界</p>
+<p>指针为什么不能相加？指针相加没有任何意义，指针相减可以知道间隔几个单元格（即数据类型占据的字节）</p>
+<p>一块连续的内存空间中，求p1和p2的中间地址？ int midindex&#x3D;（p2-p1）&#x2F;2+p1   中间元素值 *(p1+midindex)</p>
+<p>求中间值（left+right）&#x2F;2      （right-left）&#x2F;2+left</p>
+<p>常量的特点，可以使用，但不能修改，常变量，兼容常量和变量的特点，同时常变量可以取地址，但值不能修改，因此不能对常变量进行，传指针，解引用  ，const对于基类型是透明的</p>
+<p>当const修饰指针时，无法修改解引用所指的变量值</p>
+<p>const  int *p 是定义指针类型的变量（是对盘指针解引用获取的数据加锁）  关联哪个变量，哪个变量的值不能改    通过指针不能修改变量的内容的值</p>
+<p> int * const p  修饰的是p本身，p变量的值不能被修改（是对p变量保存的地址变量加锁） 关联哪个变量，哪个变量的地址不能修改</p>
+<p>当用const声明一个常变量 const int a&#x3D;10；就不能声明int* p&#x3D;&amp;a；需写成const  int*p&#x3D;&amp;a；关联到a的值不能被修改</p>
+<p>当全局变量和局部变量命名冲突时，局部变量会采用就近原则</p>
+<p>char  ch[] &#x3D; “hello”; “hello”是以字符串常量的形式存在，指针可以指向字符串常量的首地址，但不能对其进行修改  因此需要定义成const char*ch[]&#x3D;”hello”;</p>
+<p>指针需要存储的是内存地址，不能附以整数常量</p>
+<p>数组和指针的关系，是数组在传参的时候，退化成指针了</p>
+<p>const char *p &#x3D; “hello”; p &#x3D; “world”;  这语句是合法的 ，前一句const修饰的是指针，关联的字符串常量的值不能修改，但是可以修改关联的字符串常量</p>
+<p>typedef关键字可以给数据类型重命名</p>
+<p>项目分为三个文件1.头文件.hpp 写函数声明 2.功能文件.cpp文件,用来实现项目功能 3.测试文件 .test文件，主函数在其中</p>
+<p>在输入缓冲区中，会存在获取换行字符的情况，需要注意一下子，可以用不要返回值的getchar()函数将其覆盖并丢弃掉</p>
+<p>指针可以通过关系运算符作比较</p>
+<p>int **q&#x3D;&amp;p；  q为二级指针 此语句定义声明了一个二级指针q指针指向指针p的 地址。解引用获取p指针保存的内容</p>
+<p>*p+1和 *(p+1)结果是否一致，关键要看运算符的优先级</p>
+<p>#define int_16  short（宏替换） 和typedef short  int_16（重命名） 宏定义是前者代替后者，使用typedef关键字是后者代替前者，都可以进行重命名</p>
+<p>int *p&#x3D;arr   和int ( *p )[]&#x3D;&amp;arr  前者为指针，指向数组；后者为数组指针，二者的区别是指针+1，前面是加单元格，后面是加整个数组</p>
+<p>数组指针： 指向整个数组的指针变量, +1加的是整个数组大小, 不是单元格大小</p>
+<p>char *arr[]&#x3D;{“hello”,”world”,”tulun”} &#x2F;&#x2F;数组中保存的字符串常量的内容不能被改变，但可以更换储存的字符串常量</p>
+<p>函数指针，落脚点为指针，指向一个返回值为int且有参数的函数</p>
+<p>不能取常量的指针地址      不能给本指针变量做赋值</p>
+<p>字符串指针在输出的时候，不需要解引用</p>
+<h1 id="动态内存管理"><a href="#动态内存管理" class="headerlink" title="动态内存管理"></a>动态内存管理</h1><p>int arr[10]此为静态分布，在栈区实现</p>
+<p>内存管理分布</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251028142353822.png" alt="null"></p>
+<p>char* p&#x3D;(char*)malloc(sizeof(int <em>) * 100)  申请了100个单元格(char)  p-&gt;访问首位元素地址  访问第二个数据</em>（p+1）《&#x3D;》p[1]</p>
+<p>malloc  calloc realloc  等几个开辟内存函数，用的是#include的头文件</p>
+<p>malloc的使用，存在成功和失败两种情况，是通过返回值体现的，返回空则申请失败，不为空则申请成功</p>
+<p>free函数，释放内存，但是内存不能重复释放，当指针指向的地址为空是，释放内存会正常退出，当指针没有定义为野指针时，释放内存会崩断运行</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251028154510869.png" alt="null"></p>
+<p>如果在一次释放完成后，将指针置为空（可以预防野指针出现），再次释放不会 出现问题，</p>
+<p>malloc的使用流程</p>
+<p>申请内存， 判断内存是否申请成功， 使用内存 ，释放内存</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251028160707080.png" alt="null"></p>
+<p>realloc 可以进行扩容处理</p>
+<p>扩容有三种情况，第一种为第一次分配内存的地址后，还有足够大的空间，扩容后指针还是指向刚开辟的地址，第二种情况，当第一次分配内存的地址后，没有足够大的空间时，扩容会令开辟一片内存来达成内存扩容，第三种情况则为，扩容内存太大，连续空间不足，扩容失败的情况</p>
+<p>memset()函数可以进行空间置零操作</p>
+<p>不管是开辟内存，或者是扩容内存，使用完内存都得释放内存，防止内存泄漏，释放内存后，一定要置为空</p>
+<p>释放内存要注意，在开辟扩容内存失败的时候，如果开辟内存和扩容内存不是同一个内存，还要释放原有内存，以免内存泄漏</p>
+<p>realloc的函数使用步骤</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251030162659671.png" alt="null"></p>
+<p>内存泄漏：动态申请  若不用该内容  必须free释放掉该内存，不然，内存泄漏</p>
+<p>栈内存什么情况下会被系统回收：free()   程序终止</p>
+<p>堆内存什么情况下会被系统回收：函数调用结束，占用的内存会被系统自动回收    程序终止</p>
+<p>在使用动态内存的时候，一定要多想一步，是否将内存释放      注意！！，若realloc扩容失败，指针指向空，指针指向的原有内存丢失，原有内存无法进行内存释放，会造成内存泄漏，在扩容的时候，尽量用两个指针去分别指向原有内存和扩容内存</p>
+<p><code>malloc</code> 开辟的空间<strong>既不是数组，也不是指针</strong>，而是一块<strong>连续的堆内存块</strong>。我们通过<strong>指针</strong>来访问和管理这块内存，而这块内存可以被当作 “数组” 来使用</p>
+<p>对于野指针，没有访问权限的指针，无法释放，否则系统会崩掉</p>
+<h1 id="结构体"><a href="#结构体" class="headerlink" title="结构体"></a>结构体</h1><p>设计过程如下：</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251104161648829.png" alt="null"></p>
+<p>结构体指针变量&#x3D;&amp;结构体变量，结构体指针变量保存的是结构体变量的地址</p>
+<p>访问结构体采用  .成员 的方式    访问方式 stud.name《》p-&gt;name《》 (*p).name   后者的点的 访问优先级比指针的优先级高  </p>
+<p>在结构体中-&gt;为指向符，有解引用的作用</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251104183418011.png" alt="null"></p>
+<p>此时的student是一个声明，即类型名，在类型名的后面也可以加指针，即声明一个指针数据类型 eg：Student，*Pstu 声明后，可以定义指针Pstu q；</p>
+<p>在进行访问的时候，p-&gt;name比student.name 要省空间</p>
+<p>结构体对齐，指定对齐值  预处理指令pragma pack()指令为几，则对齐为几的倍数      vs 8  gcc 4</p>
+<p>结构体设计，一般是在头文件中设计，实现功能，也在头文件中实现</p>
+<p>结构体指针变量&#x3D;&#x3D;&#x3D;保存的是结构体变量的地址，结构体指针变量对其解引用后，在访问结构体的成员变量  eg：struct Student *p&#x3D;stud stud.name《》( *p).name《》p-&gt;name,最常用的是前两种</p>
+<p>对于结构体赋值，我们需要用strcpy进行赋值。  -&gt;指向符有解引用的作用</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20260108193225047.png" alt="null"></p>
+<p>通常采用左边定义结构体变量的方法，右边为定义结构体变量并直接赋值的类型</p>
+<p>当结构体变量和结构体指针使用次数很多时，可以重命名定义全局变量的结构体变量或者指针</p>
+<p>对结构体成员进行访问时，采用的是  结构体变量. 成员名</p>
+<p>结构体变量作为函数的形参进行传入的时候，用指针传参比较好，可以省内存，当直接作为变量传形参的时候结构体变量的字节长度为结构体变量的长度，耗费空间一点</p>
+<p>联合体和结构体的区别</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20260112214023643.png" alt="null"></p>
+<p>枚举是 C 语言提供的一种<strong>用户自定义数据类型</strong>，核心用途是**将一组具有相关意义的「离散常量」命名，用直观的标识符代替无意义的数字</p>
+<p>头文件中定义的是声明，并非定义，为了便利于代码的书写，将项目的函数声明都放在头文件中，在执行程序的时候直接调用头文件就行</p>
+<p>从键盘获取字符串的时候，最后的回车也会被当成换行字符获取到字符串中。容易出现在运行编译中的错误</p>
+]]></content>
+      <categories>
+        <category>学习笔记</category>
+        <category>C++</category>
+      </categories>
+      <tags>
+        <tag>C++</tag>
+        <tag>编程基础</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>数据结构与算法</title>
+    <url>/2026/11/06/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95/</url>
+    <content><![CDATA[<h1 id="leetcode的100题"><a href="#leetcode的100题" class="headerlink" title="leetcode的100题"></a>leetcode的100题</h1><p><strong>总结算法：哈希，双指针，递归，迭代，快慢指针，深度优先搜索，广度优先搜索（二叉树常用），贪心算法，动态规划，分治算法</strong></p>
+<h3 id="相交链表（掌握第一个算法）"><a href="#相交链表（掌握第一个算法）" class="headerlink" title="相交链表（掌握第一个算法）"></a>相交链表（掌握第一个算法）</h3><p>算法一：采用哈希集进行存储数据，先保存一个链表的数据，在通过对比第二个链表结点，如果存在已经被标记的结点，就说明两个链表相交，如果遍历完哈希集合，依旧没有相同结点，则证明没有相交</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) &#123;</span><br><span class="line">        unordered_set&lt;ListNode *&gt; visited;</span><br><span class="line">        ListNode *temp=headA;</span><br><span class="line">        while(temp!=nullptr)//将数据先存入在哈希表中</span><br><span class="line">        &#123;</span><br><span class="line">            visited.insert(temp);</span><br><span class="line">            temp=temp-&gt;next;</span><br><span class="line">        &#125;</span><br><span class="line">        temp =headB;</span><br><span class="line">        while(temp !=nullptr)</span><br><span class="line">        &#123;</span><br><span class="line">            if(visited.count(temp))//遍历第二个单链表，是否存在相同结点</span><br><span class="line">            &#123;</span><br><span class="line">                return temp;</span><br><span class="line">            &#125;</span><br><span class="line">            temp=temp-&gt;next;</span><br><span class="line">        &#125;</span><br><span class="line">        return nullptr;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>算法二：采用双指针的方法，我通过计算链表长度之后，将两个链表的起点一致，然后用两个指针分别遍历两个链表，当两个指针指向同一个结点的时候，返回相交结点。如果没有相交结点，证明两条链表没有相交，返回空</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) &#123;</span><br><span class="line">       if(headA==NULL&amp;&amp;headB==NULL)</span><br><span class="line">      return NULL;</span><br><span class="line">      ListNode *p=headA;//用临时指针来保存原来指针</span><br><span class="line">      ListNode *q=headB;</span><br><span class="line">      int len1=0;</span><br><span class="line">      int len2=0;</span><br><span class="line">       while(p!=NULL)//通过这个临时指针来记录链表长度</span><br><span class="line">       &#123;</span><br><span class="line">         len1++;</span><br><span class="line">         p=p-&gt;next;</span><br><span class="line">       &#125;</span><br><span class="line">       while(q!=NULL)</span><br><span class="line">       &#123;</span><br><span class="line">       len2++;</span><br><span class="line">       q=q-&gt;next;</span><br><span class="line">       &#125;</span><br><span class="line">       if(len1&lt;len2)</span><br><span class="line">       &#123;</span><br><span class="line">         for(int i=0;i&lt;len2-len1;i++)//将两个链表的起点一致</span><br><span class="line">         &#123;</span><br><span class="line">            headB=headB-&gt;next;</span><br><span class="line">         &#125;</span><br><span class="line">       &#125;</span><br><span class="line">       else</span><br><span class="line">       &#123;</span><br><span class="line">        for(int i=0;i&lt;len1-len2;i++)</span><br><span class="line">        &#123;</span><br><span class="line">            headA=headA-&gt;next;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">       &#125;</span><br><span class="line">       while(headA!=NULL)//同时移动两个指针，查看是否存在相交节点</span><br><span class="line">       &#123;</span><br><span class="line">        if(headA==headB)</span><br><span class="line">        &#123;</span><br><span class="line">            return headA;</span><br><span class="line">        &#125;</span><br><span class="line">        headA=headA-&gt;next;</span><br><span class="line">        headB=headB-&gt;next;</span><br><span class="line">       &#125;</span><br><span class="line">       return NULL;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="中序遍历"><a href="#中序遍历" class="headerlink" title="中序遍历"></a>中序遍历</h3><p>方法一：对二叉树进行中序遍历，可以用递归和迭代两种方法，该方法采用的是迭代方法，借助栈来完成算法的实现。</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    vector&lt;int&gt; inorderTraversal(TreeNode* root) &#123;</span><br><span class="line">      vector&lt;int&gt;  res;//用容器定义了一个数组来存储遍历序列</span><br><span class="line">      stack&lt;TreeNode*&gt;  stk;//定义栈来完成中序遍历</span><br><span class="line">      while(root!=nullptr||!stk.empty())  //判断树或者栈是否为空</span><br><span class="line">      &#123;</span><br><span class="line">        while(root!=nullptr)  //根结点不为空，一直访问左子树直到所有左子树进站</span><br><span class="line">        &#123;</span><br><span class="line">            stk.push(root);</span><br><span class="line">            root=root-&gt;left;</span><br><span class="line">        &#125;</span><br><span class="line">        root=stk.top(); //获取栈顶结点，加入数组存储</span><br><span class="line">        stk.pop();//删除栈顶元素</span><br><span class="line">        res.push_back(root-&gt;val); //将获取结点的元素值放入数组存储</span><br><span class="line">        root=root-&gt;right; //遍历右子树</span><br><span class="line">      &#125;</span><br><span class="line">      return res;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>方法二：递归方法，可以通过递归的方式对二叉树进行遍历，需要一个递归的功能函数，和实现递归调用的主函数</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    void Inorder(TreeNode* root,vector&lt;int&gt;&amp; res)</span><br><span class="line">    &#123;</span><br><span class="line">        if(root==nullptr)&#123;</span><br><span class="line">            return;</span><br><span class="line">        &#125;</span><br><span class="line">        Inorder(root-&gt;left,res);</span><br><span class="line">        res.push_back(root-&gt;val);</span><br><span class="line">        Inorder(root-&gt;right,res);</span><br><span class="line">    &#125;</span><br><span class="line">    vector&lt;int&gt; inorderTraversal(TreeNode* root) &#123;</span><br><span class="line">       vector&lt;int&gt; res;</span><br><span class="line">       Inorder(root,res);</span><br><span class="line">       return res;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="反转链表"><a href="#反转链表" class="headerlink" title="反转链表"></a>反转链表</h3><p>采用双指针的方法，对链表进行反转，一个指针保存当前节点，一个指针用来反转，每次对两个结点进行反转，如果有头结点，就从首元结点开始即head-&gt;next开始，反转到最后将首元结点和头结点相接，如果没有头结点就直接从第一个结点，head开始反转</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    ListNode* reverseList(ListNode* head) &#123;</span><br><span class="line">        if(head==NULL)//只有头指针</span><br><span class="line">        &#123;</span><br><span class="line">            return NULL;</span><br><span class="line">        &#125;</span><br><span class="line">        ListNode *pre=NULL;</span><br><span class="line">        ListNode *cur=head;</span><br><span class="line">        ListNode *next;</span><br><span class="line">        while(cur!=NULL)//开始反转</span><br><span class="line">        &#123;</span><br><span class="line">            next=cur-&gt;next;</span><br><span class="line">            cur-&gt;next=pre;</span><br><span class="line">            pre=cur;</span><br><span class="line">            cur=next;</span><br><span class="line">        &#125;</span><br><span class="line">      return pre;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="回文链表"><a href="#回文链表" class="headerlink" title="回文链表"></a>回文链表</h3><p>使用一个数组，先将数据存储起来，然后通过双指针，从开始和末尾对数组进行遍历判断数值是否相同，还有个快慢指针的方法</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    bool isPalindrome(ListNode* head) &#123;</span><br><span class="line">        vector&lt;int&gt; nums;//定义个数组容器</span><br><span class="line">        if(head==nullptr)</span><br><span class="line">        &#123;</span><br><span class="line">            return 0;</span><br><span class="line">        &#125;</span><br><span class="line">        while(head!=nullptr)</span><br><span class="line">        &#123;</span><br><span class="line">            nums.push_back(head-&gt;val);//将链表的val值都存到数组里面</span><br><span class="line">            head=head-&gt;next;</span><br><span class="line">        &#125;</span><br><span class="line">        int low=0;</span><br><span class="line">        int high=nums.size()-1;</span><br><span class="line">        while(low&lt;high)//使用双指针进行首尾对比</span><br><span class="line">        &#123;</span><br><span class="line">            if(nums[low]!=nums[high])&#123;</span><br><span class="line">              return false;</span><br><span class="line">            &#125;</span><br><span class="line">            low++;</span><br><span class="line">            high--;</span><br><span class="line">        &#125;</span><br><span class="line">        return true;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="环形链表"><a href="#环形链表" class="headerlink" title="环形链表"></a>环形链表</h3><p>使用STL标准模板可以中的无序哈希集合，通过集合保存链表中的指针，当有已经出现过的指针再次出现的时候，就是环形链表的产生，区别于此方法，还有个快慢指针</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    bool hasCycle(ListNode *head) &#123;</span><br><span class="line">       unordered_set&lt;ListNode*&gt; seen;</span><br><span class="line">       while(head!=NULL)&#123;</span><br><span class="line">       if(seen.count(head))&#123;</span><br><span class="line">        return true;</span><br><span class="line">       &#125;</span><br><span class="line">       seen.insert(head);</span><br><span class="line">       head =head-&gt;next;</span><br><span class="line">       &#125;</span><br><span class="line">       return false;</span><br><span class="line">        </span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>快慢指针：快指针在前，慢指针在后。存在环的情况下两个会相遇</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    bool hasCycle(ListNode *head) &#123;</span><br><span class="line">      if(head ==NULL||head-&gt;next==NULL)&#123;</span><br><span class="line">            return false;</span><br><span class="line">      &#125;</span><br><span class="line">      ListNode* low=head;</span><br><span class="line">      ListNode* high=head-&gt;next;</span><br><span class="line">      while(low!=high)&#123;</span><br><span class="line">        if(high==NULL||high-&gt;next==NULL)&#123;</span><br><span class="line">            return false;</span><br><span class="line">        &#125;</span><br><span class="line">         low=low-&gt;next;//快指针</span><br><span class="line">         high=high-&gt;next-&gt;next;//慢指针</span><br><span class="line">      &#125;</span><br><span class="line">      return true;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="合并链表"><a href="#合并链表" class="headerlink" title="合并链表"></a>合并链表</h3><p>方法一，创建一个头节点，然后遍历两个链表比较大小，依次插入新创建的头节点后，同时保持指针向后移动，在最后如果有至多一个节点没有插入的话，将其接入到合并链表的末尾</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) &#123;</span><br><span class="line">       ListNode *prehead=new ListNode(-1);//新建头节点</span><br><span class="line">       ListNode* pre=prehead;</span><br><span class="line">        while(list1!=nullptr&amp;&amp;list2!=nullptr)</span><br><span class="line">        &#123;</span><br><span class="line">            if(list1-&gt;val&lt;list2-&gt;val)&#123;</span><br><span class="line">               pre-&gt;next=list1;</span><br><span class="line">               list1=list1-&gt;next;</span><br><span class="line">            &#125;</span><br><span class="line">            else&#123;</span><br><span class="line">                pre-&gt;next=list2;</span><br><span class="line">                list2=list2-&gt;next;</span><br><span class="line">            &#125;</span><br><span class="line">            pre=pre-&gt;next;</span><br><span class="line">        &#125;</span><br><span class="line">        pre-&gt;next=list1==nullptr?list2:list1;//末尾存在剩余</span><br><span class="line">        return prehead-&gt;next;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>方法二，递归方法</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    ListNode* mergeTwoLists(ListNode* l1, ListNode* l2) &#123;</span><br><span class="line">        if (l1 == nullptr) &#123;</span><br><span class="line">            return l2;</span><br><span class="line">        &#125; else if (l2 == nullptr) &#123;</span><br><span class="line">            return l1;</span><br><span class="line">        &#125; else if (l1-&gt;val &lt; l2-&gt;val) &#123;</span><br><span class="line">            l1-&gt;next = mergeTwoLists(l1-&gt;next, l2);//归并排序</span><br><span class="line">            return l1;</span><br><span class="line">        &#125; else &#123;</span><br><span class="line">            l2-&gt;next = mergeTwoLists(l1, l2-&gt;next);</span><br><span class="line">            return l2;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="求二叉树的深度，即高度"><a href="#求二叉树的深度，即高度" class="headerlink" title="求二叉树的深度，即高度"></a>求二叉树的深度，即高度</h3><p>方法一，采用深度优先搜索的方法，通过递归来比较左右子树的高度，在加上根节点</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    int maxDepth(TreeNode* root) &#123;</span><br><span class="line">        if (root == nullptr) return 0;//判断二叉树是否为空</span><br><span class="line">        return max(maxDepth(root-&gt;left), maxDepth(root-&gt;right)) + 1;//递归调用，获取左右子树的树高</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>方法二，采用广度优先算法，借用队列来实现求树的深度，将树的每一次左右子树都进队，获取出队元素，将每一层出队后记录一层树高，最后所有元素出队后，得到二叉树的深度</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    int maxDepth(TreeNode* root) &#123;</span><br><span class="line">        if(root==nullptr)&#123;</span><br><span class="line">            return 0;</span><br><span class="line">        &#125;</span><br><span class="line">       queue&lt;TreeNode*&gt; Q;//队列，存储节点指针</span><br><span class="line">       Q.push(root);</span><br><span class="line">       int ans=0;</span><br><span class="line">       while(!Q.empty())&#123;</span><br><span class="line">         int sz=Q.size();获取队列长度，即每一层元素的个数</span><br><span class="line">         while(sz&gt;0)&#123;</span><br><span class="line">            TreeNode* node=Q.front();Q.pop();//获取队头元素，出队</span><br><span class="line">            if(node-&gt;left)Q.push(node-&gt;left);//将左右子树进队</span><br><span class="line">            if(node-&gt;right)Q.push(node-&gt;right);</span><br><span class="line">            sz-=1;//将记录的每层的队列长度出队</span><br><span class="line">         &#125;</span><br><span class="line">         ans+=1;//深度   即层数加一</span><br><span class="line">       &#125;</span><br><span class="line">       return ans;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="反转二叉树"><a href="#反转二叉树" class="headerlink" title="反转二叉树"></a>反转二叉树</h3><p>方法，取一个临时的结点指针，然后借用这个临时的结点指针，将根结点，左孩子，右孩子进行交换，然后递归调用每个左右子树</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    TreeNode* invertTree(TreeNode* root) &#123;</span><br><span class="line">        if(root==nullptr)&#123;</span><br><span class="line">            return 0;</span><br><span class="line">        &#125;</span><br><span class="line">        TreeNode *tmpNode=root-&gt;left;</span><br><span class="line">        root-&gt;left=root-&gt;right;</span><br><span class="line">        root-&gt;right=tmpNode;</span><br><span class="line">        invertTree(root-&gt;left);</span><br><span class="line">        invertTree(root-&gt;right);</span><br><span class="line">        return root;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="求对称的二叉树"><a href="#求对称的二叉树" class="headerlink" title="求对称的二叉树"></a>求对称的二叉树</h3><p>方法，就是判断树是否为镜像，先判断结点是否对称，在判断结点值是否对称</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    bool ismrrior(TreeNode*left,TreeNode* right)&#123;</span><br><span class="line">        if(left==nullptr&amp;&amp;right==nullptr)&#123;//判断左右子树结点是否为空，都为空就对称</span><br><span class="line">            return true;</span><br><span class="line">        &#125;</span><br><span class="line">        else if(left==nullptr||right==nullptr)&#123;//一个不为空就不对称</span><br><span class="line">            return false;</span><br><span class="line">        &#125;</span><br><span class="line">        return (left-&gt;val==right-&gt;val&amp;&amp;ismrrior(left-&gt;left,right-&gt;right)&amp;&amp;ismrrior(right-&gt;left,left-&gt;right));//保证第二层的两个结点值相等，递归后面结点</span><br><span class="line">    &#125;</span><br><span class="line">    bool isSymmetric(TreeNode* root) &#123;</span><br><span class="line">         return ismrrior(root-&gt;left,root-&gt;right);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="构建二叉搜素树，即构建二叉树"><a href="#构建二叉搜素树，即构建二叉树" class="headerlink" title="构建二叉搜素树，即构建二叉树"></a>构建二叉搜素树，即构建二叉树</h3><p>方法，采用中序遍历，在有序的数组中，先确定中间结点为根结点，最后左右区间都为左右子树</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    TreeNode* helper(vector&lt;int&gt;&amp;nums,int left,int right )&#123;</span><br><span class="line">        if(left&gt;right)&#123;</span><br><span class="line">            return nullptr;</span><br><span class="line">        &#125;</span><br><span class="line">        int mid=(left+right)/2;//中间节点作为根结点</span><br><span class="line">        TreeNode* root=new TreeNode(nums[mid]);//新建根结点</span><br><span class="line">        root-&gt;left=helper(nums,left,mid-1);</span><br><span class="line">        root-&gt;right= helper(nums,mid+1,right);</span><br><span class="line">        return root;</span><br><span class="line">    &#125;</span><br><span class="line">    TreeNode* sortedArrayToBST(vector&lt;int&gt;&amp; nums) &#123;</span><br><span class="line">        return helper(nums,0,nums.size()-1);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="搜索插入位置"><a href="#搜索插入位置" class="headerlink" title="搜索插入位置"></a>搜索插入位置</h3><p>方法，二分查找，通过两个变量来记录下标位置，为left，right 或者low，high ,mid下标为中间位置，每次划分一半区间来搜索元素。</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    int searchInsert(vector&lt;int&gt;&amp; nums, int target) &#123;</span><br><span class="line">       int low=0;</span><br><span class="line">       int high=nums.size()-1;</span><br><span class="line">       while(low&lt;=high)&#123;</span><br><span class="line">        int mid=(low+high)/2;</span><br><span class="line">        if(nums[mid]&lt;target)&#123;</span><br><span class="line">            low=mid+1;</span><br><span class="line">        &#125;</span><br><span class="line">        else&#123;</span><br><span class="line">            high=mid-1;</span><br><span class="line">        &#125;</span><br><span class="line">       &#125;</span><br><span class="line">        return low;</span><br><span class="line">        </span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="求二叉树的直径"><a href="#求二叉树的直径" class="headerlink" title="求二叉树的直径"></a>求二叉树的直径</h3><p>方法，求二叉树的直径类似于求二叉树的深度，直径是指任意结点之间的最长路径。需要达到最长路径需求的会是从叶子结点到另外一个叶子节点的情况，这种情况下，就需要求左右子树的深度。左右子树的深度和的最大值就是二叉树的路径。路径长度即边数，同时也是路径上结点的个数减一</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    int ans=0;//全局变量用来记录长度</span><br><span class="line">    int depth(TreeNode* root)&#123;  //求深度函数</span><br><span class="line">    if(root==NULL)&#123;</span><br><span class="line">       return 0;</span><br><span class="line">    &#125;</span><br><span class="line">    int left=depth(root-&gt;left);</span><br><span class="line">    int right=depth(root-&gt;right);//此时的left和right都是左右子树的深度</span><br><span class="line">    ans=max(ans,left+right+1);//更新ans的值，ans存的是结点的数量</span><br><span class="line">    reutrn max(left,right)+1;//返回最大子树</span><br><span class="line">    &#125;</span><br><span class="line">    int diameterOfBinaryTree(TreeNode* root) &#123;</span><br><span class="line">    depth(root);</span><br><span class="line">    return ans-1;//边数等于结点数减一</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="买卖股票的最佳时机"><a href="#买卖股票的最佳时机" class="headerlink" title="买卖股票的最佳时机"></a>买卖股票的最佳时机</h3><p>方法，暴力解法，直接求出任意两个元素的差值，求最大值</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    int maxProfit(vector&lt;int&gt;&amp; prices) &#123;</span><br><span class="line">        int n=(int)prices.size();</span><br><span class="line">        int ans=0;</span><br><span class="line">        for(int i=0;i&lt;n;i++)&#123;</span><br><span class="line">            for(int j=i+1;j&lt;n;j++)&#123;</span><br><span class="line">                ans=max(ans,prices[j]-prices[i]);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        return ans;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>方法二，贪心算法：求得局部最优解，</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    int maxProfit(vector&lt;int&gt;&amp; prices) &#123;</span><br><span class="line">        int minprice=INT_MAX;//找最小的价格</span><br><span class="line">        int maxprofit=0;//最大收益</span><br><span class="line">        for(int i=0;i&lt;prices.size();i++)&#123;</span><br><span class="line">        if(prices[i]&lt;minprice)&#123;//寻找最低的价格来扩大利润</span><br><span class="line">        minprice=prices[i];</span><br><span class="line">        &#125;</span><br><span class="line">        int profit=prices[i]-minprice;//计算差价</span><br><span class="line">        if(profit&gt;maxprofit)&#123;</span><br><span class="line">        maxprofit=profit;//寻找最大利润</span><br><span class="line">        &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        return maxprofit;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+]]></content>
+      <categories>
+        <category>学习笔记</category>
+        <category>算法</category>
+      </categories>
+      <tags>
+        <tag>算法</tag>
+        <tag>LeetCode</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>Linux操作系统</title>
+    <url>/2026/11/06/Linux%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/</url>
+    <content><![CDATA[<h2 id="目录结构及基本命令"><a href="#目录结构及基本命令" class="headerlink" title="目录结构及基本命令"></a>目录结构及基本命令</h2><p>linux知识框架</p>
+<h6 id="linux应用："><a href="#linux应用：" class="headerlink" title="linux应用："></a>linux应用：</h6><p>开发环境： gce&#x2F;g++ gdb 库</p>
+<p>进程赋值，替换，信号</p>
+<p>线程，多线程 并发 同步</p>
+<p>网络编程：tcp&#x2F;udp sclcct copll</p>
+<p>linux安装mysql </p>
+<p>git</p>
+<p>shell编程</p>
+<p>redis</p>
+<p>linux c&#x2F;c++项目</p>
+<p>Linux系统 服务器   招聘 面试 7,8个问题 多了11,12</p>
+<h5 id="目录结构"><a href="#目录结构" class="headerlink" title="目录结构"></a>目录结构</h5><p>&#x2F;根目录（ 最顶层）好比如C盘D盘</p>
+<p>在根目录下的示例文件夹   eg：boot ctc  bin lib var home usr proc root…</p>
+<p>配置信息在etc目录中，命令信息在bin文件中存放，lib存放的是库文件</p>
+<p>root文件夹是管理员的家目录</p>
+<p>都在home文件下的两个用户的家目录(因为linux系统是多用户访问，同时登录)   &#x2F;home&#x2F;stu  stu这个用户的家目录  &#x2F;home&#x2F;xiaowang 该用户的家目录     须知：所有的文件都放在家目录，不同用户的家目录不一样。$显示的是在用户的操纵下，#显示的是在管理员的操作下</p>
+<p>cd &#x2F; 去根目录     cd 切换路径      pwd 显示当前位置    ls 显示当前位置有哪些文件 </p>
+<p>cd .. 回到上一层    cd ~迅速回到家目录  ~显示为在家目录下   命令和参数之间用空格隔开</p>
+<p>touch 创建普通文件   mkdir 创建目录文件（文件夹）  </p>
+<p>ls -l 查看文件属性</p>
+<p>文件类型：-普通文件（归档） d目录（文件夹）设备 管道  链接 套接字 ，文件类型通过第一个符号区分，还有权限，如图所示</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20260207210551604.png" alt="null"><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469181842-cd36f890-5386-4150-8c38-56a80213e683.png" alt="img"></p>
+<p>先是属主（u），再是同组（g），最后是其他人（o），权限的解读  r 读 ，w写 ，x执行  chmod命令可以改变文件权限  中间减号代表占位     权限有 读（r，4）、写（w，2）、执行（x，1）对应数字修改法，eg：chmod  762   main.c  的权限为 rwx rw- r–   7 &#x3D;4+2+1（rwx） 6&#x3D;4+2（rw-）  4（r–）</p>
+<p>文件权限的修改如下图所示</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20260207213044536.png" alt="null"><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469206505-7795c722-2e01-401d-9444-ba9a0c9f8ae7.png" alt="img"></p>
+<p>绿色的文件，一般情况下为可执行的文件  </p>
+<p>cat 加文件名可以将文件内容打印到控制台  cp命令可以复制文件 eg：cp main.c   test.c,同时也可以将文件拷贝到其他文件夹中，eg cp main.c  tmp，即将mian.c文件复制到tmp文件夹中</p>
+<p>cp .. &#x2F;test.c（上一层文件）  .（当前文件） -&gt;拷到了test.c中有绝对路径    ..代表上一层  （一个点代表当前位置 两个点代表上一层位置）</p>
+<p>拷贝对象不是普通文件的时候 前面加-r   eg cp -r 文件夹 新文件夹</p>
+<p>rm 删除文件，可以删除当前路径下的文件，也可以删除绝对路径下的文件</p>
+<p> rm -rf删除文件夹（直接删）前提有权限 </p>
+<p>rm -f 删除普通文件（直接删）前提有权限</p>
+<p> rm -r 文件夹名称 删除文件夹</p>
+<p>ls -a显示隐藏文件</p>
+<p>mv 移动文件 同时也可以进行改名操作，在文件夹后斜杠加新名称，当前位置移动到当前位置，也是一种改名操作</p>
+<p>gcc  编译文件</p>
+<h2 id="命令"><a href="#命令" class="headerlink" title="命令"></a>命令</h2><p>基本命令</p>
+<p>cd pwd  ls touch mkdir rm cp mv</p>
+<h5 id="vi-vim-文本编辑器"><a href="#vi-vim-文本编辑器" class="headerlink" title="vi&#x2F;vim 文本编辑器"></a>vi&#x2F;vim 文本编辑器</h5><p>：wq保存退出     ：w只保存   ：q退出（未改变文件） ：q！（不保存退出）</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20260208125757271.png" alt="null"><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469243791-0f611e03-e44b-4cf4-8ff4-bec4e7a100d7.png" alt="img"></p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20260208130013548.png" alt="null"><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469252678-5bc6f65e-338b-450c-8564-306d2fc63a4d.png" alt="img"></p>
+<p>.&#x2F;后面只能跟绿色文件   .&#x2F;文件夹名即运行程序   绝对路径加文件名也可以运行文件   vi+新文件名可以直接创建 编译文件</p>
+<p>在vim下的快捷键命令，可以自己查（ai查）</p>
+<p>find命令可以查找文件夹</p>
+<p>grep命令 过滤作用，查找某个信息的时候可以使用</p>
+<p>字符串的搜索   &#x2F;string 向下搜索    ？string 向上搜索</p>
+<h5 id="ps命令"><a href="#ps命令" class="headerlink" title="ps命令"></a>ps命令</h5><p>ps 查看终端中运行的进程 -&gt; ps -f 可以查看父进程-&gt;ps -ef 可以查看整个终端的进程</p>
+<p>PID  进程的ID号   PPID（父进程）</p>
+<p>jobs 查看后台运行的程序</p>
+<p>bg 后台</p>
+<p>fg 前台</p>
+<h5 id="是指运行后台程序"><a href="#是指运行后台程序" class="headerlink" title="&amp;-&gt;是指运行后台程序"></a>&amp;-&gt;是指运行后台程序</h5><p>操作系统：管理 进程，内存， 文件</p>
+<p>内核 是  tcsh、bash、sh</p>
+<p>ctrl +c结束（仅限于前台）</p>
+<p>kill -9+id号 直接将该进程杀死</p>
+<p>kill 杀死</p>
+<p>ctrl+z 停止</p>
+<p>进程可以前后台切换</p>
+<p>命令-&gt;插入 i光标前插入，a光标后插入，o光标的下一行开辟新行插入 I在行头 A在末尾 O在上一行</p>
+<p>插入到命令 ESC</p>
+<p>-bash 命令解释器-执行命令</p>
+<p>find 查找 -namc （按名称搜索）+文件名</p>
+<h5 id="查看文件的命令"><a href="#查看文件的命令" class="headerlink" title="查看文件的命令"></a>查看文件的命令</h5><p>cat more less head tail</p>
+<p>cat 可以连接两个文件，也可以打印内容</p>
+<p>采用cat命令进行内容写入时，结束时用 ctrl+d</p>
+<p>cat  aa  bb &gt;a.txt       &gt;让内容写到了a.txt文件中  —直接将打印的内容打印在文本上   可以将两个文件内容进行合并</p>
+<p>more 查看命令可以分屏显示    less 可以一直看   head 只显示文件开始的几行，tail可以看文件的后几行</p>
+<p>（| 管道  ） 可以在进程间通信，即在两个进程（命令）之间传递数据（输出的内容）</p>
+<p>可以把管道看成一个文件</p>
+<p>man 是一个帮助文档命令  man grep 就可以查帮助了，如果重命则需要加入序号，进行区分   1 命令  2 系统调用 3 库函数</p>
+<p>printf在linux下既是一个命令，也是一个函数</p>
+<p>系统调用都是在内核中实现</p>
+<p>wc命令 可以统计文件行数和字符数 之类的，具体可以查命令的作用</p>
+<p>runlevel 可以查看运行级别</p>
+<h5 id="文化压缩与解压命令"><a href="#文化压缩与解压命令" class="headerlink" title="文化压缩与解压命令"></a>文化压缩与解压命令</h5><p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20260305152652359.png" alt="null"><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469272515-4e2773b3-487d-474a-9b9a-ab6a3eaa4487.png" alt="img"></p>
+<p>tar命令可以打和解包，gzip为压缩包的命令，打包后要进行压缩  </p>
+<p>top命令可以查看进程资源，类似于任务管理器</p>
+<p>在一个操作系统下可以添加多个用户，在&#x2F;etc&#x2F;passwd 文件夹下增添用户，新用户是在家目录下，userdel -r  用户名，可以删除用户</p>
+<p>passwd即是在家目录下的一个文件，也是一个可以修改密码的命令</p>
+<h5 id="grep"><a href="#grep" class="headerlink" title="grep"></a>grep</h5><p> 过滤   grep -i 忽略大小写  grep -c  查看行数 grep -v取反</p>
+<p>|管道 </p>
+<p>可以在两个进程（命令）之间传递数据（输出的内容）</p>
+<h5 id="man-帮助文档"><a href="#man-帮助文档" class="headerlink" title="man 帮助文档"></a>man 帮助文档</h5><p>1.命令   2.系统调用   3.库函数</p>
+<p>wc 统计个数 -c按照字符 -w按单词</p>
+<p>shutdown关机需要管理员权限 -h now立刻关机  -r now 立刻重启</p>
+<h6 id="runlevel-查看运行级别"><a href="#runlevel-查看运行级别" class="headerlink" title="runlevel 查看运行级别"></a>runlevel 查看运行级别</h6><p>0 关机 1 单用户模式  2 多用户无网络模式 </p>
+<p>3 完全的多用户文本界面  4 未定义或自定义  5 图形化界面  6 重启</p>
+<h5 id="文件的压缩和解压"><a href="#文件的压缩和解压" class="headerlink" title="文件的压缩和解压"></a>文件的压缩和解压</h5><p>tar</p>
+<p>c创建包文件</p>
+<p>f指定目标为文件而不是设备</p>
+<p>v显示过程</p>
+<p>t显示包中的内容而不释放</p>
+<p>x释放包中的内容</p>
+<p>zGNU版本新加的，使得tar有压缩和解压的功能</p>
+<p> tar zxf+文件名 解包（一步到位）</p>
+<p>gzip -d+问价名 解压缩</p>
+<p>tar xf+文件名 解包</p>
+<p>top 查看资源管理 </p>
+<h5 id="用户管理命令"><a href="#用户管理命令" class="headerlink" title="用户管理命令"></a>用户管理命令</h5><p>useradd&#x2F;adduser  创建新用户</p>
+<p>userdel 删除用户</p>
+<p>passwd+用户名	也可以修改密码</p>
+<h5 id="ELF-二进制运行程序的标志（代码编译链接的过程）"><a href="#ELF-二进制运行程序的标志（代码编译链接的过程）" class="headerlink" title="ELF 二进制运行程序的标志（代码编译链接的过程）"></a>ELF 二进制运行程序的标志（代码编译链接的过程）</h5><p>main.c-&gt;main.exe &#x2F;main  （Linux直接不跟后缀名）</p>
+<p>预编译  gcc -E main.c -o main.i </p>
+<p>编译 gcc -S main.i -o main.s</p>
+<p>汇编 gcc -c main.s -o main.o</p>
+<p> 链接 gcc main.o -o main&#x2F;gcc -o main main.c</p>
+<p>什么是预编译</p>
+<h2 id="makefile-gdb"><a href="#makefile-gdb" class="headerlink" title="makefile-gdb"></a>makefile-gdb</h2><p>which 查看命令在哪里</p>
+<p>Linux 可执行 格式 ELF 目标文件</p>
+<p>Windows 可执行 PE </p>
+<p>在linux下的基本命令都在&#x2F;usr&#x2F;bin目录下</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20260313200613406.png" alt="null"><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469308603-e87faa4f-3c8e-4e01-b600-d5bd5d7b7d21.png" alt="img"></p>
+<p>代码编译分为四步，这个错误是因为函数都在不同的.c文件中，因此需要我们将不同的.c文件，预编译、编译、汇编后，最后链接在一起</p>
+<h6 id="多个文件如何编译"><a href="#多个文件如何编译" class="headerlink" title="多个文件如何编译"></a>多个文件如何编译</h6><p>makefile 管理工程 自动化工程  make</p>
+<p>makefile文件有两种命名形式 Makefile makefile</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773470630589-3390e9da-5292-4226-85a9-1cc2c93e112b.png" alt="img"></p>
+<p>在makefile文件中建立文件的依赖，从而实现多个文件编译  ，输入make命令直接运行</p>
+<p>makefile文件一般是采用工具来实现的，不用手动编辑</p>
+<p>在C++下会使用Cmake工具去整理makefile文件去管理工程</p>
+<p>运行时错误 1.语法错误 2.运行时错误 （调试代码）</p>
+<h6 id="调试的对象是：运行着的对象（进程）"><a href="#调试的对象是：运行着的对象（进程）" class="headerlink" title="调试的对象是：运行着的对象（进程）"></a>调试的对象是：运行着的对象（进程）</h6><p>gcc -o main main.c -g &#x2F;gcc -g -o main main.c（调试版本）</p>
+<p>gdb main</p>
+<p>l 显示代码</p>
+<p>b+行号 加断点</p>
+<p>r 运行程序</p>
+<p>n 单步执行</p>
+<p>p打印</p>
+<p>q退出</p>
+<p>l+n 跳到n行</p>
+<p>info  break 查看断点信息</p>
+<p>delete +断点编号 删除断点</p>
+<p>c 直接执行到下一个断点处</p>
+<p>s 进入函数</p>
+<p>finish 跳出这个函数</p>
+<p>b +函数名 直接在函数名处加断点</p>
+<p>bt 查看函数调用的栈关系</p>
+<p>display  一直显示</p>
+<h2 id="静态库共享库"><a href="#静态库共享库" class="headerlink" title="静态库共享库"></a>静态库共享库</h2><h5 id="库文件"><a href="#库文件" class="headerlink" title="库文件"></a>库文件</h5><p>库：预先编译好的方法的集合</p>
+<h6 id="静态库和共享库"><a href="#静态库和共享库" class="headerlink" title="静态库和共享库"></a>静态库和共享库</h6><p>静态库特点</p>
+<p>共享库特点</p>
+<p>静态库 libxx.a</p>
+<p>共享库 libxx.so</p>
+<p>lib是前缀 ，.a  .so是后缀</p>
+<p>编译链接c库是默认的，其他的库不知道链接，因此要告诉库链接 main.c-&gt;main.o链接1</p>
+<p>eg：gcc -o main main.c  -L.(路径)  -lfoo(库名)</p>
+<p>一般写的是 gcc -o main main.c -lfoo</p>
+<p>静态库和共享库系统默认会先试用静态库</p>
+<p>环境变量 LD_LIBRARY_PATH</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773663852219-f975e474-2e42-438a-9f6e-c077b33c21b4.png" alt="img"></p>
+<p>如图，此时的main程序就链接这libc.so.6共享库，头文件只是声明，函数会打包实现在库函数当中</p>
+<p>库的 作用是通过将汇编的文件整体打包，可以更好的调用</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773802852215-61760ca9-9e72-442f-9e5b-a8e411188624.png" alt="img"></p>
+<p>使用库的命令，其中-L写库的位置路径 ，-l后跟的是库名</p>
+<p>库函数需要你先将函数实现在.c文件中，然后在进行汇编，最后都打包在静态库或者共享库中，打包的都是汇编后的.o文件</p>
+<p>当系统中同时存有静态库和共享库的时候，系统会默认先试用共享库</p>
+<p>共享库移动到include头文件下，也是可以找到链接库的</p>
+<p>LD_LIBRART_PATH&#x3D;这个命令可以指定当前位置下的共享库进行链接  </p>
+<h6 id="静态库和共享库的区别"><a href="#静态库和共享库的区别" class="headerlink" title="静态库和共享库的区别"></a>静态库和共享库的区别</h6><p>静态库，用到的方法会包含到可执行程序中</p>
+<p>共享库，用到的方法只做标记，并不包含到可执行程序中，在运行程序时才动态链接</p>
+<p>静态库&#x3D;&#x3D;动态链接库</p>
+<h2 id="fork进程"><a href="#fork进程" class="headerlink" title="fork进程"></a>fork进程</h2><p>计算机可以抽象为下面这幅图来理解</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773824737869-d54851f6-62f3-424f-beda-e552bf8824a0.png" alt="img"></p>
+<p>操作系统就是：管理计算机上的软硬件资源，为用户提供一个交互的接口</p>
+<p>进程：是指一个正在运行的程序</p>
+<p>struct task_struct </p>
+<p>PCB进程控制块（进程描述符），进程存在的唯一标志</p>
+<p>当进程结束的时候，内存会被回收，PCB也会被释放</p>
+<p>进程状态： 就绪、运行、阻塞，三个非常基础的状态</p>
+<h6 id="内存管理"><a href="#内存管理" class="headerlink" title="内存管理"></a>内存管理</h6><p>简单分页：逻辑页 物理页  页表</p>
+<p>磁盘-》内存-》缓存-》寄存（内存越来越小，速度越来越快0）</p>
+<p>缓冲区-&gt;屏幕（硬件设备）</p>
+<p>刷新缓冲区的三种方式1 缓冲区满  2 刷新缓冲区  3 程序结束（刷新缓冲区）</p>
+<p>\n对于屏幕来说强制刷新缓冲区</p>
+<p>exit()-&gt;刷缓冲区-&gt;_exit() ——》 (真正退出进程)</p>
+<p>内存管理的相关概念</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1776672540107-71ca9656-95b4-4d6d-9148-31077f3932c1.png" alt="img"></p>
+<p>主函数的三个参数</p>
+<p>int main（int argc，char* argv[]，char*envp[]）</p>
+<h6 id="主函数-fork复制进程"><a href="#主函数-fork复制进程" class="headerlink" title="主函数 fork复制进程"></a>主函数 fork复制进程</h6><p>进程的复制是有内存空间的，父子进程是相对而言的 </p>
+<p>fork执行完之后，子进程才会出来，因此fork只复制一次（进行完成父子分开（独立））  在复制时在调用</p>
+<p>fork不会重复</p>
+<p>fork()的复制过程，先产生一个ID号，把父进程的程序给子进程复制一份，然后ID号替换过来</p>
+<p>fork()||fork()</p>
+<p>fork()&amp;&amp;fork()</p>
+<p>printf(“A\n”);打印三个A</p>
+<p>for(int i&#x3D;0;&lt;2;i++)</p>
+<p>{</p>
+<p>   fork();</p>
+<p>  printf(“A\n”);</p>
+<p>}&#x2F;&#x2F;打印出6个A</p>
+<p>for(int i&#x3D;0;&lt;2;i++)</p>
+<p>{</p>
+<p>   fork();6</p>
+<p>  printf(“A”);</p>
+<p>}&#x2F;&#x2F;打印出8个A</p>
+<p>目前看到的地址都是逻辑地址</p>
+<p>PCB进程控制符</p>
+<h2 id="地址空间-僵死进程"><a href="#地址空间-僵死进程" class="headerlink" title="地址空间-僵死进程"></a>地址空间-僵死进程</h2><p>（补充知识）每个进程都有虚拟地址空间：</p>
+<p>虚拟空间大小为32位 2的32次方是4G</p>
+<p>内核分区为代码段 数据段 堆 栈</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1774494684765-7abdb92d-da4a-4e94-b0c5-7fb84e5d15d5.png" alt="img"></p>
+<p>虚拟空间中 用户使用的空间小于等于3G 内核还有1G</p>
+<p>变量地址（逻辑地址）相对于全零地址的偏移量</p>
+<p>num main 可以列出main的地址</p>
+<p>逻辑地址是固定的</p>
+<p>操作系统能使用的物理内存上线</p>
+<p>32-&gt;4G </p>
+<p>当物理内存为2G时的话最大分配是2G</p>
+<p>虚拟内存 磁盘上划分一块空间然后当做内存来用，可以运行比物理空间更大内存空间的程序</p>
+<h6 id="僵死进程"><a href="#僵死进程" class="headerlink" title="僵死进程"></a>僵死进程</h6><p>子进程先结束，父进程没有wait获取退出码，子进程编程僵死进程</p>
+<p><strong>孤儿进程（父进程先结束 ）</strong>-&gt;重新分配父进程   一定会wait获取退出码</p>
+<p>使用wait要加头文件#include&lt;sys&#x2F;wait.h&gt;</p>
+<p>getpid()获取子进程的id号   getppid()获取父进程的id号</p>
+<p>写时拷贝，以页为单位，通过共享来提高效率</p>
+<p>open&#x2F;road&#x2F;write&#x2F;close</p>
+<p>fopen这是个库函数-&gt;open系统调用</p>
+<p>printf()-writc()</p>
+<p>fork()</p>
+<h6 id="打开文件的操作"><a href="#打开文件的操作" class="headerlink" title="打开文件的操作"></a>打开文件的操作</h6><p>文件描述符 int fd;文件的操作是通过文件描述符实现的</p>
+<p>文件描述符一般都是整型</p>
+<p>在linux下，一切皆文件</p>
+<p>父进程打开的文件，fork后，子进程也可以访问，并且共享文件偏移量</p>
+<p>（先open后fork和先fork后open的两个结果是完全不一样的）</p>
+<p>int open（第三个参数是权限） </p>
+<p>文件操作，要引入头文件#include&lt;fcntl.h&gt;</p>
+<p>文件存在忽略0_CREAT</p>
+<p>文件操作，一般流程是进行 ，先打开，后写入，最后在进行关闭操作</p>
+<p>文件的创建的判断：失败用用-1来判断，成功会返回有效值</p>
+<p>文件表</p>
+<p>0 stdin（键盘）  1 stdout（屏幕）  2 stderr（） 3…等</p>
+<p>任何文件启动后这前三个数据就会被启动</p>
+<h2 id="exec替换"><a href="#exec替换" class="headerlink" title="exec替换"></a>exec替换</h2><p>进程替换 exec系列</p>
+<p>execl 替换 execlp  execle</p>
+<p>execv  execvp</p>
+<p>execve系统调用</p>
+<p>fork+exec一般一块使用，复制进程后，替换成可执行的程序</p>
+<h1 id="Mybash的实现"><a href="#Mybash的实现" class="headerlink" title="Mybash的实现"></a>Mybash的实现</h1><p>strtok可以分隔字符串</p>
+<p>fflush命令将缓冲区的数据强制刷新出来</p>
+<p>strcmp函数比较，如果相等返回值是0，不相等会返回正负数</p>
+<p>复杂的linux命令有的是调用的接口</p>
+<h2 id="管道"><a href="#管道" class="headerlink" title="管道"></a>管道</h2><p>玩进程间通信（IPC）：管道 信号量 共享内存 消息队列 套接字</p>
+<p>管道分：有名管道  无名管道  ——管道相当于一个内存缓冲区</p>
+<p>mkfifo命令可以创建有名管道，</p>
+<p>通信方式有半双工和全双攻两种，半双工是单向，全双工是双向</p>
+<p>打开管道的条件：一个读打开，一个写打开，对于管道来说，要么只读要么只写</p>
+<p>当管道的写端，关闭后，该端，read（）会返回0</p>
+<p>管道也是存在内存大小</p>
+<p>open（）阻塞 必须是两个进程一起打开，并且是一读，一个写，因此打开一个进程的时候会阻塞。</p>
+<p>创建管道 mkfifo fifo</p>
+<p>写关闭，读返回0    读关闭，写异常，终止？</p>
+<p>1.有名和无名的区别：有名可以在任意两个进程间通信，无名只能在父子进程间通信</p>
+<p>2.管道通信方式：半双工</p>
+<p>3.写入管道的数据在哪里：在内存</p>
+<p>pipe 创建无名管道</p>
+<p>pipe（int fd[]）</p>
+<p>fd[0]读端</p>
+<p>fd[1]写端</p>
+<h2 id="复习"><a href="#复习" class="headerlink" title="复习"></a>复习</h2><p>目录结构：bin lib home（了解家目录） etc root proc  usr … 离开家目录没有权限</p>
+<p>命令：对文件操作：cp，rm，mv， vim&#x2F;vi，cat，more，head，tail，find，grep（先打开个文件，在这个文件中找需要的内容）</p>
+<p>进程；ps ，kill（结束进程），&amp;后台运行fg，bg，top（系统检测） </p>
+<p>用户管理 （了解）| tar包 压缩，解压(会解压xx.tar.gz)</p>
+<p>文件权限 chmod 会改权限r，w，x</p>
+<p>程序的编译</p>
+<p>gcc编译程序  预编译，编译，汇编，链接（程序员的自我修养2.1）</p>
+<p>单个文件 gcc -o main main.c</p>
+<p>多个文件 gcc -o main main.c add.c max.c</p>
+<p>makefile&#x2F;make   –cmake</p>
+<p>调试：GDB，-g调试信息   常见命令l，b，r，n，p，c，s，q</p>
+<p>库文件：静态库&#x2F;共享库  区别？</p>
+<p>libxx.a&#x2F;libxx.so</p>
+<p>进程：1.主函数参数，2.printf缓冲区 fork 复制进程，写时拷贝，并发运行|并行 僵死进程，产生原因，</p>
+<p>exec替换 ，信号，SIGINT，SIGCHLD…kill()发送信号，signal改变信号响应方式</p>
+<p>进程间通信（IPC）：管道，信号量，共享内存，消息队列，套接字</p>
+<h2 id="信号量-可以处理多线程和多进程"><a href="#信号量-可以处理多线程和多进程" class="headerlink" title="信号量(可以处理多线程和多进程)"></a>信号量(可以处理多线程和多进程)</h2><p>进程间通信</p>
+<p>管道 信号量（可以同步进程） 共享内存 消息队列 套接字</p>
+<p>临界资源和临界区  临界资源：同一时刻只允许一个进程访问的资源   临界区：访问临界资源的代码段</p>
+<p>如果两个进程要同时访问同于一个信号量的话，就得需要相同的key值</p>
+<p>共享内存消息队列</p>
+<p>ipcs 查看共享消息队列</p>
+<p>shmget 获取  shmat 指定信号量id （映射空间）  shmdt（断开映射） shmctl（初始化 移除功能）</p>
+<p>main 写入数据 test读取数据 不写入就不读取</p>
+<p>共享内存可以让两个进程同时使用</p>
+<p>p（对信号量减一） v（对信号量加一） 操作</p>
+<p>用两个信号量 一个控制main写入  一个控制test输出</p>
+<p>！！！共享内存用信号量控制用好</p>
+<p>共享消息队列。可以通过定义结构体来存放不同的数据结构  struct mess 定义对象</p>
+<p>IPC_CREAT|IPC_EXCL——&gt;全新创建信号量 </p>
+<p>信号量初始值是操作数目有0 1 2</p>
+<h2 id="线程"><a href="#线程" class="headerlink" title="线程"></a>线程</h2><p>线程：进程内部的一条执行路径</p>
+<p>进程：一个正在运行的程序</p>
+<p>同步：控制多个进程的先后顺序</p>
+<p>线程安全：多线程程序的无论调度顺序如何，都可以得到正确的结果</p>
+<p>strtok_r 可重入函数，也叫线程安全函数</p>
+<p>thread_xx(名字)（）线程函数–通过主函数调用</p>
+<p>为什么要用多线程？</p>
+<p>创建线程</p>
+<p>pthread.h &#x2F;&#x2F;头文件</p>
+<p>pthread_create()</p>
+<p>pthread_join() &#x2F;&#x2F;等待某个线程结束</p>
+<p>pthread_exit() &#x2F;&#x2F;退出线程</p>
+<p>gcc -o main main.c -lpthread（加库）</p>
+<p>一般都是主线程活到最后</p>
+<p>pthread_create(id，属性一般为空，线程函数名，返回值（可以为空）)</p>
+<p>线程函数可以返回全局变量给主函数</p>
+<p>多线程进程中 fork后只有一个路径</p>
+<p>父-》锁</p>
+<p>fork（）</p>
+<p>锁 父进程中用的是不是同一个</p>
+<p>1 父子进程用的不是同一个锁，fork时，锁被复制</p>
+<p>2子进程中锁的状态取决于复制时，父进程中锁的状态</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1792746764217-2b40477c-92d5-4923-871e-9e14211d79bc.png" alt="img"></p>
+<p>读写锁的初始化，加锁，解锁和销毁</p>
+<h2 id="网络编程"><a href="#网络编程" class="headerlink" title="网络编程"></a>网络编程</h2><p>tcp服务器   </p>
+<p>网络</p>
+<p>互联网</p>
+<p>ip地址：ipv4 4个字节</p>
+<p>端口号：short</p>
+<p>ip+port 地址–协议</p>
+<p>套接字 sockct（）数据的收发 相当于（手机）–》进程之间可以通信了   socket套接字也是文件描述符</p>
+<p>socket套接字地址结构</p>
+<p>分层：osi 模型七层     应用层 表示层 会话层 传输层 网络层 数据链路层 物理层 （从上到下）</p>
+<p>​                         四层  应用层 传输层 网络层 数据链路层（从上到下）</p>
+<p>**tcp连接  sockfd监听套接字 **滑动窗口进行流量控制</p>
+<p><strong>udp连接 ：无连接 不可靠 数据报服务</strong></p>
+<p>tcp特点和udp 的特点滑动窗口进行流量控制</p>
+<p>epoll</p>
+<p><strong>I&#x2F;O复用</strong></p>
+<p>可以同时监听多个文件描述符，但它本身是阻塞的 ，对提高程序性能有至关重要</p>
+<p>select&#x2F;poll&#x2F;epoll（linux）</p>
+<p>poll select 轮询方式检测  epoll 回调方式检测</p>
+<p>select系统调用</p>
+<p>在一段时间内，监听用户感兴趣的文件描述符的可读，可写和异常文件</p>
+<p>1.epoll_create 创建内核事件表  红黑树</p>
+<p>2.epoll_ctl 注册事件 添加 移除</p>
+<p>3.epoll_wait  获取就绪描述符 （就绪队列）</p>
+<p>内核事件表-&gt;就绪队列-&gt;返回给用户</p>
+<p>LT 描述符事件就绪后，如果没有处理或者没处理完，那么io函数会继续提醒用户，直到用户将事件处理完（可以不断提醒，直到事件处理完）</p>
+<p>ET 描述符事件就绪后，如果没有处理或者没处理完，那么io函数也不在提醒用户，</p>
+<p>LT（水平触发）和ET（边缘触发）的区别？</p>
+<p>LT 模式不容易丢数据  编程简单 系统开销大  </p>
+<p>ET 可能数据会被丢到缓冲区 只提醒一次  高效模式（提醒一次要把数据处理完）&#x2F;&#x2F;”循环“ 处理 &#x2F;&#x2F;描述符要设置为非阻塞</p>
+<p>select poll epoll 都具有 LT模式 epoll 具有ET模式 </p>
+<p>netstat -natp 查看缓冲区</p>
+<p>1.在调用io方法时，select，poll需要传入所有描述符 epoll每个描述符只需要穿一次</p>
+<p>2.内核实现： select&#x2F;poll轮训，O(n), epoll 注册回调函数方式</p>
+<p>3.io方法返回后，select&#x2F;poll需要遍历所有描述符，找就绪的O(n) epoll 直接得到就绪描述符O(1)</p>
+<p>epoll LT和ET两种模式</p>
+<p>select epoll （只有LT模式）区别</p>
+<p>看Linux高性能服务器编程 表格</p>
+<p>libevent网络库</p>
+<p>命令</p>
+<p>下载，编译-》库文件</p>
+<p>事件：fd，READ，fun（）</p>
+<p>注册、注销-&gt;libevent框架  就绪-&gt;调用回调函数 fun（）</p>
+<p>​                                                       -&gt;epoll事件循环</p>
+<p>1.定义libevent实例</p>
+<ol>
+<li>定义事件 添加事件</li>
+<li>启动事件循环</li>
+</ol>
+<h3 id="Libevent"><a href="#Libevent" class="headerlink" title="Libevent"></a>Libevent</h3><p>使用方式：1 定义livevent实例  2. 定义事件 添加事件  3 启动事件循环&#x2F;&#x2F;阻塞</p>
+<h2 id="Mysql"><a href="#Mysql" class="headerlink" title="Mysql"></a>Mysql</h2><p>1.数据库mysql   数据文件 数据库管理系统</p>
+<p>2.c&#x2F;s结构   mysql服务器（mysqld）与客户端（mysql客户端）连接</p>
+<p>mysql -uroot（mysql管理员用户）  -p； root 没有密码</p>
+<p>3.创建数据库</p>
+<p>mysql端口号是3306</p>
+<h1 id="视图-事务-索引"><a href="#视图-事务-索引" class="headerlink" title="视图 事务 索引"></a>视图 事务 索引</h1><h5 id="视图"><a href="#视图" class="headerlink" title="视图"></a>视图</h5><p>视图（View）是一种虚拟存在的表，对于使用视图的用户来说基本上是透明的。视图并不在数据库<br>中实际存放数据，它的数据来自定义视图时使用的基本表，并且是在使用视图时动态生成的。</p>
+<h5 id="为什么要使用视图"><a href="#为什么要使用视图" class="headerlink" title="为什么要使用视图"></a>为什么要使用视图</h5><p>简化复杂的sql操作，在编写查询后，可以方便的重用它而不必知道它的查询细节。<br>重复使用该sql语句。<br>使用表的组成部分而不是整个表。<br>保护数据，可以给用户授予表的特定部分的访问权限而不是整个表。<br>更改数据格式和表示。</p>
+<h5 id="性能问题"><a href="#性能问题" class="headerlink" title="性能问题"></a>性能问题</h5><p>因为视图不包含数据，所以每次使用视图时，都必须处理查询执行时所需的任一个检索。如果是多<br>个联结和过滤创建了复杂的视图或者嵌套了视图，可能会出现性能下降。</p>
+<p>show full tables; 会显示表和视图的类型</p>
+<p>drop view viewname;删除视图</p>
+<h5 id="索引"><a href="#索引" class="headerlink" title="索引"></a>索引</h5><p>索引是一种特殊的文件，它包含着对数据表里所有记录的引用指针。简单讲，就像一本书前面的目录，<br>能加快查询速度。</p>
+<p>b+树 分层固定，层数不多，结点多</p>
+<h5 id="每个列加索引好不好："><a href="#每个列加索引好不好：" class="headerlink" title="每个列加索引好不好："></a>每个列加索引好不好：</h5><p>每个列都加，要插入好多棵b+树，修改数据b+树都要发生改变，太麻烦所以每个列加索引不好。</p>
+<p>可以考虑作为索引的数据结构有如下几种，下面介绍下不同数据结构的特点：<br>hash表<br>二叉树<br>b树<br>b+树</p>
+<h5 id="为什么使⽤索引？"><a href="#为什么使⽤索引？" class="headerlink" title="为什么使⽤索引？"></a>为什么使⽤索引？</h5><p>通过创建唯⼀性索引，可以保证数据库表中每⼀⾏数据的唯⼀性。<br>可以⼤⼤加快数据的检索速度，这也是创建索引的最主要的原因。<br>帮助服务器避免排序和临时表<br>将随机IO变为顺序IO。<br>可以加速表和表之间的连接，特别是在实现数据的参考完整性⽅⾯特别有意义</p>
+<p>幻读：两个事务对一个表中数据进行查询，第一个事务对表中数据进行插入、删除、修改等操作，第二个事务没看到。</p>
+<p>一条sql语句自成事务</p>
+]]></content>
+      <categories>
+        <category>学习笔记</category>
+        <category>Linux</category>
+      </categories>
+      <tags>
+        <tag>Linux</tag>
+        <tag>操作系统</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>面试经验</title>
+    <url>/2026/11/28/%E9%9D%A2%E8%AF%95%E7%BB%8F%E9%AA%8C/</url>
+    <content><![CDATA[]]></content>
+      <categories>
+        <category>求职</category>
+        <category>面试</category>
+      </categories>
+      <tags>
+        <tag>面试</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>项目学习</title>
+    <url>/2026/11/06/%E9%A1%B9%E7%9B%AE%E5%AD%A6%E4%B9%A0/</url>
+    <content><![CDATA[<h1 id="高并发服务器项目"><a href="#高并发服务器项目" class="headerlink" title="高并发服务器项目"></a>高并发服务器项目</h1><p>这个项目的核心业务是接收浏览器的 GET 请求，将 URL 对应到本地目录或文件，再生成 HTTP 响应。C++ 版本通过固定工作线程与事件循环组织多个连接。学习时先掌握一次请求的完整路径，再理解线程交接、事件回调和缓冲区。</p>
+<p>阅读结论  基础收发与主从 Reactor 骨架已经存在。实际高并发能力还取决于非阻塞读写、分包处理、连接生命周期和压测，不能仅根据项目名称判断。文中的源码节选来自本地工作区，Ubuntu 中运行的副本需要同步修改。</p>
+<h1 id="阅读路线"><a href="#阅读路线" class="headerlink" title="阅读路线"></a><strong>阅读路线</strong></h1><p>一 项目目标与两个版本</p>
+<p>二 程序启动和配置</p>
+<p>三 架构与线程分工</p>
+<p>四 TcpServer 与监听连接</p>
+<p>五 ThreadPool 与 WorkerThread</p>
+<p>六 Channel 与回调</p>
+<p>七 EventLoop 与跨线程任务</p>
+<p>八 Dispatcher 与多路复用</p>
+<p>九 TcpConnection 与连接生命周期</p>
+<p>十 Buffer 与 TCP 字节流</p>
+<p>十一 HttpRequest 与资源处理</p>
+<p>十二 HttpResponse 与响应发送</p>
+<p>十三 一次完整请求的执行过程</p>
+<p>十四 编译运行与问题排查</p>
+<p>十五 当前限制与扩展路线</p>
+<p>附录 源码文件索引与学习练习</p>
+<h1 id="一-项目目标与两个版本"><a href="#一-项目目标与两个版本" class="headerlink" title="一 项目目标与两个版本"></a><strong>一 项目目标与两个版本</strong></h1><p>业务示例  浏览器访问 &#x2F;index.html，服务器读取资源目录内的 index.html 并返回；访问 &#x2F;，当前实现扫描目录并生成列表；请求的文件不存在时走 404 分支。当前没有用户登录、数据库、上传或完整动态路由业务。</p>
+<h2 id="简单-C-版"><a href="#简单-C-版" class="headerlink" title="简单 C 版"></a><strong>简单 C 版</strong></h2><p>simpleHttp 由 main.c、Server.h 和 Server.c 组成。main 处理参数和工作目录，Server.c 集中实现监听、epoll、线程创建、请求解析及文件发送。按事件创建 pthread，理解直接，但线程数量和资源回收较难控制。</p>
+<h2 id="C-Reactor-版"><a href="#C-Reactor-版" class="headerlink" title="C++ Reactor 版"></a><strong>C++ Reactor 版</strong></h2><p>ReactorHttp-Cpp 拆分 TcpServer、EventLoop、Channel、Dispatcher、TcpConnection、Buffer 和 HTTP 类。工作线程固定，每个线程运行自己的 EventLoop，管理多条连接。线程池的工作单位是事件循环，不是从业务任务队列中不断取任务的普通线程池。</p>
+<p>协议边界  当前源码使用普通 socket 收发，没有证书、私钥、SSL_accept 或 TLS 加密层，因此属于 HTTP。目录名字含 https 不会使服务自动具备 HTTPS。</p>
+<h1 id="二-程序启动和配置"><a href="#二-程序启动和配置" class="headerlink" title="二 程序启动和配置"></a><strong>二 程序启动和配置</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;main.cpp  第 6 行起</p>
+<p>int main(int argc, char* argv[])</p>
+<p>{</p>
+<p>  if (argc &lt; 3)</p>
+<p>  {</p>
+<p>​    printf(“.&#x2F;a.out port path\n”);</p>
+<p>​    return -1;</p>
+<p>  }</p>
+<p>  unsigned short port &#x3D; atoi(argv[1]);</p>
+<p>  &#x2F;&#x2F; 切换服务器的工作路径</p>
+<p>  if (chdir(argv[2]) &#x3D;&#x3D; -1)</p>
+<p>  {</p>
+<p>​    perror(“chdir”);</p>
+<p>​    return 1;</p>
+<p>  }</p>
+<p>  &#x2F;&#x2F; 启动服务器</p>
+<p>  TcpServer* server &#x3D; new TcpServer(port, 4);</p>
+<p>  server-&gt;run();</p>
+<p>  return 0;</p>
+<p>}</p>
+<p>入口读取 port 与 path，chdir 设置后续相对路径的基准，再创建四个工作线程的 TcpServer。端口决定连接入口，资源目录决定文件查找位置。chdir 不构成文件访问隔离，仍需要限制 ..&#x2F; 和符号链接等路径行为。</p>
+<p>旧入口将端口固定为 10000、目录固定为 &#x2F;home&#x2F;robin&#x2F;luffy，因此 .&#x2F;reactor_server 8888 .&#x2F;www 也可能被忽略。当前本地入口已改为读取参数，但 Ubuntu 副本必须保存并重新编译后才会生效。</p>
+<p>需要进一步完善  用 strtol 等校验端口范围 1 至 65535，检查线程数，检查所有启动系统调用，失败时终止启动并释放已创建的 fd。</p>
+<h1 id="三-架构与线程分工"><a href="#三-架构与线程分工" class="headerlink" title="三 架构与线程分工"></a><strong>三 架构与线程分工</strong></h1><p>主线程 TcpServer + Main EventLoop———&#x3D;一个主线程+一个包含4个线程的线程池</p>
+<p> │ accept 新连接</p>
+<p> └─ ThreadPool 轮询分配</p>
+<p>​    ├─ WorkerThread 0 → EventLoop 0 → 多条 TcpConnection</p>
+<p>​    ├─ WorkerThread 1 → EventLoop 1 → 多条 TcpConnection</p>
+<p>​    ├─ WorkerThread 2 → EventLoop 2 → 多条 TcpConnection</p>
+<p>​    └─ WorkerThread 3 → EventLoop 3 → 多条 TcpConnection</p>
+<p>主线程负责接入，工作线程负责所属连接的事件处理。一个连接登记到某个子 EventLoop 后，由该循环负责它的监听操作与回调。固定线程减少反复创建线程的成本，但回调中耗时操作仍会拖慢同一循环管理的其他连接。</p>
+<p>对象关系  TcpServer 持有主 EventLoop 和 ThreadPool；ThreadPool 管理 WorkerThread；WorkerThread 创建子 EventLoop；EventLoop 保存 Dispatcher、Channel 映射和任务队列；TcpConnection 组合 Channel、两个 Buffer、HttpRequest 和 HttpResponse。源码主要使用原始指针，组合关系不代表已经具备自动资源回收。</p>
+<h1 id="四-TcpServer-与监听连接"><a href="#四-TcpServer-与监听连接" class="headerlink" title="四 TcpServer 与监听连接"></a><strong>四 TcpServer 与监听连接</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;TcpServer.cpp  第 8 行起</p>
+<p>int TcpServer::acceptConnection(void* arg)</p>
+<p>{</p>
+<p>  TcpServer* server &#x3D; static_cast&lt;TcpServer*&gt;(arg);</p>
+<p>  &#x2F;&#x2F; 和客户端建立连接</p>
+<p>  int cfd &#x3D; accept(server-&gt;m_lfd, NULL, NULL);</p>
+<p>  &#x2F;&#x2F; 从线程池中取出一个子线程的反应堆实例, 去处理这个cfd</p>
+<p>  EventLoop* evLoop &#x3D; server-&gt;m_threadPool-&gt;takeWorkerEventLoop();</p>
+<p>  &#x2F;&#x2F; 将cfd放到 TcpConnection中处理</p>
+<p>  new TcpConnection(cfd, evLoop);</p>
+<p>  return 0;</p>
+<p>}</p>
+<p>TcpServer::TcpServer(unsigned short port, int threadNum)</p>
+<p>acceptConnection 是监听 Channel 的读回调。accept 从监听 socket 获取一个连接 fd，ThreadPool 选择目标 EventLoop，随后 new TcpConnection。这里分配的是连接，并不会在每条 HTTP 请求到来时重新轮询选择线程。</p>
+<h2 id="setListen-的四步"><a href="#setListen-的四步" class="headerlink" title="setListen 的四步"></a><strong>setListen 的四步</strong></h2><p>socket 创建 IPv4 TCP socket；setsockopt 设置 SO_REUSEADDR；bind 将地址和端口关联；listen 开始等待连接。INADDR_ANY 表示本机所有 IPv4 接口。listen 的 128 是待接受连接队列参数，不是最大在线用户数。</p>
+<p>run 启动工作线程池，创建监听 Channel，以 ADD 任务注册到主循环，然后运行主 EventLoop。当前启动日志位于 run 开头，不足以证明 bind 或 listen 成功，需用 ss 检查。accept 返回 -1 时也必须停止创建该次连接对象。</p>
+<h1 id="五-ThreadPool-与-WorkerThread"><a href="#五-ThreadPool-与-WorkerThread" class="headerlink" title="五 ThreadPool 与 WorkerThread"></a><strong>五 ThreadPool 与 WorkerThread</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;WorkerThread.cpp  第 5 行起</p>
+<p>void WorkerThread::running()</p>
+<p>{</p>
+<p>  m_mutex.lock();  &#x2F;&#x2F; 加锁保护m_evLoop的初始化</p>
+<p>  &#x2F;&#x2F; 1. 在从线程中创建EventLoop（从Reactor）</p>
+<p>  m_evLoop &#x3D; new EventLoop(m_name);</p>
+<p>  m_mutex.unlock();</p>
+<p>  &#x2F;&#x2F; 2. 通知主线程：EventLoop已初始化完成</p>
+<p>  m_cond.notify_one();</p>
+<p>   &#x2F;&#x2F; 3. 启动从Reactor的事件循环（阻塞直到EventLoop退出）</p>
+<p>  m_evLoop-&gt;run();</p>
+<p>}</p>
+<p>WorkerThread::WorkerThread(int index)</p>
+<p>running 在工作线程内创建 EventLoop，使 EventLoop 构造时保存的线程 ID 正好是工作线程。条件变量通知主线程初始化完成，然后工作线程进入 run 循环。</p>
+<p>源码位置  ReactorHttp-Cpp&#x2F;WorkerThread.cpp  第 33 行起</p>
+<p>void WorkerThread::run()</p>
+<p>{</p>
+<p>  &#x2F;&#x2F; 1. 创建从线程，绑定running()作为线程入口函数</p>
+<p>  m_thread &#x3D; new thread(&amp;WorkerThread::running, this);</p>
+<p>  &#x2F;&#x2F; 2. 同步等待：主线程阻塞，直到从线程初始化好EventLoop</p>
+<p>  unique_lock<mutex> locker(m_mutex);</p>
+<p>  while (m_evLoop &#x3D;&#x3D; nullptr)</p>
+<p>  {</p>
+<p>​    m_cond.wait(locker);</p>
+<p>  }</p>
+<p>}</p>
+<p>主线程调用 run 后等待 m_evLoop 非空。while 重新检查条件可防止虚假唤醒，互斥锁保护初始化状态。否则主线程可能取得尚未创建的 EventLoop。</p>
+<p>takeWorkerEventLoop 使用轮询索引分配连接。m_index &#x3D; (m_index + 1) % m_threadNum 使索引循环。它不采集忙闲程度；线程数为零时返回主 EventLoop。当前析构仅删除 thread 对象，未实现先停止循环再 join 的完整退出流程。</p>
+<h1 id="六-Channel-与回调"><a href="#六-Channel-与回调" class="headerlink" title="六 Channel 与回调"></a><strong>六 Channel 与回调</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;Channel.h  第 6 行起</p>
+<p>&#x2F;&#x2F; using handleFunc &#x3D; int(<em>)(void</em>);</p>
+<p>&#x2F;&#x2F; 1.定义文件描述符的读写事件 （位掩码形式）</p>
+<p>enum class FDEvent</p>
+<p>{</p>
+<p>  TimeOut &#x3D; 0x01,  &#x2F;&#x2F; 超时事件（二进制 0001）</p>
+<p>  ReadEvent &#x3D; 0x02, &#x2F;&#x2F; 读事件（二进制 0010)</p>
+<p>  WriteEvent &#x3D; 0x04 &#x2F;&#x2F; 写事件（二进制 0100）</p>
+<p>};</p>
+<p>&#x2F;&#x2F; 可调用对象包装器打包的是什么? 1. 函数指针 2. 可调用对象(可以向函数一样使用)</p>
+<p>&#x2F;&#x2F; 最终得到了地址, 但是没有调用</p>
+<p>class Channel</p>
+<p>Channel 保存 fd、事件位掩码、读写与销毁回调，以及 void* 回调参数。std::function 可以包装函数指针或绑定后的可调用对象。将回调保存起来不会立即调用，只有事件分发时才执行。</p>
+<p>Channel(fd, ReadEvent, processRead, processWrite, destroy, this)</p>
+<p>连接 Channel 的 this 指向 TcpConnection，静态回调通过 static_cast 找回对象；监听 Channel 的参数指向 TcpServer；唤醒 Channel 的参数关联 EventLoop。相同事件机制因此可以服务不同类型的对象。</p>
+<p>ReadEvent 和 WriteEvent 使用不同二进制位，允许同时关注多个事件。writeEventEnable 修改关注集合后，还必须让 Dispatcher 同步修改实际监听状态。TimeOut 枚举的存在不代表已经实现定时器。</p>
+<h1 id="七-EventLoop-与跨线程任务"><a href="#七-EventLoop-与跨线程任务" class="headerlink" title="七 EventLoop 与跨线程任务"></a><strong>七 EventLoop 与跨线程任务</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;EventLoop.cpp  第 48 行起</p>
+<p>int EventLoop::run()</p>
+<p>{</p>
+<p>  m_isQuit &#x3D; false;</p>
+<p>  &#x2F;&#x2F; 比较线程ID是否正常</p>
+<p>  if (m_threadID !&#x3D; this_thread::get_id())</p>
+<p>  {</p>
+<p>​    return -1;</p>
+<p>  }</p>
+<p>  &#x2F;&#x2F; 事件循环核心：死循环处理 IO 事件 + 任务队列</p>
+<p>  while (!m_isQuit)</p>
+<p>  {</p>
+<p>​    m_dispatcher-&gt;dispatch();   &#x2F;&#x2F; 超时时长 2s</p>
+<p>​    processTaskQ();  &#x2F;&#x2F; 处理任务队列（增&#x2F;删&#x2F;改 Channel）</p>
+<p>  }</p>
+<p>  return 0;</p>
+<p>}</p>
+<p>int EventLoop::eventActive(int fd, int event)</p>
+<p>{</p>
+<p>  if (fd &lt; 0)</p>
+<p>  {</p>
+<p>​    return -1;</p>
+<p>  }</p>
+<p>run 先核对所属线程，再循环 dispatch 和 processTaskQ。dispatch 等待并分发 IO 事件，processTaskQ 处理 Channel 的 ADD、DELETE 和 MODIFY。事件循环不需要理解 HTML 和文件业务。</p>
+<h2 id="fd-如何找到对应连接"><a href="#fd-如何找到对应连接" class="headerlink" title="fd 如何找到对应连接"></a><strong>fd 如何找到对应连接</strong></h2><p>m_channelMap 保存 fd 到 Channel 的对应关系。Dispatcher 发现 fd 就绪后调用 eventActive，EventLoop 找到 Channel，再执行读写回调。当前使用 map 的下标访问，遇到缺失 fd 可能插入空指针；更稳妥的实现应 find 并检查回调期间对象是否仍有效。</p>
+<h2 id="为什么需要任务队列"><a href="#为什么需要任务队列" class="headerlink" title="为什么需要任务队列"></a><strong>为什么需要任务队列</strong></h2><p>主线程接受连接，却不能随意替工作线程执行监听集合操作。addTask 将任务放入带 mutex 的队列；若来自所属线程就直接处理，否则通过 socketpair 唤醒所属线程。这样设计希望把监听变更集中在对应线程。</p>
+<p>主线程：入队 ADD Channel → 写 socketpair[0]</p>
+<p>工作线程：socketpair[1] 可读 → 消费通知 → 执行任务</p>
+<p>队列存储真实任务，socketpair 是通知通道。当前 processTaskQ 在锁外检查 empty，存在同步问题；应在同一锁保护下检查与取出，或一次交换任务队列，再在锁外执行。唤醒通道还应处理写满、错误及关闭。</p>
+<p>同线程 addTask 会立即执行，因此 DELETE 可能在回调尚未返回时销毁对象。这要求回调返回前不再访问已释放的连接或 Channel；更易管理的方式是将销毁延迟到本轮分发结束。</p>
+<h1 id="八-Dispatcher-与多路复用"><a href="#八-Dispatcher-与多路复用" class="headerlink" title="八 Dispatcher 与多路复用"></a><strong>八 Dispatcher 与多路复用</strong></h1><p>Dispatcher 定义 add、remove、modify、dispatch 接口。SelectDispatcher、PollDispatcher、EpollDispatcher 实现不同底层机制，EventLoop 通过统一接口调用。这是基类多态对底层策略的隔离。</p>
+<p>源码位置  ReactorHttp-Cpp&#x2F;EventLoop.cpp  第 21 行起</p>
+<p>  m_dispatcher &#x3D; new SelectDispatcher(this);</p>
+<p>  &#x2F;&#x2F; map</p>
+<p>  m_channelMap.clear();</p>
+<p>  int ret &#x3D; socketpair(AF_UNIX, SOCK_STREAM, 0, m_socketPair);</p>
+<p>  if (ret &#x3D;&#x3D; -1)</p>
+<p>本地代码当前选择 SelectDispatcher。实现了 EpollDispatcher 不等于正在使用它。完成基本正确性验证后，可改为 new EpollDispatcher(this)，再单独验证该后端的增删改与异常事件。</p>
+<p>select 复制 fd_set 后等待，再遍历集合找就绪 fd，受 FD_SETSIZE 限制；poll 使用数组并扫描；epoll 预登记 fd，等待时获得就绪事件列表。没有哪一个调用能替代非阻塞读写与合理回调设计。</p>
+<p>已知实现问题  SelectDispatcher::modify 先 setFdSet 后 clearFdSet，可能清除本应监听的事件；应根据新事件掩码分别设置或清除读写位。EpollDispatcher 目前对 EPOLLERR 和 EPOLLHUP 仅 continue，未完成连接清理。</p>
+<h1 id="九-TcpConnection-与连接生命周期"><a href="#九-TcpConnection-与连接生命周期" class="headerlink" title="九 TcpConnection 与连接生命周期"></a><strong>九 TcpConnection 与连接生命周期</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;TcpConnection.cpp  第 80 行起</p>
+<p>TcpConnection::TcpConnection(int fd, EventLoop* evloop)</p>
+<p>{</p>
+<p>  m_evLoop &#x3D; evloop;</p>
+<p>  &#x2F;&#x2F; 初始化读写缓冲区（10240 字节 &#x3D; 10KB）</p>
+<p>  m_readBuf &#x3D; new Buffer(10240);</p>
+<p>  m_writeBuf &#x3D; new Buffer(10240);</p>
+<p>  &#x2F;&#x2F; 初始化 HTTP 解析&#x2F;响应组件</p>
+<p>  m_request &#x3D; new HttpRequest;</p>
+<p>  m_response &#x3D; new HttpResponse;</p>
+<p>  m_name &#x3D; “Connection-“ + to_string(fd);</p>
+<p>  &#x2F;&#x2F; 创建 Channel：监听读事件，绑定三个回调，参数为 this</p>
+<p>  m_channel &#x3D; new Channel(fd, FDEvent::ReadEvent, processRead, processWrite, destroy, this);</p>
+<p>  &#x2F;&#x2F; 将 Channel 添加到 EventLoop 的任务队列（注册 fd 到 IO 多路复用）</p>
+<p>  evloop-&gt;addTask(m_channel, ElemType::ADD);</p>
+<p>}</p>
+<p>TcpConnection::~TcpConnection()</p>
+<p>{</p>
+<p>每个连接创建读 Buffer、写 Buffer、HttpRequest、HttpResponse 和 Channel，然后登记到所属循环。连接对象使状态跨事件保存，替代简单 C 版中的临时数组。</p>
+<h2 id="默认读回调"><a href="#默认读回调" class="headerlink" title="默认读回调"></a><strong>默认读回调</strong></h2><p>processRead 先 socketRead，读取成功后调用 parseHttpRequest；读取结束或出错则安排删除。MSG_SEND_AUTO 在本地头文件中默认未开启，所以默认在请求解析过程中直接发送响应，并在读回调结尾发起删除。当前不是完整长连接实现。</p>
+<h2 id="可选写事件发送"><a href="#可选写事件发送" class="headerlink" title="可选写事件发送"></a><strong>可选写事件发送</strong></h2><p>启用 MSG_SEND_AUTO 后，解析路径把数据累积到写 Buffer，processWrite 调用 sendData，写完取消写事件并删除连接。开启宏仍需处理请求尚未完整、发送错误、写回调空转和后端 modify 等问题，不宜把宏切换视作完成异步 IO。</p>
+<h2 id="销毁路径"><a href="#销毁路径" class="headerlink" title="销毁路径"></a><strong>销毁路径</strong></h2><p>DELETE task → Dispatcher::remove → destroyCallback → delete TcpConnection → freeChannel → close(fd)</p>
+<p>当前析构函数只有读写缓冲区都为空才释放对象与 Channel，可能导致异常请求或未发送数据时泄漏。资源清理不应依赖缓冲区为空；发送完成条件应在状态管理层决定，最终销毁则应无条件清理已持有资源。还需避免重复删除、失效队列任务和 fd 复用引起的误操作。</p>
+<h1 id="十-Buffer-与-TCP-字节流"><a href="#十-Buffer-与-TCP-字节流" class="headerlink" title="十 Buffer 与 TCP 字节流"></a><strong>十 Buffer 与 TCP 字节流</strong></h1><p>| 已消费区域 | 尚未消费的数据 | 空闲区域 |</p>
+<p>readableSize 等于 writePos 减 readPos，writeableSize 等于 capacity 减 writePos。追加数据推进写位置，解析或发送成功推进读位置。空间不足时先尝试移动有效数据复用前部空间，再扩容。重叠移动应使用 memmove。</p>
+<p>源码位置  ReactorHttp-Cpp&#x2F;Buffer.cpp  第 86 行起</p>
+<p>int Buffer::socketRead(int fd)</p>
+<p>{</p>
+<p>  &#x2F;&#x2F; read&#x2F;recv&#x2F;readv</p>
+<p>  struct iovec vec[2];</p>
+<p>  &#x2F;&#x2F; 初始化数组元素</p>
+<p>  int writeable &#x3D; writeableSize();</p>
+<p>  vec[0].iov_base &#x3D; m_data + m_writePos;</p>
+<p>  vec[0].iov_len &#x3D; writeable;</p>
+<p>  char* tmpbuf &#x3D; (char*)malloc(40960);</p>
+<p>  vec[1].iov_base &#x3D; tmpbuf;</p>
+<p>  vec[1].iov_len &#x3D; 40960;</p>
+<p>  int result &#x3D; readv(fd, vec, 2);</p>
+<p>  if (result &#x3D;&#x3D; -1)</p>
+<p>  {</p>
+<p>​    free(tmpbuf);</p>
+<p>​    return -1;</p>
+<p>  }</p>
+<p>  else if (result &lt;&#x3D; writeable)</p>
+<p>  {</p>
+<p>​    m_writePos +&#x3D; result;</p>
+<p>  }</p>
+<p>  else</p>
+<p>  {</p>
+<p>​    m_writePos &#x3D; m_capacity;</p>
+<p>​    appendString(tmpbuf, result - writeable);</p>
+<p>  }</p>
+<p>  free(tmpbuf);</p>
+<p>readv 的两个 iovec 分别指向内部剩余空间和临时缓冲区。超过内部空间的数据再追加到 Buffer。旧代码第二个指针仍指向内部数组，会越界；本地已改为 tmpbuf，并在错误返回前释放它。</p>
+<p>TCP 是字节流，不保证一次 read 得到一个请求。需要区分完整、尚缺数据和非法三种解析结果。readv 返回 0 是对端结束发送，返回 -1 要区分 EINTR、EAGAIN 和真正错误。当前 C++ 连接没有显式设置非阻塞，不应把它描述为已经完善的非阻塞服务器。</p>
+<p>send 返回成功只表示字节交给了本机内核，不代表浏览器已经读到。返回值可能小于待发送长度。sendData 根据成功字节推进读位置是正确方向，但仍需要对剩余数据和错误做完整调度。usleep 不能保证完整发送。</p>
+<h1 id="十一-HttpRequest-与资源处理"><a href="#十一-HttpRequest-与资源处理" class="headerlink" title="十一 HttpRequest 与资源处理"></a><strong>十一 HttpRequest 与资源处理</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;HttpRequest.cpp  第 138 行起</p>
+<p>bool HttpRequest::parseHttpRequest(Buffer* readBuf, HttpResponse* response, Buffer* sendBuf, int socket)</p>
+<p>{</p>
+<p>  bool flag &#x3D; true;</p>
+<p>  while (m_curState !&#x3D; PrecessState::ParseReqDone)</p>
+<p>  {</p>
+<p>​    switch (m_curState)</p>
+<p>​    {</p>
+<p>​    case PrecessState::ParseReqLine:</p>
+<p>​      flag &#x3D; parseRequestLine(readBuf);</p>
+<p>​      break;</p>
+<p>​    case PrecessState::ParseReqHeaders:</p>
+<p>​      flag &#x3D; parseRequestHeader(readBuf);</p>
+<p>​      break;</p>
+<p>​    case PrecessState::ParseReqBody:</p>
+<p>​      break;</p>
+<p>​    default:</p>
+<p>​      break;</p>
+<p>​    }</p>
+<p>​    if (!flag)</p>
+<p>​    {</p>
+<p>​      return flag;</p>
+<p>​    }</p>
+<p>​    &#x2F;&#x2F; 判断是否解析完毕了, 如果完毕了, 需要准备回复的数据</p>
+<p>状态机按请求行、请求头、完成依次推进。方法、URL、版本保存在成员中，请求头放入 map。虽然定义了 ParseReqBody，但未完整实现请求体解析，不具备完整 POST 支持。</p>
+<p>parseRequestLine 通过空格拆字段并跳过 CRLF。当前未先检查 findCRLF 是否为空，格式缺失还可能触发 assert。parseRequestHeader 将找不到冒号空格的行当作头部结束，严格性不足。应仅用空行结束头部，并校验格式、长度和字段数量。</p>
+<p>processHttpRequest 解码 URL，&#x2F; 映射 .&#x2F;，其他路径去掉第一个斜杠，再 stat。目录设置 sendDir，普通文件设置 sendFile 并增加 Content-length，不存在时设置 404.html 与 404 状态。访问 &#x2F; 不会自动选 index.html。</p>
+<p>实现细节  processHttpRequest 返回 bool 却使用 -1、0、false 等不同含义，调用处也未检查结果；不支持的方法可能继续准备不完整响应。应改为清晰的结果类型或确保每种路径都生成有效状态及正文处理器。重复请求还需 reset 方法、URL、头部和响应状态，不能只重置解析阶段。</p>
+<h1 id="十二-HttpResponse-与响应发送"><a href="#十二-HttpResponse-与响应发送" class="headerlink" title="十二 HttpResponse 与响应发送"></a><strong>十二 HttpResponse 与响应发送</strong></h1><p>源码位置  ReactorHttp-Cpp&#x2F;Httpresponse.cpp  第 28 行起</p>
+<p>void HttpResponse::prepareMsg(Buffer* sendBuf, int socket)</p>
+<p>{</p>
+<p>  &#x2F;&#x2F; 状态行</p>
+<p>  char tmp[1024] &#x3D; { 0 };</p>
+<p>  int code &#x3D; static_cast<int>(m_statusCode);</p>
+<p>  sprintf(tmp, “HTTP&#x2F;1.1 %d %s\r\n”, code, m_info.at(code).data());</p>
+<p>  sendBuf-&gt;appendString(tmp);</p>
+<p>  &#x2F;&#x2F; 响应头</p>
+<p>  for (auto it &#x3D; m_headers.begin(); it !&#x3D; m_headers.end(); ++it)</p>
+<p>  {</p>
+<p>​    sprintf(tmp, “%s: %s\r\n”, it-&gt;first.data(), it-&gt;second.data());</p>
+<p>​    sendBuf-&gt;appendString(tmp);</p>
+<p>  }</p>
+<p>  &#x2F;&#x2F; 空行</p>
+<p>  sendBuf-&gt;appendString(“\r\n”);</p>
+<p>#ifndef MSG_SEND_AUTO</p>
+<p>  sendBuf-&gt;sendData(socket);</p>
+<p>#endif</p>
+<p>  &#x2F;&#x2F; 回复的数据</p>
+<p>  sendDataFunc(m_fileName, sendBuf, socket);</p>
+<p>}</p>
+<p>prepareMsg 拼状态行，遍历响应头，添加空行，然后调用 sendDataFunc。sendDataFunc 是正文生成策略：文件或目录共用响应头组织过程，正文实现不同。当前类同时做格式组织和发送，后续可进一步拆成纯响应对象与连接发送层。</p>
+<p>HTTP&#x2F;1.1 200 OK</p>
+<p>Content-Type: text&#x2F;html; charset&#x3D;utf-8</p>
+<p>Content-Length: 31</p>
+<p>正文的字节数应与声明一致</p>
+<p>上例中 31 仅用于说明长度字段格式，实际发送必须按真实正文计算。Content-Length 计算的是正文的字节数，不含响应头，不是目录 st_size，也不能用 -1 表示未知。目录正文若长度未知，可采用关闭连接定界，或先生成正文计算长度；长连接也可以使用正确实现的分块编码。</p>
+<p>Connection: close 是声明，不会替程序调用 close。客户端不能根据 </html> 判断 HTTP 响应结束。之前简单版超时正是正文已经返回，但没有长度也没有及时关闭；后来实际关闭连接后 curl 正常结束。</p>
+<p>sendFile 当前启用循环 read 加 Buffer 发送的分支，sendfile 代码位于未启用分支。sendDir 使用 scandir 生成链接表格。两者都应检查文件和目录操作失败、发送部分完成及路径安全。目录项文本需要 HTML 转义，链接需要正确编码。</p>
+<h1 id="十三-一次完整请求的执行过程"><a href="#十三-一次完整请求的执行过程" class="headerlink" title="十三 一次完整请求的执行过程"></a><strong>十三 一次完整请求的执行过程</strong></h1><p>1 浏览器连接目标 IP 与端口，TCP 建立连接。</p>
+<p>2 主 Dispatcher 报告监听 fd 可读，主 EventLoop 调用 acceptConnection。</p>
+<p>3 accept 获得连接 fd，线程池轮询取得子 EventLoop。</p>
+<p>4 创建 TcpConnection，把 Channel ADD 任务交给子循环，并通过 socketpair 唤醒。</p>
+<p>5 子循环登记 fd。客户端请求可读时，Dispatcher 通知 EventLoop 执行 processRead。</p>
+<p>6 socketRead 将字节放入读 Buffer，HttpRequest 按状态解析。</p>
+<p>7 URL 映射为本地路径，通过 stat 选择文件、目录或 404。</p>
+<p>8 HttpResponse 组织头部，正文函数生成数据并发送。</p>
+<p>9 当前默认短连接路径发起删除，销毁回调清理连接；必须确保正文完整且生命周期安全。</p>
+<p>10 主监听继续运行，下一次连接重复上述过程。</p>
+<p>跟踪变量练习  固定一个连接 fd，记录接受它的线程、目标 EventLoop 的线程名、Channel 地址、读入字节数、未发送字节数和关闭时间。这样可以把分散的源码连接成一条可观察的执行路径。</p>
+<h1 id="十四-编译运行与问题排查"><a href="#十四-编译运行与问题排查" class="headerlink" title="十四 编译运行与问题排查"></a><strong>十四 编译运行与问题排查</strong></h1><p>以下命令在 Ubuntu 的 ReactorHttp-Cpp 源码目录执行；如果你的目录叫 reactorhttps，应先进入那个实际目录。Windows 工作区中的修改不会自动出现在虚拟机中。</p>
+<p>g++ -std&#x3D;gnu++11 -D_GNU_SOURCE -g -pthread *.cpp -o reactor_server</p>
+<p>.&#x2F;reactor_server 8888 .&#x2F;www</p>
+<p>www 中应有 index.html 和 404.html。服务器终端保持运行，另开终端检查：</p>
+<p>ss -ltnp | grep -E ‘:8888|:10000’</p>
+<p>curl -v –max-time 5 <a href="http://127.0.0.1:8888/index.html">http://127.0.0.1:8888/index.html</a></p>
+<p>curl -v –max-time 5 <a href="http://127.0.0.1:8888/">http://127.0.0.1:8888/</a></p>
+<p>curl -v –max-time 5 <a href="http://127.0.0.1:8888/missing.html">http://127.0.0.1:8888/missing.html</a></p>
+<h2 id="已经遇到的问题与原因"><a href="#已经遇到的问题与原因" class="headerlink" title="已经遇到的问题与原因"></a><strong>已经遇到的问题与原因</strong></h2><p>编译报 stray 字符且 m_epfd 未声明  EpollDispatcher.h 中中文说明前漏 &#x2F;&#x2F;，使类定义解析失败。先修第一条语法错误，后续错误可能自动消失。本地已补注释。</p>
+<p>编译警告 %s 与 std::string 不匹配  日志使用 m_name.c_str()。读取请求的日志则应用 %.*s 与 readableSize 限定长度，避免把非零结尾的网络缓冲区当字符串。</p>
+<p>访问 8888 失败但 ss 显示 10000  旧入口使用固定端口。修改 main 并保存、重新编译、停止旧进程再启动。</p>
+<p>收到请求后下一次连接被拒绝  可能是进程已崩溃。旧文件发送使用 assert，404.html 缺失会触发退出；也可能有其他内存或异常错误。必须结合服务端最后日志与 ss 结果确认，不能仅凭拒绝连接判定某一个原因。</p>
+<p>curl 收到正文后超时  检查正文长度、完整发送和连接结束。Closing connection 只有在无超时等错误且请求正常完成的上下文中，才能作为正常结束的一部分。</p>
+<p>终端输入 hello world 网页不变  项目没有读取 stdin 并推送到网页的功能。printf 输出到终端，send 才发送到连接。浏览器刷新发请求，不会更新已结束的 curl 日志。</p>
+<h2 id="调试崩溃"><a href="#调试崩溃" class="headerlink" title="调试崩溃"></a><strong>调试崩溃</strong></h2><p>gdb –args .&#x2F;reactor_server 8888 .&#x2F;www</p>
+<p>run</p>
+<p># 在另一个终端发请求，若崩溃则在 gdb 中执行</p>
+<p>bt</p>
+<p>bt 显示当前崩溃调用栈。保留最早错误和完整栈，先修确定原因，再验证同一请求。示例页面能显示仅证明该路径可用，不等于并发、异常和大文件场景已经通过。</p>
+<h1 id="十五-当前限制与扩展路线"><a href="#十五-当前限制与扩展路线" class="headerlink" title="十五 当前限制与扩展路线"></a><strong>十五 当前限制与扩展路线</strong></h1><p>第一步 正确性  完整请求缓冲、三态解析、错误状态响应、accept 失败处理、可靠发送、无条件资源清理和安全销毁。缺失文件应返回错误，不应通过断言终止服务。</p>
+<p>第二步 事件与并发  使用非阻塞 socket，正确处理 EAGAIN 与 EINTR，修正任务队列锁与 Dispatcher::modify，发送缓冲区加入上限，补齐异常事件、工作线程停止和 join。</p>
+<p>第三步 HTTP 能力  支持 HEAD、正确的 405、明确消息边界、keep-alive、超时管理。后续再考虑 POST、Range、缓存或 TLS。长连接需要解析和响应状态重置，不能仅删除 close。</p>
+<p>第四步 性能验证  基础正确性通过后，固定同一资源和机器，比较不同并发连接数下的吞吐、延迟、错误数和内存 fd 变化。确认实际启用 epoll，并观察慢客户端与大文件是否阻塞其他连接。性能数字必须来自可复现测量。</p>
+<h1 id="附录-源码文件索引与学习练习"><a href="#附录-源码文件索引与学习练习" class="headerlink" title="附录 源码文件索引与学习练习"></a><strong>附录 源码文件索引与学习练习</strong></h1><p>Buffer.cpp  读写位置、空间回收、扩容和网络收发。</p>
+<p>Buffer.h  读写位置、空间回收、扩容和网络收发。</p>
+<p>Channel.cpp  fd、事件掩码和回调参数的封装。</p>
+<p>Channel.h  fd、事件掩码和回调参数的封装。</p>
+<p>Dispatcher.cpp  IO 后端接口与公共状态。</p>
+<p>Dispatcher.h  IO 后端接口与公共状态。</p>
+<p>EpollDispatcher.cpp  epoll_ctl 注册变更和 epoll_wait 就绪分发。</p>
+<p>EpollDispatcher.h  epoll_ctl 注册变更和 epoll_wait 就绪分发。</p>
+<p>EventLoop.cpp  线程绑定、事件循环、任务队列、Channel 映射和唤醒。</p>
+<p>EventLoop.h  线程绑定、事件循环、任务队列、Channel 映射和唤醒。</p>
+<p>HttpRequest.cpp  请求状态解析、URL 解码、资源选择和正文函数。</p>
+<p>HttpRequest.h  请求状态解析、URL 解码、资源选择和正文函数。</p>
+<p>Httpresponse.cpp  响应状态、头部和正文发送策略。</p>
+<p>HttpResponse.h  响应状态、头部和正文发送策略。</p>
+<p>Log.h  基于 printf 的可变参数日志宏。</p>
+<p>main.cpp  读取参数，选择资源目录并启动服务器。</p>
+<p>PollDispatcher.cpp  poll 数组维护与事件扫描。</p>
+<p>PollDispatcher.h  poll 数组维护与事件扫描。</p>
+<p>SelectDispatcher.cpp  select 集合维护与事件扫描。</p>
+<p>SelectDispatcher.h  select 集合维护与事件扫描。</p>
+<p>TcpConnection.cpp  连接缓冲区、HTTP 对象、读写与销毁回调。</p>
+<p>TcpConnection.h  连接缓冲区、HTTP 对象、读写与销毁回调。</p>
+<p>TcpServer.cpp  监听初始化，主循环启动，新连接接受和分配。</p>
+<p>TcpServer.h  监听初始化，主循环启动，新连接接受和分配。</p>
+<p>ThreadPool.cpp  创建工作线程并轮询选择子 EventLoop。</p>
+<p>ThreadPool.h  创建工作线程并轮询选择子 EventLoop。</p>
+<p>WorkerThread.cpp  在线程内部构造 EventLoop，用条件变量同步初始化。</p>
+<p>WorkerThread.h  在线程内部构造 EventLoop，用条件变量同步初始化。</p>
+<h2 id="推荐阅读顺序"><a href="#推荐阅读顺序" class="headerlink" title="推荐阅读顺序"></a><strong>推荐阅读顺序</strong></h2><p>第一轮 main → TcpServer → TcpConnection → HttpRequest → Httpresponse，只追踪一次成功访问。第二轮 WorkerThread → ThreadPool → EventLoop → Channel → Dispatcher，追踪线程与回调。第三轮 Buffer、错误分支与析构，追踪数据和对象的生命周期。</p>
+<h2 id="自查问题"><a href="#自查问题" class="headerlink" title="自查问题"></a><strong>自查问题</strong></h2><p>为什么一个 EventLoop 要绑定一个线程？</p>
+<p>主线程把 Channel 放入队列后，为什么还需要 socketpair？</p>
+<p>监听 fd 与客户端 fd 分别由谁管理？</p>
+<p>一次 readv 不足以收到完整请求时，状态应保存在哪里？</p>
+<p>send 只发送一部分数据后，剩余内容放在哪里？</p>
+<p>默认模式与 MSG_SEND_AUTO 模式的发送时机有什么不同？</p>
+<p>客户端怎样知道目录响应已经结束？</p>
+<p>工作线程中一个慢客户端会影响哪些其他连接？</p>
+<p>删除 Channel 时如何确保事件列表与任务队列不再引用它？</p>
+<p>为什么网页显示成功还不能证明高并发服务器已经完成？</p>
+<p>学习目标  能用自己的话解释每一个 fd 的用途，能够沿一次请求定位每个回调，能够区分架构目标、源码当前行为和需要测试才能确认的结论。</p>
+<h1 id="扩展：自己对项目学习中的部分知识点的补充"><a href="#扩展：自己对项目学习中的部分知识点的补充" class="headerlink" title="扩展：自己对项目学习中的部分知识点的补充"></a>扩展：自己对项目学习中的部分知识点的补充</h1><p>1.<strong>事件</strong>的本质就是内核通知我们文件描述符fd处于某种就绪状态</p>
+<p>2.<strong>监听套接字</strong>是指我们在等待别人发起连接，我们自己本身不具有首发业务数据的能力   <strong>连接套接字</strong>是用来和客户端收发业务数据的，例如，读，写数据</p>
+<p>3<strong>channel类</strong>本身是<strong>文件描述符+事件+回调</strong>的封装模版，原本参数有，文件描述符，监听的事件，读回调，写回调，异常回调，外部参数。封装了这个类后，我们就知道这个文件描述符，需要干什么，去调用哪个函数。<strong>相当于一个任务清单</strong>，<strong>真正操作文件描述符fd的是回调函数</strong>，<strong>事件都是在内核中触发的</strong>，</p>
+<p>4.<strong><code>epoll_create</code>：系统调用，内核创建 epoll 实例；<code>epoll_ctl</code>：系统调用，内核修改这个 epoll 实例的监视列表；<code>epoll_wait</code>：系统调用，内核阻塞等待 IO 就绪；</strong><code>EventLoop</code>、<code>Channel</code>、<code>addTask</code>：全部是用户态、项目自己写的框架代码，用来更好地组织、调度这些系统调用。</p>
+<p>详细解释一下<strong>epoll_ctl是对一个epoll实例进行增，删，改操作在这个实例的监视列表</strong>，eg：将链接套接字，及其对应的读写事件加入监听，在epoll_wait阻塞等待中就绪，就可以通过socketpair将其唤醒，然后调用回调函数，实现其对应的读写事件</p>
+<p>5.<strong>eventloop（事件循环）是反应堆中的一个核心载体</strong>—&gt; 主线程单独绑定一个反应堆为主反应堆，线程池，为工作线程处理，读写时间，每个<strong>子线程都独立绑定一个反应堆eventloop</strong><code>EventLoop</code> 是跨线程会被访问到的共享资源；多个线程同时修改它里面的任务队列、Channel 集合、状态，不加锁就会出现数据竞争、错乱、崩溃，所以要加锁。eg：主线程可以通过自己eventloop-&gt;addtask()方法，将新的accept连接加入到子线程（work线程中）的任务队列</p>
+<p><strong>Reactor（反应堆）是一种 IO 编程设计模式（思想 &#x2F; 架构），不是 Linux 系统函数，也不是某个固定内置组件</strong></p>
+<p>6.Reactor（反应堆）是<strong>事件驱动 IO 的设计模式</strong>，不是系统调用，不是库，是一种编程的思想。<strong>底层依托：Linux 的 IO 多路复用</strong>（<code>select/poll/epoll）</code></p>
+<ul>
+<li>IO 多路复用（epoll）：<strong>内核</strong>提供的能力，用来批量监听一堆 fd，哪些就绪了通知用户态；</li>
+<li>Reactor：在用户态，围绕这个通知能力，搭建的事件分发调度架构。</li>
+</ul>
+<p>核心思想<strong>不要主动去轮询问 fd 有没有数据，等 IO 事件就绪通知到来；收到通知后，分发到预先注册好的回调函数去处理</strong>   不用主动去查询fd有没有数据，等I&#x2F;O事件的通知，给出通知后，分别调用开始注册好的回调函数来处理，channel就是其中的组件</p>
+<ol>
+<li><p><strong>EventLoop（反应堆 &#x2F; 事件循环）</strong></p>
+<p>一个线程对应一个 EventLoop 里面：<strong>epoll 实例 + 用户任务队列 + 循环主体。 循环固定流程</strong>：</p>
+<ul>
+<li>先处理任务队列里的任务（增、删、改监听 fd，也就是你 <code>addTask</code> 投递的任务）</li>
+<li>调用 <code>epoll_wait</code> 阻塞等待 IO 事件</li>
+<li>epoll 返回，遍历就绪 fd，找到对应的 Channel</li>
+<li>执行 Channel 绑定好的回调函数（accept、read、write、close）</li>
+<li>一轮结束，回到开头继续循环</li>
+</ul>
+</li>
+<li><p><strong>Channel（通道）</strong> 包装一个 fd + 关心的事件（读 &#x2F; 写） + 事件触发后的回调函数。 相当于一张 “事件登记表”：fd 是谁、我关心什么事件、出事了调用哪个函数。 监听 fd（lfd）的 Channel 回调是 <code>acceptConnection</code>；客户端通信 fd（cfd）的 Channel 回调是读数据、发数据。</p>
+</li>
+<li><p><strong>Demultiplexer（多路复用器）</strong> 就是 epoll。负责等内核通知哪些 fd 就绪。</p>
+</li>
+<li><p><strong>事件回调（Handler）</strong> 就是你写的 <code>acceptConnection</code>、读回调、写回调，是真正的业务处理逻辑。</p>
+</li>
+</ol>
+<p>7.<strong>正常 IO 事件（lfd、cfd 可读可写）</strong>：fd 本身就绪，内核直接通知 epoll，<code>epoll_wait</code> 返回，不需要 <code>socketpair</code>。</p>
+<p><strong>反应堆中任务队列的唤醒流程</strong><strong><strong><code>socketpair</code>（也有框架用 eventfd）是专门的唤醒通道</strong></strong>**： 别的线程调用 <code>addTask</code> 给这个 EventLoop 投递任务，任务进队列之后，往 socketpair 的写端写数据； 读端注册在这个 epoll 上，它变成可读，<code>epoll_wait</code> 就被唤醒。 唤醒之后，循环先去消费任务队列，执行 <code>epoll_ctl</code> 增删改监听 fd，再继续等待 IO。</p>
+<p><strong><code>socketpair**</code> 是 Linux 系统调用，一次性创建一对相互连通的匿名 Unix 域套接字，得到两个 fd：<code>fd[0]</code>读端、<code>fd[1]写端</code>。写端 往写端发数据eg：addtask在写端加入任务即为在其中写入数据，读端立刻就能读到，eg：阻塞在epoll模型里面的loop，就会收到是可读事件，然后去唤醒；</strong>相当于*<em>一条本地管道</em>***，是双向的。</p>
+<p>8，<strong>端口复用：是为了放宽地址绑定校验规则</strong>；就比如，在<strong>旧服务退出</strong>，还有<strong>连接处在 <code>TIME_WAIT</code> 状</strong>态（TCP 四次挥手收尾，要等一段时间），<strong>默认情况下这个 <code>IP:port</code> 不能再次 <code>bind</code><strong>；设置端口复用后，新的监听 socket 可以绑定上去。</strong>好处是开发调试、服务重启时，不用等 <code>TIME_WAIT</code> 超时，快速重启服务器</strong></p>
+<p>9.<strong>只开 <code>SO_REUSEADDR</code>，不开 <code>SO_REUSEPORT</code><strong>同一个IP + 同一端口，同一时刻只能有一个监听套接字 <code>bind</code> + <code>listen</code><strong>开启 <code>SO_REUSEPORT</code>（Linux 3.9+ 支持）</strong> 多个 socket 可以同时绑定同一个 IP + 同一个端口，并且都调用 <code>listen</code>，也就是</strong>同一个端口上存在多个监听套接字</strong>，内核会把新连接分散给这些监听 socket，做多进程负载均衡。</p>
+<p>10.连接对象指针，项目中创建了一个tcpconnection类，里面封装了，文件描述符，channel封装读写成员回调，收发缓冲区，http的请求与响应，归属事件循环</p>
+<ol start="11">
+<li><strong>生产者 - 消费者 + std::mutex + std::condition_variable</strong> 来讲，对应你线程池 &#x2F; 任务队列场景。角色有</li>
+</ol>
+<ul>
+<li><p><strong>共享队列</strong>：存放任务，多个线程访问，是临界资源</p>
+</li>
+<li><p><strong>mutex</strong>：保护队列，防止数据竞争</p>
+</li>
+<li><p><strong>cond（条件变量）</strong>：用来休眠、通知</p>
+</li>
+<li><p><strong>消费者</strong>：worker 线程，拿任务去执行</p>
+</li>
+<li><p><strong>生产者</strong>：别的线程，往队列投放任务</p>
+<p><strong>对应我的服务器项目模型</strong></p>
+</li>
+<li><p><strong>主反应堆（主线程）：生产者</strong> <code>accept</code> 拿到新连接，封装成任务（任务内容：把这个连接注册到子 Reactor 的 epoll 上），投递到子 EventLoop 的任务队列。</p>
+</li>
+<li><p><strong>子反应堆（worker 线程）：消费者</strong> 自己的 EventLoop 循环，消费自己这个 loop 内部的任务队列，执行注册、修改、删除 Channel。</p>
+</li>
+<li><p><strong>共享队列：子 EventLoop 的 taskQueue</strong> 是这个子 loop 内部用来存待执行任务的队列，被 “主线程（生产者）” 和 “子 worker 线程（消费者）” 并发访问。</p>
+</li>
+<li><p><strong>cond 条件变量</strong>：是用来同步的工具，<strong>不是任务本身</strong>。作用：队列空的时候，消费者休眠；生产者塞任务之后 <code>notify_one()</code> 唤醒它。</p>
+</li>
+</ul>
+]]></content>
+      <categories>
+        <category>学习笔记</category>
+        <category>项目实战</category>
+      </categories>
+      <tags>
+        <tag>C++</tag>
+        <tag>高并发</tag>
+        <tag>项目</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>计算机网络</title>
+    <url>/2026/11/06/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/</url>
+    <content><![CDATA[<h2 id="一、网络概述-了解即可"><a href="#一、网络概述-了解即可" class="headerlink" title="一、网络概述(了解即可)"></a>一、网络概述(了解即可)</h2><h3 id="1、网络的发展"><a href="#1、网络的发展" class="headerlink" title="1、网络的发展"></a>1、网络的发展</h3><p>在1946世界上第一台计算机ENIAC诞生之后的20多年里,计算机技术一直在寻找关于与通信技术相结合方面的道路,在之后的一些时间里,美国在本土和加拿大境内,建立了一个半自动地面防控系统,简称SAGE(赛其)系统(始于1942年,并在1959年由Rand的一个独立子公司SDC继续开发),可以说是网络的雏形。</p>
+<p>受美苏争霸的影响, 美国在1958年2月组建了ARPA(Advanced Research Project Agency&#x2F;美国国防部高级研究计划局)科研部门。1961年美国国防部授权 APRA 研究一种 **“分布式“ **的指挥系统。它由无数的节点组成,当若干节点被摧毁后,其它节点仍能相互通信。</p>
+<p>分布式: 多个服务分布在不同的地方, 这多个服务之间又可以通过某些途径相互关联</p>
+<p>经过ARPA下的信息处理技术办公室&#x2F;IPTO(Information Processing Techniques Office)不断推动和探索, 并且在建立一系列设计概念和基础理论之后,1968年,美国国防部高级研究计划局&#x2F;ARPA对ARPANET &#x2F;阿帕网建设进行招标; 在1969年BBN公司中标之后, 在加州大学洛杉矶分校和斯坦福研究所的协同下, 进行互联的落地实现和测试,随后扩展为四校,加入加州大学圣巴巴分校,犹他大学。随后发展成15个站点,23台主机, 人类社会开始进入 “网络时代”。在运行ARPANET不久后,为了在不同主机上实现通信数据信号的操作规范统一(用协议来规范信息传输): 拉里·罗伯茨&amp;史蒂夫·克罗克实现了最初的ARPANET通信协议,称为NCP。</p>
+<p>1973年,针对NCP协议存在的诸多问题(只能在同构环境中运行,即:网络上的所有计算机都运行着相同的操作系统, 并且NCP支持的主机数量有限,等等…),鲍伯·卡恩和温顿.瑟夫一起试图研究一个更具有通用性的协议标准,并在不久就共同提出了<strong>TCP传输协议</strong>。并且在1977 年,APRA改建的DARPA(美国国防部高级研究计划局)与BBN公司、斯坦福大学和伦敦大学学院签订商业合同,正式开始在不同的CPU硬件和软件平台上开发TCP协议的验证版本：TCPV1 和 TCPV2。</p>
+<p>1978 年,温顿·瑟夫、鲍伯·卡恩、丹尼·科恩(Danny Cohen)和约翰·普斯特尔(Jon Postel)合力将 TCP 协议从分层思想的角度划分为2个协议,即：<strong>1、传输层的TCP协议,负责可靠传输。</strong> <strong>2、网络层的IP协议,负责在不同的网络之间进行互联。</strong>并且不久之后将其演进为稳定版本 TCP&#x2F;IPv4。</p>
+<p>1981年,DARPA资助BBN公司和加州大学伯克利分校,把TCP&#x2F;IP协议实现到UNIX操作系统。加州大学伯克利分校的学生Bill Joy在BSD UNIX发行版中实现了一个高性能的TCP&#x2F;IP协议栈(BSD Socket)。</p>
+<p>1982年,ARPANET开始采用TCP&#x2F;IP协议替代NCP协议。1984年,TCP&#x2F;IP协议得到美国国防部的肯定,成为计算机领域共同遵守的一个主流标准。至此, 基于IP协议标准的Internet诞生了。</p>
+<p>值得一提的是,  其中TCP&#x2F;IP最大的竞争对手就是国际标准化组织(ISO)。ISO在制定国际化标准上经验十足,在1981年提出了OSI七层模型,并大力推广。面对挑战温顿.瑟夫劝说 IBM、DEC、HP 等主机大厂支持TCP&#x2F;IP协议,但都遭到了拒绝。因为在他们看来 TCP&#x2F;IP未来将无力与在商业社会中获得过巨大成功的 ISO 抗衡。这种情况下, 美国国防部将 TCP&#x2F;IP 协议与 UNIX 系统、C 语言捆绑在一起,并由 AT&amp;T 向美国各个大学发放非商业许可证。迫使这些跟 UNIX 系统有紧密联系的企业转向TCP&#x2F;IP。这为 UNIX 系统、C 语言、TCP&#x2F;IP 协议的发展拉开了序幕,它们分别在操作系统、编程语言、网络协议这 3 个关键领域影响至今。</p>
+<p>1985之后, 几乎所有的操作系统都开始支持TCP&#x2F;IP协议。经典的TCP&#x2F;IP五层模型已成实际网络标准。</p>
+<p>1986年, 由美国国家科学基金会(NSF)自己出资, 并且基于 TCP&#x2F;IP 协议,建立完全属于自己的NSFnet广域网。NSFnet 的快速发展非常迅速的占领市场。1990 年 6 月 1 日,ARPANET 正式退出历史舞台。</p>
+<p>1990 年 9 月,由 Merit、IBM 和 MCI 公司联合建立了一个非盈利的组织 ANS(Advanced Network&amp;Science Inc,先进网络科学公司)。ANS 的目的是建立一个全美范围的 T3 级<strong>主干网</strong>,1991 年底,NSFnet 主干网与 ANS T3 级主干网进行互联互通。</p>
+<p>1989  -1994: Tim Berners-Lee(蒂姆·伯纳斯·李)</p>
+<p>HTML: 文件的格式,-&gt; 网络中传输 </p>
+<p>浏览器: 显示HTML格式论文</p>
+<p>1989 年,当时在瑞士日内瓦CERN(核子研究中心)工作的Tim Berners-Lee(蒂姆·伯纳斯·李)构建超链接文档的技术,即HTTP&#x2F;Web技术。</p>
+<p>1994 年,举办互联网大会。Tim Berners-Lee 推动创建了非营利性的 W3C(World Wide Web Consortium,万维网联盟),邀集 Microsoft、Netscape、Sun、Apple、IBM 等共 155 家互联网上的著名公司。致力推动 WWW 协议的标准化,并进一步推动 Web 技术的发展。 标志着广义上民用互联网产生了.</p>
+<p>万维网产生: 三个要素<br>HTML:  -&gt; 论文在互联网上的传输格式  –&gt; 浏览器市场争夺战<br>HTTP:  -&gt; 资源怎么在网络传输<br>URL:   -&gt; 统一资源定位符, 指示资源在互联网上的位置</p>
+<p>互联网本质: 就是为了访问远程的资源 (早期网络的线路复用问题)</p>
+<p>1997年4月，中国建设了四大网络(中国公用互联网，中国教育科研网，中国科学技术网，中国金桥网)。</p>
+<p>1998 年,美国成立非营利性民间组织 ICANN(Internet Corporation for Assigned Names and Numbers,互联网名称与数字地址分配机构),它由商务部的国家电信和信息管理局监督,负责全球互联网域名系统、根服务器系统、IP 地址资源的协调、管理和分配。由 ICANN 的下属机构 IANA(Internet Assigned Numbers Authority,互联网号码分配机构)负责管理全球互联网域名的根服务器。</p>
+<h3 id="2、网络的基础"><a href="#2、网络的基础" class="headerlink" title="2、网络的基础"></a>2、网络的基础</h3><p><strong>从组成部分上看:</strong> 一个完整的计算机网络主要由硬件、软件、协议三部分构成。硬件是网络互联的物理构成(双绞线&#x2F;光纤&#x2F;路由器&#x2F;交换机&#x2F;网卡&#x2F;主机…);  软件是硬件正常运行的驱动(操作系统&#x2F;聊天软件&#x2F;APP…); 协议是数据传输时, 数据在硬件之间流转的约定和规范。</p>
+<p><strong>从范围分类上:</strong> 计算机网络的构成有 广域网、城域网、局域网、…</p>
+<p><strong>从拓扑结构上:</strong> 计算机中的网络节点和线路的集合关系, 有常见的总线、星型、环状、网状…</p>
+<h3 id="3、网络通信的物理实体"><a href="#3、网络通信的物理实体" class="headerlink" title="3、网络通信的物理实体"></a>3、网络通信的物理实体</h3><p>我们说一个完整的计算机网络主要由硬件、软件、协议三部分构成。</p>
+<p>那么在硬件组成方面到底有那些常见的硬件构成?</p>
+<p>网卡：网卡可以完成帧的封装和解封装，工作在数据链路层。</p>
+<p>中继器：中继器以比特方式将网络信号进行再生和重定时，使其能够传输更长的距离。</p>
+<p>集线器：集线器实际上就是一个多端口的中继器。</p>
+<p>网桥&#x2F;桥接器：连接两个局域网的一种存储转发设备，可以将一个大的LAN分割为多个网段，或者将两个以上的LAN互联为一个逻辑LAN。</p>
+<p>交换机：交换机有一张交换表，可以记录MAC帧和对应端口。(相当于网桥+集线器)</p>
+<p>路由器：路由选择、存储转发、连接外部网络。</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149012594-bc8dd0dc-5120-4531-b983-13d1316fa161.png" alt="img"></p>
+<ul>
+<li>计算机中存在网卡,  网卡可以完成帧的封装和解封装，其对应数据链路层的功能。</li>
+<li>网线、网卡和协议栈构成了最小的网络单元。网线起着物理介质的作用，以传输比特流&#x2F;电信号。网卡将信号&#x2F;比特流转换数据，例如，它将计算机存储的数据转换为网线的比特流&#x2F;电信号, 或者网线上将比特流&#x2F;电信号转换为数据在计算机存储。</li>
+<li>但是两个主机之间的网线不可以无线延申, 因为网线上的信号存在衰弱问题。所以我们引入放大器&#x2F;中继器来重新放大信息以实现信息在网线上的更远距离传输。</li>
+<li>如果我们有多个主机需要联通, 如果以直连的方式n个主机就需要(n-1)*n&#x2F;2条全双工线路。而集线器是一种多接口中继器，它不仅可以中继和放大信息，还具有多个连接端口,  集线器可以允许多条网线接入,  并且任何网线传入接口的数据都将被集线器发送到所有其他接口(广播发送)。</li>
+<li>通过集线器广播的信息只对两个通信双方的主机有意义, 而对其它主机来说是冗余信息。尤其当同一个集线器链接的主机越多, 这种情况越严重。</li>
+<li>所以我们可以通过网桥, 把两个&#x2F;多个集线器隔为多个网段(一般是两个), 用以隔离冲突域。网桥的工作原理是维护一个”MAC地址和网桥接入端口”的映射表, 所有发送到网桥上的数据帧, 网桥都要从数据帧中取出目的MAC地址, 然后对照映射表, 转发到对应网段。</li>
+<li>本质上讲交换机是一个多端口的网桥(转发和路径识别性能远高于网桥), 交换机端口足够多,可以让每隔端口与单个主机相连; 并且交换机和交换机之间可以做到级联; 等….</li>
+<li>从理论上交换机可以满足一个人数有限的公司或者组织的内部通信, 但是我们为了做到更远距离和复杂链接的通信(比如:北京的zs&lt;-&gt;深圳的ls), 我们需要引入更强大的、两个处于不同局部位置的网络的信息转发机制, 即路由器。</li>
+<li>路由器通过路由表和路由以及数据的存储转发策略, 可以让数据在不同网络间转发。并在多次转发之后,到达目的网络位置。</li>
+<li>而路由器的互联也构成了广义上的互联网。</li>
+</ul>
+<h3 id="4、网络架构模式"><a href="#4、网络架构模式" class="headerlink" title="4、网络架构模式"></a>4、网络架构模式</h3><p>在使用网络通信时，可以认为是由一端程序发起了请求而由另一端回复了一个响应。发起请求的那一端称作客户端，响应的那一端称作服务端, 这就是常见的C&#x2F;S模式。在不同的网络应用，客户端和服务端的组织结构会 有一定的变化，有些应用可能会有固定的一个服务端来响应大量的客户端请求(绝大多数网络应用就是如此设计的), 类似的还有B&#x2F;S架构，有些的应用可以让程序既充当客户端也充当服务端(比如P2P下 载软件)。</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149012676-db5e27a9-6dfa-47fe-9012-07b391e11022.png" alt="img"></p>
+<h2 id="二、协议-网络模型"><a href="#二、协议-网络模型" class="headerlink" title="二、协议&amp;网络模型"></a>二、协议&amp;网络模型</h2><h3 id="1、协议的作用"><a href="#1、协议的作用" class="headerlink" title="1、协议的作用"></a>1、协议的作用</h3><p>在实际的现实生活中, 计算机网络是由不同型号的计算机主机和各种类型的硬件设备组合而成,  这些主机和硬件不仅型号&#x2F;类型不同, 甚至软件逻辑都可能完全不同,  为了能够在这些不同的软硬件间完成互相通信和交换数据，我们需要一套在不同类型软硬件上通用的数据的组织方式和构成规则来组织数据, 最终完成跨平台的信息传输和通信。</p>
+<p>而用来定义这个在网络中数据传输的格式的规范,  就是网络协议,  当然也由于网络环境和数据远距离传输过程的复杂性, 所以我们需要的网络协议是需要很多协议组合在一起使用,  这些组合中不同的协议用以应对网络传输的不同情况下的问题。</p>
+<p>我们要求这种数据的组织方式被各个机器识别, 也就意味着, 即使各个厂商生产的网络硬件在构成上, 以及软件驱动上可能各不相同, 但是在逻辑上都要遵循协议所规定的数据构成和传输标准。</p>
+<p>遵守协议, 是当先互联网各个主机进行信息通信的基石。</p>
+<h3 id="2、网络模型"><a href="#2、网络模型" class="headerlink" title="2、网络模型"></a>2、网络模型</h3><p>在互联网的发展和演进中, 各个标准化组织和计算机产业相关的软硬件机构,  他们都意识到了互联网需要制定一套具有通用标准的网络数据传输协议。</p>
+<p>但在实际发展中和探索中, 在不同的规范体系中，也延伸出了层次结构不同的网络标准模型。比较经典的即TCP&#x2F;IP四层模型和OSI七层模型。(虽然TCP&#x2F;IP成为了事实网络标准, 但是OSI的历史指导意义也不可忽视)</p>
+<p>无论是OSI参考模型还是TCP&#x2F;IP参考模型都把他们各自的协议栈设计理念,  按照层级划分:</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/jpg/46028877/1783149012750-a53e7a64-8c47-4fce-b144-0c981d6040a2.jpg" alt="img"></p>
+<p>需要注意的是, OSI的七层协议体系结构，概念清楚，理论完整，但是它既复杂又不实用(书面&#x2F;实际)。<br>TCP&#x2F;IP四层体系结构，它得到了广泛的应用，不过实际上，TCP&#x2F;IP本身在最下面的网络接口层并没有定义什么具体内容。<br>因此我们一般在学习计算机网络的原理时采用折中的办法，即综合OSI和TCP&#x2F;IP的优点，采用一种只有五层协议的体系结构, 来对照现实世界网络标准。</p>
+<p>为什么要有这么多层级设计:(了解)(类似寄快递:自己检查地址, 收获贴条封装, 司机选车选路…..假如全都自己一个人做, 效率问题,通用性问题)</p>
+<p>降低复杂性：每个层级只关注一部分功能，可以降低问题的复杂性，便于开发和维护。<br>模块化设计：每个层级都可以看作是一个独立的模块，具有明确的功能和接口，这种模块化设计可以提高代码的可重用性和可扩展性。<br>提高可移植性：由于各层的功能被抽象和封装，所以网络模型具有良好的可移植性，可以适应不同的应用场景和设备。<br>简化实现：通过将通信问题分解为多个层级，可以简化每个层级的实现，提高开发效率。<br>标准化和统一规范：多层级的设计使得网络协议得以标准化和统一规范，不同厂商和设备可以实现互操作。<br>更灵活：多层级的设计使得网络协议可以根据情况适应不同网络环境和通信需求。</p>
+<p>在上述网络模型中每一层的意义是什么:(了解)</p>
+<p>OSI参考模型<br>(1)物理层：任务是透明的传输二进制比特流. 物理层主要用来定义数据终端设备和数据通信设备之间物理链接的方法, eg:网络设备接口的机械形状(例如网线接口)、交换电路的数量和排列、信号的电器特征(例如光信号&#x2F;电信号)、等….</p>
+<p>(2)数据链路层: 任务是将网络层的数据组装程帧,进行差错、流量控制,传输管理等。</p>
+<p>(3)网络层：负责数据的路径选择和逻辑地址寻址，以确保数据能够在不同的网络节点之间正确传输。它还负责数据包的路由和转发。</p>
+<p>(4)传输层：负责建立和维护端到端的连接，并提供可靠的数据传输服务，如数据的顺序控制、差错控制等。它还提供了拥塞控制和流量控制机制。</p>
+<p>(5)会话层：会话层负责建立、管理和终止会话，控制数据交换的方式和步骤，以及同步和对话控制等。</p>
+<p>(6)表示层：表示层负责对数据进行编码和解码，以确保发送方和接收方之间的数据格式一致。它还负责对数据进行加密和解密、压缩和解压缩等转换操作。</p>
+<p>(6)应用层：应用层负责处理特定的应用程序数据，如电子邮件、Web浏览器等应用程序的数据处理和传输。</p>
+<p>TCP&#x2F;IP参考模型</p>
+<p>(1)网络接口层：这一层的功能是将数据从主机发送到网络上，相当于OSI模型中的物理层和数据链路层。</p>
+<p>(2)网络层：负责相邻计算机之间的通信，主要功能有处理输入数据报、寻径、流量控制、拥塞控制等。</p>
+<p>(3)传输层：提供端到端的数据传输服务，主要功能有格式化信息流、提供可靠传输以及解决不同应用进程的识别问题。</p>
+<p>(4)应用层：为用户提供访问Internet的接口，提供了应用协议。</p>
+<h3 id="3、数据单元转换"><a href="#3、数据单元转换" class="headerlink" title="3、数据单元转换"></a>3、数据单元转换</h3><p>我们前面讲, 计算机网络从逻辑上按照层级进行划分, 每一个层级都在数据在网络上传输具有独立的意义.  那么我们以发送信息的主机和接收信息的目标主机为例,  在这两个主机上, 每一个层级具体做了什么事情? 每一网络层级对一份在网络上传输的数据到底执行力什么操作?</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149012855-58d07a9b-1057-41db-8b5a-36b91623b0d5.png" alt="img"></p>
+<p>当数据从上层转移到下层时，下层的数据单元会把上层数据单元的所有内容包含进来，作为下层协议数据单元的有效载荷，除此还可能在头部或者是尾部增加控制信息。这些层级对信息做做的处理, 以及增加的信息, 有各种各种的作用, 整体来说是为了信息能在网络上有效的、准确的、迅速的传输到目的地。(每一个层级对信息的进一步处理意义和作用在1.3中展开)。</p>
+<h3 id="4、网络实体和模型对照"><a href="#4、网络实体和模型对照" class="headerlink" title="4、网络实体和模型对照"></a>4、网络实体和模型对照</h3><p>对照数据报文的转化, 物理硬件又在其中起到什么作用哪?</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149012939-6b1821a3-ea73-40e9-bfd7-7b22174e631e.png" alt="img"></p>
+<p>物理层</p>
+<p>通常指实际传输的物理设备，比如线缆、放大器、中继器、调制解调器等设备，数据在这些设备中以比特流的形式就行传播。</p>
+<p>数据链路层</p>
+<p>以网卡接收信息为例。网卡将从网线上接收到的比特流转换成包含MAC地址的数据帧, 并且对转换好的数据帧做数据效验和MAC匹配, 然后把数据存储到网卡缓冲区中并给操作系统发送中断做进一步的数据上传处理(操作系统会对数据帧进一步处理)。</p>
+<p>网桥连接两个局域网用来存储转发数据帧。以及相比较网桥更通用的交换机设备, 相当于多端口网桥。</p>
+<p>网络层</p>
+<p>典型设备路由器, 网络层使用IP地址来描述主机在网络层的位置, 路由器可以根据IP地址在网络层用逐机跳转的通信方式, 在网络层协助数据报转发到更远的网络位置中。(而交换机设备只能工作在网络接口层，它能让数据帧传播到更远的链路上。)</p>
+<h3 id="5、常见的协议"><a href="#5、常见的协议" class="headerlink" title="5、常见的协议"></a>5、常见的协议</h3><p>在实际的网络数据传输中, 数据传输需求类型繁多、网络情况也诸多变化, 所以产生了很多协议约定以供用户在不同情况下使用。在网络编程的学习过程中，最重要的参考资源是RFC文档。 RFC文档是一系列草案的集合， 所有的互联网协议和其他相关的内容都位于其中。访问rpc-editor网站(<code>www.rfc-editor.org</code>) 可以比较方便地查阅所有的RFC文档。</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/jpg/46028877/1783149013025-763a0752-224a-416d-80af-1093bb829f5a.jpg" alt="img"><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149013202-dcc675fb-125e-4846-9b63-a8f44eae0607.png" alt="img"></p>
+<p>在不同网络模型中, 协议并不是一成不变的, 比如: ARP协议在TCP&#x2F;IP模型设计中属于网络层，在OSI模型设计中属于链路层。</p>
+<h2 id="三、应用层-重要"><a href="#三、应用层-重要" class="headerlink" title="三、应用层(重要)"></a>三、应用层(重要)</h2><p>应用层在网络通信中扮演着至关重要的角色，为用户提供了与网络通信服务交互的接口。应用层允许开发者根据具体的应用需求实现特定的逻辑和功能，使得网络服务在封装了底层网络服务复杂性的情况下,  可以被定制化以满足各种特定场景的需求。</p>
+<p>应用层存在各种高级网络通信协议，如HTTP(网页浏览)、SMTP(电子邮件发送)、FTP(文件传输)等。这些协议定义了数据交换的格式和规则，使不同的系统和程序能够以标准化的方式进行通信。而其中在开发中最常遇到的就是<strong>HTTP协议</strong>。</p>
+<h3 id="1、HTTP的概述"><a href="#1、HTTP的概述" class="headerlink" title="1、HTTP的概述"></a>1、HTTP的概述</h3><p>1989 年,当时在瑞士日内瓦CERN(核子研究中心)工作的Tim Berners-Lee(蒂姆·伯纳斯·李)构建了超链接文档的技术,即HTTP&#x2F;Web技术。随后在1994 年的互联网大会上推动W3C(World Wide Web Consortium,万维网联盟)的建立更加剧了互联网的繁荣。而作为互联网资源访问的三要素之一(HTTP, HTML, URL)。HTTP协议是学习 WEB开发的基石，不了解HTTP协议，就不能说理解了WEB。</p>
+<p>作为一个及其重要的应用层协议,  HTTP的核心功能就是在网络上的客户端和服务器之间传输超文本数据, 而这个传输过程最重要的就是构建HTTP请求和响应报文。(客户端发送给服务器的信息，称之为请求信息；服务器返回给客户端的信息称之为响应信息。一般情况下，我们也将发送的信息称之为报文。即HTTP请求报文和HTTP响应报文)</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149013288-beb8107e-bb23-4a28-9d8c-454b312407f3.png" alt="img"></p>
+<h3 id="2、HTTP请求"><a href="#2、HTTP请求" class="headerlink" title="2、HTTP请求"></a>2、HTTP请求</h3><p>发送的HTTP请求一般称之为HTTP请求报文，分为**请求行、请求头、空行、请求体(请求正文)**四部分。其中的一些消息头和正文都是可选的，消息头和正文内容之间要用空行隔开。</p>
+<figure class="highlight shell"><table><tr><td class="code"><pre><span class="line">GET / HTTP/1.1</span><br><span class="line">Host: www.cskaoyan.com</span><br><span class="line">Connection: keep-alive</span><br><span class="line">Upgrade-Insecure-Requests: 1</span><br><span class="line">User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/110.0.0.0 Safari/537.36</span><br><span class="line">Accept: text/html,application/xhtml+xml,application/xml;</span><br><span class="line">Accept-Encoding: gzip, deflate</span><br><span class="line">Accept-Language: zh-CN,zh;q=0.9,en;q=0.8</span><br><span class="line">Cookie: __yjs_duid=1_94c0d6c26a48d04ztHBDp1OrzJxavJbibLH2u7JlFEirZPMlmtowns; </span><br><span class="line"></span><br><span class="line">请求正文/请求体</span><br><span class="line">GET /forum.php HTTP/1.1</span><br><span class="line">Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7</span><br><span class="line">Accept-Encoding: gzip, deflate</span><br><span class="line">Accept-Language: zh-CN,zh;q=0.9,en;q=0.8</span><br><span class="line">Cache-Control: max-age=0</span><br><span class="line">Connection: keep-alive</span><br><span class="line">Cookie: cZBD_2132_saltkey=khv7XrhX; cZBD_2132_lastvisit=1711412144; Hm_lvt_5f3c4e32676aacc710ede84276010d9b=1710550720,1711415747,1711440679; cZBD_2132_sid=mvlLkN; cZBD_2132_lastact=1711440771%09forum.php%09; Hm_lpvt_5f3c4e32676aacc710ede84276010d9b=1711440771</span><br><span class="line">Host: cskaoyan.com</span><br><span class="line">Upgrade-Insecure-Requests: 1</span><br><span class="line">User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36</span><br><span class="line"></span><br><span class="line">正文</span><br></pre></td></tr></table></figure>
+
+<h4 id="2-1、请求行"><a href="#2-1、请求行" class="headerlink" title="2.1、请求行"></a>2.1、请求行</h4><p>请求行的构成:<strong>请求方法、请求资源、请求协议</strong></p>
+<figure class="highlight shell"><table><tr><td class="code"><pre><span class="line">GET / HTTP/1.1</span><br></pre></td></tr></table></figure>
+
+<p><strong>(1)请求方法</strong></p>
+<p>顾名思义就是以何种请求方法向当前的地址发起请求。常见的请求方法有GET和POST两种(非常重要)。GET和POST请求方法主要的区别在于语义上面的不同。</p>
+<p>(1)GET主要用来进行查询数据，POST主要用来进行提交数据。这才是GET和POST本质上的区别</p>
+<p>(2)至于请求参数的位置不同，不是GET和POST之间的本质区别，仅仅是浏览器的默认行为。对于浏览器来说，浏览器在发送GET请求时，会将请求参数附着在地址栏，也就是请求报文的请求资源后；发送POST请求时，请求参数会位于请求体中，但是这仅仅是浏览器的行为，不是两者之间的本质区别。</p>
+<p>除了GET和POST以外的请求方法</p>
+<p>PUT请求: 上传资源&#x2F;数据<br>DELETE请求: 删除资源&#x2F;数据<br>HEAD请求: 获取相应头信息<br>OPTIONS请求: 获取请求方式&#x2F;测试链接</p>
+<p><strong>(2)请求资源</strong></p>
+<p>访问两个不同页面时，主要的区别在于请求资源不同。它是一个给目标服务器的重要标识.</p>
+<p>URL</p>
+<figure class="highlight shell"><table><tr><td class="code"><pre><span class="line">URL: 协议,  域名/IP+端口,  服务器内部路径, 参数</span><br><span class="line">https://www.baidu.com/s?rsv_idx=2&amp;hisfilter=1</span><br><span class="line">http://101.43.69.31:8080/#/login?redirect=%2Fdashboard</span><br><span class="line"></span><br><span class="line">服务器内部路径(并不是真实存在的路径, 只是个标识)+ 参数: 给目标服务器看的 -&gt; 让目标服务根据这个信息, 分析用户想要什么</span><br></pre></td></tr></table></figure>
+
+<p>通过一个例子详细解析URL的各个部分的组成。</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149012497-8e516437-5c04-4a14-8ae4-e872aaf5d861.png" alt="null"></p>
+<p><strong>(3)请求协议</strong></p>
+<p>目前HTTP协议的版本是HTTP&#x2F;1.1，之前的一个版本是HTTP&#x2F;1.0。1.0和1.1之间最大的区别在于是否支持长连接。长连接就是在一个TCP连接内发送多个HTTP请求。HTTP&#x2F;1.1默认支持长连接；HTTP&#x2F;1.0不支持长连接。所以1.1相较于1.0，网络访问速度会有明显提升。</p>
+<h4 id="2-2、请求头"><a href="#2-2、请求头" class="headerlink" title="2.2、请求头"></a>2.2、请求头</h4><p>请求头是HTTP请求的客户端要告诉服务端的一些请求信息。</p>
+<p>在HTTP协议中, 请求头&#x2F;消息头, 有很多很多, 但是常用的只有很少的一部分(只需要知道常用的).</p>
+<p>下面是请求头中的一些字段。</p>
+<p>(1)Accept: 浏览器可接受的MIME类型写法为 (大类型)&#x2F;(小类型)。 MIME就是使用一种大类型&#x2F;小类型的方式将互联网上面的资源进行分类。比如text&#x2F;html，text&#x2F;txt，image&#x2F;jpeg，image&#x2F;png，video&#x2F;mp4，video&#x2F;mp3等。因为客户端和服务器在相互通讯时，需要知晓对方传递的资源类型。</p>
+<p>例如：Accept: text&#x2F;html,application&#x2F;xhtml+xml,application&#x2F;xml;q&#x3D;0.9,image&#x2F;avif,image&#x2F;webp,image&#x2F;apng,<em>&#x2F;</em>;q&#x3D;0.8,application&#x2F;signed-exchange;v&#x3D;b3;q&#x3D;0.7</p>
+<p>(2)Accept-Charset:  浏览器通过这个头告诉服务器，它支持哪种字符集。</p>
+<p>例如：UTF-8</p>
+<p>(3)Accept-Encoding: 浏览器能够进行解码的数据编码方式，比如gzip。请求头是给服务器看的，意思是指如果服务器返回响应时需要对数据进行压缩，设置编码方式，那么应当使用客户端可以支持的编码方式。</p>
+<p>例如：Accept-Encoding: gzip, deflate, br, zstd</p>
+<p>(4)Accept-Language:  浏览器所希望的语言种类，当服务器能够提供一种以上的语言版本时要用到,可以在浏览器中进行设置; eg: <a href="https://www.google.com/search?q=123%EF%BC%8C">https://www.google.com/search?q=123，</a> </p>
+<p>例如：Accept-Language: zh-CN,zh;q&#x3D;0.9,en;q&#x3D;0.8</p>
+<p>(5)Referer:  包含一个URL，用户从该URL代表的页面出发访问当前请求的页面 (防盗链); 比如用户直接访问B页面，以及通过访问A页面，进而跳转至B页面，这两种方式都进入到B页面，那么两种方式在HTTP请求报文中有没有区别呢？(eg: <a href="http://www.cskaoyan.com/forum-280-1.html">http://www.cskaoyan.com/forum-280-1.html</a> )</p>
+<p>例如：从A网页发起一个http请求,   referer携带的就是A网页的URL </p>
+<p>(6)Content-Type:  一般就是MIME类型，因为服务器和客户端在相互传递数据时，需要让对方知晓资源的类型，是文本文件或者是二进制文件等。(用到不多)</p>
+<p>(7)Content-Length: 表示请求消息正文的长度。也就是请求体的长度。</p>
+<p>例如：准备在正文携带一些信息给服务器。Content-Length: 可以描述正文里有多少个字节</p>
+<p>(8)User-Agent: 浏览器类型</p>
+<p>(9)Date: Mon, 22 Aug 2023 01:55:39 GMT请求时间GMT</p>
+<p>(10)Connection: 表示是否需要持久连接。如果服务器看到这里的值为“Keep -Alive”，或者看到请求使用的是HTTP 1.1（HTTP 1.1默认进行持久连接。</p>
+<p>例如：http1.0 http1.1: 长连接。发完http请求, 要不要进行4四次挥手: Keep -Alive, 先不要挥手；close , 要四次挥手</p>
+<p>(11)If-Modified-Since:  Wed, 02 Feb 2011 12:04:56 GMT 服务器利用这个头与服务器的文件进行比对，如果一致，则告诉浏览器从缓存中直接读取文件。</p>
+<p>例如：时间一致: 说明自从用户拿到这个文件, 服务器没有对这个文件继续做修改, 所以服务器再给用户一个重复的文件, 既无意义, 又增加带宽, 所以让用户读自己的缓存(肯定有这个缓存)</p>
+<p>(12)Cookie: 这是最重要的请求头信息之一 。</p>
+<p>例如： 保存登陆信息: 是一种更安全的方式</p>
+<p>(13)Host: 初始URL中的主机和端口。</p>
+<p>(14)Host: <a href="http://www.cskaoyan.com/">www.cskaoyan.com</a>  ( 这句话, 代表找一个叫Host的主机 ,  在这  主机 !&#x3D; 服务器&#x2F;电脑)。</p>
+<p>例如： Host: 用来指明要访问目标服务器上的哪一个虚拟主机</p>
+<h4 id="2-3、空行"><a href="#2-3、空行" class="headerlink" title="2.3、空行"></a>2.3、空行</h4><p>仅做标识使用</p>
+<h4 id="2-4、请求正文-请求体"><a href="#2-4、请求正文-请求体" class="headerlink" title="2.4、请求正文&#x2F;请求体"></a>2.4、请求正文&#x2F;请求体</h4><p>请求体中一般用来传输客户端需要传递给服务器的数据信息等。该部分可以大量的存放数据，比如当客户端需要提交一个文件到服务器时, 比如用户需要传输给服务器一些安全保密的信息，那么就可以将文件的数据放置在请求体中。</p>
+<h3 id="3、HTTP响应"><a href="#3、HTTP响应" class="headerlink" title="3、HTTP响应"></a>3、HTTP响应</h3><p>服务器发送的HTTP响应一般称之为HTTP响应报文，分为<strong>响应行、响应头、空行、响应体</strong>四部分.其中的一些消息头和正文都是可选的，消息头和正文内容之间要用空行隔开.</p>
+<figure class="highlight shell"><table><tr><td class="code"><pre><span class="line">HTTP/1.1 200 OK</span><br><span class="line">Date: Mon, 06 Mar 2023 13:21:40 GMT</span><br><span class="line">Content-Type: text/html; charset=gbk</span><br><span class="line">Content-Length: 7111</span><br><span class="line">Connection: keep-alive</span><br><span class="line">Set-Cookie: cZBD_2132_lastact=1678108900%09forum.php%09; </span><br><span class="line">Vary: Accept-Encoding</span><br><span class="line">Content-Encoding: gzip</span><br><span class="line">YJS-ID: c39171ed0b3336b2-140</span><br><span class="line">Server: yunjiasu</span><br></pre></td></tr></table></figure>
+
+<h4 id="3-1、响应行"><a href="#3-1、响应行" class="headerlink" title="3.1、响应行"></a>3.1、响应行</h4><p>响应行的构成：<strong>协议版本、状态码、原因短语</strong>。</p>
+<figure class="highlight shell"><table><tr><td class="code"><pre><span class="line">//协议    状态码   原因短语</span><br><span class="line">HTTP/1.1  200     OK</span><br></pre></td></tr></table></figure>
+
+<p><strong>(1)协议版本</strong></p>
+<p>标识所使用的 HTTP 协议版本,例如：HTTP&#x2F;1.1。</p>
+<p><strong>(2)状态码</strong></p>
+<p>一个三位数字，表示请求的处理结果。比较常见的: 200   400段   500段 </p>
+<p>100段：表示接收的请求正在处理，现在处于废弃状态；</p>
+<p>200段：表示请求成功&#x2F;正常；</p>
+<p>300段：重定向（重新指定到一个新的地址，比如：<a href="http://bing.com)/">http://bing.com）</a>;</p>
+<p>400段：表示请求包含语法错误或无法完成，也说明服务器资源不存在(但是服务器是存在的);</p>
+<p>500段：服务器异常，服务器在处理请求的过程中发生了错误；</p>
+<p><strong>(3)原因短语</strong></p>
+<p>对状态码的简短文本描述。成功或者失败(不重要,从语法上可以随意写) </p>
+<h4 id="3-2、响应头"><a href="#3-2、响应头" class="headerlink" title="3.2、响应头"></a>3.2、响应头</h4><p>HTTP响应头用来说明客户端要使用的一些附加信息。下面是响应头中的一些字段。</p>
+<p>(1)Location: <a href="http://www.cskaoyan.com/%E6%8C%87%E7%A4%BA%E6%96%B0%E7%9A%84%E8%B5%84%E6%BA%90%E7%9A%84%E4%BD%8D%E7%BD%AE%E3%80%82%E8%A6%81%E6%90%AD%E9%85%8D%E7%9D%80%E9%87%8D%E5%AE%9A%E5%90%91%E7%8A%B6%E6%80%81%E7%A0%81%E4%B8%80%E8%B5%B7%E4%BD%BF%E7%94%A8%E3%80%82%E6%8C%87%E5%BC%95%E6%B5%8F%E8%A7%88%E5%99%A8%E5%BE%80%E6%94%B9%E5%9C%B0%E5%9D%80%E5%86%8D%E6%AC%A1%E5%8F%91%E8%B5%B7%E8%AF%B7%E6%B1%82%E3%80%82">http://www.cskaoyan.com/指示新的资源的位置。要搭配着重定向状态码一起使用。指引浏览器往改地址再次发起请求。</a></p>
+<p>例如：和300段状态码: 重定向配合使用, 服务器告诉客户端, 我没有某个资源, 但是我知道你要的资源在哪. 返回300段, 以及指明Location新地址</p>
+<p>(2)Server: apache tomcat 指示服务器的类型。</p>
+<p>(3)Content-Encoding: gzip 服务器发送的数据采用的编码类型，资源的压缩格式</p>
+<p>(4)Content-Type: text&#x2F;html;  服务器发送的内容的MIME类型</p>
+<p>(5)Content-Length: 80 告诉浏览器正文的长度。响应体的长度。</p>
+<p>(6)Content-Language: zh-cn服务发送的文本的语言</p>
+<p>(7)Last-Modified: Tue, 11 Jul 2000 18:23:51 GMT文件的最后修改时间。</p>
+<p>例如：假设返回的文件, 指示最后的修改时间。</p>
+<p>(8)Refresh: 1;url&#x3D;<a href="http://www.cskaoyan.com指示客户端刷新频率.单位是秒./">http://www.cskaoyan.com指示客户端刷新频率。单位是秒。</a></p>
+<p>例如：服务器返回给客户端一个刷新的行为, 要求客户端按照指定时间, 向指定位置发起请求</p>
+<p>(9)Content-Disposition: attachment; filename&#x3D;aaa.zip指示客户端保存文件。</p>
+<p>例如：出现在下载文件的行为中。</p>
+<p>(10)Set-Cookie: SS&#x3D;Q0&#x3D;5Lb_nQ; path&#x3D;&#x2F;search服务器端发送的Cookie。</p>
+<p>例如：服务器产生一个cookie, 用来标识用户信息,  返回用户, 要求用户下次访问这个域名位置, 携带该cookie</p>
+<p>(11)Cache-Control: no-cache (1.1)  。</p>
+<p>例如： 服务器要求客户端保存缓存( 图片&#x2F;文件)</p>
+<p>(12)Connection: close&#x2F;Keep-Alive </p>
+<p>(13)Date: Tue, 11 Jul 2000 18:23:51 GMT</p>
+<h4 id="3-3、空行"><a href="#3-3、空行" class="headerlink" title="3.3、空行"></a>3.3、空行</h4><p>标识使用</p>
+<h4 id="3-4、响应正文-响应体"><a href="#3-4、响应正文-响应体" class="headerlink" title="3.4、响应正文&#x2F;响应体"></a>3.4、响应正文&#x2F;响应体</h4><p>也叫作响应正文。可以是文本数据也可以是二进制类型数据。其中响应头中Content-Type指示了该资源的类型，比如文本类型资源时，Content-Type:text&#x2F;html;图片资源时Content-Type:image&#x2F;png;Content-Length指示了响应体的长度。</p>
+<h3 id="4、HTTPS-拓展"><a href="#4、HTTPS-拓展" class="headerlink" title="4、HTTPS:拓展"></a>4、HTTPS:拓展</h3><p>HTTP协议具有非常优秀的一面，但是也有很多不足之处，具体体现如下：</p>
+<p>(1)通讯使用明文(未加密)，内容可能会被窃听;</p>
+<p>(2)验证通讯方的身份，可能遭遇伪装</p>
+<p>(3)无法验证报文的完整性，内容可能被篡改</p>
+<h4 id="4-1、常见的安全性问题"><a href="#4-1、常见的安全性问题" class="headerlink" title="4.1、常见的安全性问题"></a>4.1、常见的安全性问题</h4><p>在互联网当中，不同的主机之间传输数据可能会经常发生的四个安全问题：</p>
+<p>(1)窃听：A给B发送消息的过程中，中间人X偷听了它们之间的消息；<br>(2)假冒：A向B发送消息，中间人X装作B接收了；中间人X装作A将消息发送给B，B接收“A”的消息实际上是X假冒的；<br>(3)篡改：即使B接收到的消息确实来自于A，但在消息传递的过程中，中间人X将消息的部分内容做了改动；<br>(4)抵赖：假设A向B下订单之后，A再否认自己发送过此类消息，这就是抵赖。</p>
+<p>为了解决窃听的问题，我们可以采用加密的方案，而常见的加密方案有两种，接下来我们来逐一介绍：</p>
+<p>(1)对称加密：客户端使用密钥和原始文档可以生成加密文档，服务端收到加密文档后，利用相同的密钥可以还原为原始文档。当加密算法或者密钥当中任意一个都没有泄漏时，其他人是无法截获原始文档内容的。一种简单的对称加密算法就是使用异或操作，比较复杂的是AES或者DES。对称加密的效率非常高，适合传输大量数据，但是面临的风险是密钥传输过程中可能会有泄露风险。</p>
+<p>下面简单地介绍一种对称加密的方案：</p>
+<ul>
+<li>假设秘钥是0101，原始数据为1010，加密算法是异或；</li>
+<li>Alice在发送原始数据时，将原始数据和秘钥做一次异或操作得到密文1111；</li>
+<li>密文在不可靠的信道中进行传递，即使密文被抓获了，小偷也没有办法解答出原始数据；</li>
+<li>Bob收到密文数据1111，使用同样的秘钥再进行一次异或操作，解密得到原文1010。</li>
+</ul>
+<p>(2)非对称加密：非对称加密可以用来解决秘钥传输过程的安全问题。非对称加密是一种加密和解密使用不同密钥的加密方法。一般情况下，加密时使用“公开密钥”，简称“公钥”；解密时使用“私有密钥”，简称“私钥”。公钥和私钥是对称的——公钥加密可以用私钥解密，私钥加密可以用公钥解密（这种罕见）。非对称加密的缺陷是性能很差，不适合传输大量数据。</p>
+<p>场景：A向B发送消息，其通信信道不可靠，可能被偷听<br>解决方案：B生成一对密钥对——B公钥和B私钥，B公钥可以被任何人持有，B私钥只能被自己持有。A先拿到B公钥，将待发送的明文有B公钥加密，此时第三方C偷听了密文，由于C没有B私钥，所以不能解密，只有B才能靠着B私钥解密。</p>
+<p>下面简单地介绍一种非对称加密方案：</p>
+<ul>
+<li>假设公钥为(1000,91)，私钥为(1000,11)，原始数据为一个小于1000的十进制数</li>
+<li>Alice想要发送一个345，所以先用私钥加密 (345 * 11) mod 1000 &#x3D; 795, 并将795传输给Bob</li>
+<li>Bob持有私钥11，因此他拿到密文395以后可以进行解密 (395*91) mod 1000 &#x3D; 345<br>*<em>（原理很简单，11</em>91 &#x3D; 1001，3位数abc*1001 &#x3D; 6位数abcabc）</li>
+</ul>
+<p>(3)混合加密：非对称加密存在密钥分配问题，但是加解密性能很好；对称加密不存在密钥分配问题，但是加解密性能不好。二者一拍即合就形成了混合加密——首先用非对称加密来传输一次密钥，这样可以避免秘钥内容泄露，随后的数据传输阶段就使用对称加密，采用对称加密可以解决数据传输的性能问题。</p>
+<p>混合加密也存在着一些可能的风险：</p>
+<ul>
+<li>首先是篡改问题，B提供了公钥，那么谁都可以利用其公钥加密消息然后发送给B，但B却不能证明发送而来的消息没有进行过加工处理。一种比较好的方案就是A在发送消息的时候除了发密文还发送一个哈希值，如果密文被更改了，哈希值就不匹配了；</li>
+<li>另一个问题是抵赖，B证明不了B接收到的消息肯定是A发送而来的，如果涉及到合同或金钱等纠纷，A就可以推卸责任说某某消息不是A发送过去的。为了避免事后否认问题，我们可以设计一种<strong>签名</strong>机制：</li>
+</ul>
+<p>场景：A和C都能向B发送数据，B现在需要验证现在收到的消息一定是A首次发送而不是C伪造的。<br>解决方案：</p>
+<ul>
+<li>A生成一对密钥——A公钥和A私钥，然后将A公钥发送给B；</li>
+<li>A根据原始数据求出哈希值，再用A私钥加密得到签名，然后将签名连同原始数据一起发给B；</li>
+<li>B利用公钥解密得到哈希值，然后重新根据原始数据校验哈希值；</li>
+<li>如果哈希值一致，那么说明B收到的消息一定是A发的。</li>
+</ul>
+<h4 id="4-2、HTTPS的最简单流程"><a href="#4-2、HTTPS的最简单流程" class="headerlink" title="4.2、HTTPS的最简单流程"></a>4.2、HTTPS的最简单流程</h4><p>HTTPS就是一个典型的混合加密的流程。下面的是流程</p>
+<p>(1)客户端与服务端建立TCP连接<br>目标：通过TCP三次握手建立基础通信通道。<br>端口：默认使用443端口（HTTP为80端口）。</p>
+<p>(2)TLS 握手：交换密钥与证书<br>客户端发送请求（Client Hello）：客户端向服务端发送支持的 TLS 版本、随机数（Client Random）和加密套件列表。<br>服务端响应（Server Hello）：服务端返回选定的 TLS 版本、随机数（Server Random）和数字证书（含公钥）。</p>
+<p>(3)客户端验证证书<br>证书合法性：客户端检查证书是否由可信 CA 签发、域名是否匹配、是否在有效期内。<br>失败处理：若验证失败（如证书过期），浏览器提示“不安全”并终止连接。</p>
+<p>(4)密钥交换与生成会话密钥<br>预主密钥生成：客户端生成一个随机数（Pre-Master Secret），用服务端公钥加密后发送。<br>服务端解密：服务端用私钥解密获取预主密钥。<br>会话密钥生成：双方基于 Client Random、Server Random 和Pre-Master Secret，生成相同的对称会话密钥（如 AES 密钥）。</p>
+<p>(5)加密数据传输<br>切换加密通道：双方确认后续通信使用对称密钥加密。<br>加密传输：所有HTTP数据（如网页、密码）均通过对称密钥加密传输。</p>
+<h3 id="5、抓包-非常重要"><a href="#5、抓包-非常重要" class="headerlink" title="5、抓包(非常重要)"></a>5、抓包(非常重要)</h3><p>抓包追踪一个http请求, 获取一些关键的信息。</p>
+<p>如果给我们一个http请求, 我们要重点追踪那些信息?<br>(1)这个请求有没有成功: -&gt; 状态码： 200;</p>
+<p>(2)请求方式是不是想要的方式: get、post</p>
+<p>(3)IP地址对不对?   是不是你期望的地址</p>
+<p>(4)端口对不对?   端口是不是你预期的要发请求的端口</p>
+<p>(5)服务器内部路径对不对?   是不是你预期的要发请求的路径</p>
+<p>(6)携带参数对不对?   是否符合你的预期 </p>
+<p>(7) 返回的参数对不对</p>
+<p>抓包: 就是通过分析用户发起的所有请求, 获得一些关键信息。使用Chrome浏览器或者抓包工具进行抓包非常重要。</p>
+<p>注意：常见的抓包工具有wireshark、Fiddler、SolarWinds、tcpdump(linux下)</p>
+<h2 id="四、传输层-重要"><a href="#四、传输层-重要" class="headerlink" title="四、传输层(重要)"></a>四、传输层(重要)</h2><p>在网络数据传输中传输层向他上面的应用层提供通信服务, 它属于面向通信部分的最高层,同时也是用户功能中的最底层。</p>
+<p>在传输层中, 包含若干及其重要的协议(TCP、UDP、SPX、STCP、SCTP),  其中最重要的就是<strong>TCP（传输控制协议）和UDP（用户数据报协议）</strong>。TCP是一种面向连接的协议，提供<strong>可靠的、有序的和错误校验</strong>的数据传输方式，但传输效率相对较低。而UDP则是一种<strong>无连接</strong>的协议，传输效率较高但无法保证数据的可靠传输。</p>
+<h3 id="1、TCP协议"><a href="#1、TCP协议" class="headerlink" title="1、TCP协议"></a>1、TCP协议</h3><h4 id="1-1、TCP的特点"><a href="#1-1、TCP的特点" class="headerlink" title="1.1、TCP的特点"></a>1.1、TCP的特点</h4><p>传输控制协议（TCP）是整个四层模型当中最重要的协议，它工作在传输层，其目标是在不可靠的逐跳传输的网络层之上，构建一个<strong>可靠的 、面向连接的 、全双工的端到端协议</strong>。</p>
+<p>为什么说是TCP是端到端的: 因为对于传输层协议而言, 通信的双方是两台主机之间的通信,  是两台主机的逻辑上的直达信息(这是其逻辑上和网络层路由传递以及数据链路层的帧转发不同的点)。</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149013370-bd2bed93-728b-48ac-b254-05d29f545291.png" alt="img"></p>
+<h4 id="1-2、TCP报文头部"><a href="#1-2、TCP报文头部" class="headerlink" title="1.2、TCP报文头部"></a>1.2、TCP报文头部</h4><p>当应用层数据从上面转移到传输层时，下层的数据单元会把上层数据单元的所有内容包含进来，作为下层协议数据单元的有效载荷。</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149013453-fcb52af1-99d8-4f90-af67-e10cdb2e84f7.png" alt="img"></p>
+<p>以应用层TCP协议为例，当应用层数据从上面转移到传输层，TCP协议会在应用层数据的基础上拼接一个TCP头部信息，封装成一个TCP报文段。</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/jpg/46028877/1783149013534-c2436565-21fa-4f22-8ba3-d9cf651e4aac.jpg" alt="img"></p>
+<p><strong>TCP头部格式</strong></p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149013711-9d8bb327-83ff-4bed-bc3c-acbfacdbf850.png" alt="img"></p>
+<p><strong>各个字段的含义：(重点关注)</strong></p>
+<p>(1)源端口</p>
+<p>记录发送请求的主机的发送端口</p>
+<p>(2)目的端口</p>
+<p>记录目标主机接收请求端口</p>
+<p>(3)序号Seq</p>
+<p>在一个完整的TCP请求中， TCP给整个传输过程中的数据流中每一个字节从小到大开始编号（起始编号来自于三次握手建立连接时第一次握手时随机生成的Seq编号，后续的握手请求，以及握手完成之后的数据传输请求， 都是以这个编号为起始不断向后排序增加），这个序号Seq指的是本报文段所发送的数据的第一个字节的编号。</p>
+<p>比如某一报文段的序号Seq值是301，它携带的数据共有100个字节，则表明报文段的数据的第一个字节序号编号为301，最后一个字节的序号为400； 那么下一个报文段的序号Seq值就是401。</p>
+<p>占4字节，共有2^32个序号，超出表示范围循环回到0。</p>
+<p>(5)确认号Ack<br>确认号是我们接收到一个请求之后，并且经过对数据检测给对方表示确认这个数据合法的标识。</p>
+<p>确认号只有在确认位（确认位ACK）为1的时候，才有效，才具有实际意义。（比如第一次握手时ACK为0，确认号无意义）并且，确认号是以期望收到对方的下一个报文段数据的第一个字节序号作为标识的。比如主机A向主机B发送了一个报文段，此次报文段序号Seq为185，携带数据50字节。主机B收到这个报文段并检测合法无误之后，应该要给A回复一个确认报文（未必一定会回复，存在累积确认问题），在这个B回复给A的确认报文中，确认位ACK为1， 确认号Ack位235（&#x3D;185+50）， 表示B已经收到了字节编号为185234的正确数据， 期望收到A的标号为235的数据。（因为A已经给B发送了序号从185234的数据了，下一次A如果要再给B发数据， 数据编号就要从235开始了）</p>
+<p>(5)数据偏移<br>表示TCP报文段的数据起始处（即：TCP首部后面的应用层数据起始位置）距TCP报文段的起始处有多远，即TCP首部长度。<br>由于占4位，可以表示到2^4为16，能够表示的最大十进制数字是15，因此数据偏移的最大值为60字节(&#x3D;15*4,因为TCP首部是4字节对齐)。也就是说TCP报文首部最小为20字节，最大为60字节，也就意味这可选 “选项+填充” &#x3D; “0~40字节”。</p>
+<p>(6)保留位</p>
+<p>保留为今后使用，目前置为0。</p>
+<p>(7)紧急位URG<br>占用1位， URG&#x3D;1表示后面的紧急指针有效（它告诉系统报文段有紧急数据，告诉目标主机应当尽快处理）（当接收端的TCP层检测到一个设置了URG位的报文段，它会立即将这部分数据传递给上层的应用程序，而不是按照正常的队列顺序排队。这使得应用程序能够快速响应紧急情况），URG&#x3D;0表示后面的紧急指针无效。</p>
+<p>(8)确认位ACK<br>占用1位， ACK&#x3D;1表示前面确认位有效，ACK&#x3D;0表示前面确认位无效。</p>
+<p>(9)推送位PSH<br>占用1位， 当一台主机接收到PSH&#x3D;1的报文段，表示应尽快交付给接收该请求的应用进程，而不是等到整个缓存都存满之后再向上交付。（一般接收端的TCP会等待其缓冲区填满或接近填满时再将数据传递给应用程序OR应用程序主动读OR其它小众策略）</p>
+<p>(10)复位位RSH<br>占用1位， 当RSH&#x3D;1表示TCP链接中出现严重差错（eg：主机崩溃），必须释放链接，然后进行重建连接</p>
+<p>(11)同步位SYN<br>占用1位， 当SYN&#x3D;1表示这是一个建立连接的请求（eg：SYN&#x3D;1，ACK&#x3D;0请求连接第一次握手， SYN&#x3D;1，ACK&#x3D;1响应连接请求第二次握手）</p>
+<p>(12)终止位FIN<br>占用1位， 当FIN&#x3D;1用来释放一个连接，表明此报文段发送方的数据已经发送完毕，并要求释放运输连接（第1和3次挥手）</p>
+<p>(13)窗口大小<br>表示发送端的接收窗口所能允许接受到对方发送的数据量的大小，比如说确认号Ack为701，窗口为1000，则表示下一次接收，从701序号开始，发送报文段的一方还有接收1000个字节数据的缓存空间。在接收数据的时候动态变化（即使当接收方缓存为0，发送方也会定期发送小的探测报文段探测缓存大小）。</p>
+<p>(14)效验和<br>检验的范围包括首部和数据部分（拼接12字节伪首部和效验方式问题，有兴趣可以去了解，不重要）</p>
+<p>(15)紧急指针</p>
+<p>紧急指针仅指在URG&#x3D;1时才有意义，它指出本报文段中紧急数据的字节数。当所有紧急数据都处理完毕，TCP就告诉应用程序恢复到正常操作。值得注意的是，即使窗口为0也可以发送紧急数据。</p>
+<p>(16)选项<br>长度可变0~40字节。最常见的选项是最大 段大小（MSS）, 用来描述后续希望接收到的报文段的最大值，(这个数值通常受限于(数据帧)MTU，比如MTU为1500，IP数据报头部为20字节， TCP头部为20字节，则MSS是1460)</p>
+<p><strong>一些重要名词以及作用</strong></p>
+<p><strong>可靠传输：</strong>TCP协议的可靠性和可靠传输是靠序号和确认机制，以及重传机制保证的。(拓展)</p>
+<p>(1)序号机制<br>TCP将整个数据流分成一个个的字节，并为每个字节分配一个序列号。连接建立时，TCP随机生成一个初始序列号（ISN）。这个序列号随着握手连接和数据传输逐字节递增。每个TCP报文段的序号代表了该报文段中第一个字节的序列号。<br>(2)确认机制<br>TCP使用累积确认机制。当接收方收到一个报文段后，它会发送一个ACK报文段&#x2F;确认报文，确认号设置为下一个期望接收的字节的序列号。例如：如果接收方收到序号为N的报文段，并且该报文段包含100个字节的数据，则它会发送一个确认号为N+100的ACK报文段。<br>(3)重传机制<br>如果发送方没有在超时时间内收到对某个报文段回传的确认报文段，发送方会假定该报文段已丢失或在网络中延迟，并重新发送该报文段。TCP也使用快速重传机制。即当发送方收到目标主机回传的对同一数据包的三个重复确认报文段时，它会立即重新发送该数据包，而不是等待超时。</p>
+<p><strong>累积确认</strong></p>
+<p>累积确认意味着一个ACK报文段&#x2F;确认报文， 会确认该确认号序号之前直到该序列号为止的所有字节。</p>
+<p><strong>快速重传&amp;窗口机制</strong></p>
+<p>窗口大小和流量控制：</p>
+<p>发送端维护了一个发送窗口，接收端维护了一个接收窗口，这有助于数据传输的效率提升（相比较线性的一问一答方式）。ACK报文段&#x2F;确认报文包含一个窗口大小字段，告诉发送方接收方还能接收多少字节的数据。这是流量控制的一部分，确保发送方不会溢出接收方的缓冲区。当发送方接收到某部分数据的确认报文， 把这部分数据从发送端口缓存移除。</p>
+<p>我们假设发送窗口发送了4个报文，假设每个报文段携带数据有100字节，序号编号分别是100，200，300，400；表示四份报文分别携带的数据编号是100-199，200-299，300-399，400-499，但是在网络传输中100-199被收到（接收此段数据，目标服务器可能会回复确认，也可能此时不回复确认），200-299在网络中丢失。</p>
+<p>紧接着，目标服务器收到了300-399数据， 但是此时目标服务器需要的编号数据是200-299，所以此时目标服务器会直接回传给发送端一个对100-199的确认报文（确认号为200），表示接下来需要编号为200的数据， 而非是对300-399进行确认。如果，目标服务器又收到了400-499数据，标服务器还是会直接回传给发送端一个对100-199的确认报文（确认号为200），表示接下来需要编号为200的数据， 而非是对400-499进行确认。</p>
+<p>而从发送端的角度， 如果发送端连续收到了目标主机回传对某个字节编号的重复确认（冗余ACK， 比如上面例子中的发送端将收到连续确认号200）（三次），那么即使在发送报文未超过设置的超时时间，该报文也会重传。 </p>
+<h4 id="1-3、TCP连接的建立和断开-非常重要，常考"><a href="#1-3、TCP连接的建立和断开-非常重要，常考" class="headerlink" title="1.3、TCP连接的建立和断开(非常重要，常考)"></a><strong>1.3、TCP连接的建立和断开(非常重要，常考)</strong></h4><p>TCP是面向连接的协议：所以每个TCP连接都有三个阶段：建立连接，数据传送，连接释放。</p>
+<h5 id="1-3-1、建立TCP连接：三次握手"><a href="#1-3-1、建立TCP连接：三次握手" class="headerlink" title="1.3.1、建立TCP连接：三次握手"></a>1.3.1、建立TCP连接：三次握手</h5><p>TCP的三次握手流程，如图所示。</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149013784-30264364-190b-4614-a445-e9b8002737ec.png" alt="img"></p>
+<p>(1)第一次握手：SYN发送<br>发起：客户端向服务器发送一个SYN（同步）报文段，SYN位被设置为1。</p>
+<p>序列号：客户端在报文段中生成一个序列号x。这个序列号也用于后续的数据传输。</p>
+<p>目的：这一步的目的是通知服务器客户端想要建立连接，并且客户端准备好了接收数据。</p>
+<p>(2)第二次握手：SYN和ACK的发送<br>确认接收：服务器接收到客户端的SYN（同步）报文后。服务器向客户端发送一个确认报文，ACK（确认）位都被设置为1。确认号为发送报文x加上1。并且，携带自己的序号Seq&#x3D;y，和同步字段SYN&#x3D;1.(为了建立双工通信)</p>
+<p>目的：这一步的目的是服务器同意建立连接，并且准备好接收客户端发送的数据。</p>
+<p>(3)第三次握手：ACK的发送<br>最终确认：客户端接收到服务器的SYN（同步）-ACK（确认）报文后，发送一个ACK（确认）报文作为响应。这个ACK报文只设置ACK位为1。</p>
+<p>确认号：客户端将确认号设置为服务器的初始序列号加1，确认服务器的SYN。</p>
+<p>数据准备：从这一步开始，客户端和服务器都确认了对方的初始序列号，准备好了进行数据传输。</p>
+<h5 id="1-3-2、释放TCP连接：四次挥手"><a href="#1-3-2、释放TCP连接：四次挥手" class="headerlink" title="1.3.2、释放TCP连接：四次挥手"></a>1.3.2、释放TCP连接：四次挥手</h5><p>TCP的四次挥手流程，如图所示</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149013869-1f2aedce-ae95-4cc2-b4aa-79f24e59222b.png" alt="img"></p>
+<p>(1)第一次挥手：FIN发送<br>发起关闭：当客户端完成数据发送后，它需要终止连接。客户端发送一个FIN（终止）报文段给服务器。这个报文段中FIN位被设置为1，表明客户端没有更多的数据发送。</p>
+<p>序列号：这个报文段中的序号Seq为客户端的当前序列号。</p>
+<p>(2)第二次挥手：ACK发送<br>确认接收：服务器接收到客户端的FIN报文后，发送一个ACK报文段作为响应。设置ACK&#x3D;1，确认号设置为客户端的序列号加1。</p>
+<p>半关闭状态：此时，客户端到服务器的连接被关闭，但服务器仍然可以向客户端发送数据。这个状态被称为半关闭（half-close）.</p>
+<p>(3)第三次挥手：FIN发送<br>服务器完成发送：一旦服务器也完成了数据发送，它需要向客户端发送一个FIN报文段，来通知客户端它也没有更多的数据要发送。设置FIN&#x3D;1。</p>
+<p>序列号：这个FIN报文段包含服务器的当前序列号。</p>
+<p>(4)第四次挥手：ACK发送<br>最终确认：客户端接收到服务器的FIN报文后，发送一个ACK报文作为响应。设置ACK&#x3D;1，序列号为客户端当前的序列号，确认号设置为服务器的序列号加1。</p>
+<p>思考，为什么是三次握手， 而不是四次握手？为什么是四次挥手，而不是三次挥手？</p>
+<h4 id="1-4、TCP的状态转换-重要，常考"><a href="#1-4、TCP的状态转换-重要，常考" class="headerlink" title="1.4、TCP的状态转换(重要，常考)"></a>1.4、TCP的状态转换(重要，常考)</h4><p>TCP连接在建立连接、通信和关闭连接的过程中，随着通信双方的报文交换， TCP连接的状态也在一直变化。</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149013945-b38a1281-01b5-469d-9c74-cfa028a8c84b.png" alt="img"></p>
+<p> TIME_WAIT&#x3D;2MSL: 什么是MSL？为什么客户端最后还要等待2MSL？</p>
+<p>(1)什么是MSL<br>MSL是指TCP传输中，TCP报文段在网络中存在的最大生存时间。（MSL的主要目的是定义一个时间限制，以确保TCP报文段在网络中不会无限期地存在。是TCP允许不同的实现可以设置不同的MSL值）</p>
+<p>(2)为什么客户端最后还要等待2MSL<br>确保对方收到最终ACK：TIME_WAIT状态确保连接的另一方（服务器）有足够的时间接收到最后一个ACK。因为如果服务器没有收到这个ACK，并且第三次挥手超时， 服务端可能认为它发送的第三次挥手失败（迷失在网络中）， 服务器它会重新发送FIN报文段（第三次挥手）。客户端在TIME_WAIT状态可以处理这种情况，确保连接的可靠终止。</p>
+<p>端口和资源的正确释放：这个等待期还允许操作系统正确地清理和释放用于连接的资源，如端口号。在2MSL结束后，相同的端口号可以安全地被新的连接使用，不会受到旧连接残留数据的影响。</p>
+<h3 id="2、UDP协议"><a href="#2、UDP协议" class="headerlink" title="2、UDP协议"></a>2、UDP协议</h3><h4 id="2-1、UDP的特点"><a href="#2-1、UDP的特点" class="headerlink" title="2.1、UDP的特点"></a>2.1、UDP的特点</h4><p>UDP是一种保留消息边界的简单的面向数据报的传输层协议。</p>
+<p>(1)<strong>无连接</strong>：UDP是一种无连接协议。这意味着在数据包发送之前，发送方和接收方之间不需要建立连接。每个数据包之间独立发送，彼此之间没有依赖关系。</p>
+<p>(2)<strong>低开销</strong>：UDP协议头部较小，只有8字节，相比之下，TCP协议头部最少20字节。UDP的简单性使得它在传输数据时增加的开销更少。</p>
+<p>(3)<strong>不可靠传输</strong>：UDP不提供数据到达的保证。因为它不进行错误检查或者纠正，意味着网络上的数据包可能会丢失、重复或乱序到达，且发送方不会得到通知。</p>
+<p>(4)<strong>无拥塞控制</strong>：UDP不实现拥塞控制机制。它以相同的速度发送数据，不论网络条件如何。这可能导致在网络质量较差时数据包被丢弃。</p>
+<p>(5)<strong>快速传输</strong>：由于缺乏连接建立、确认响应、流量控制等机制，UDP可以更快速地传输数据（能不能到目的地是另外一件事）。</p>
+<p>由于其特性，UDP通常用于那些对实时性要求高但对可靠性要求不高的应用，例如视频流、VoIP（语音通信）、在线游戏、早期的聊天软件等。</p>
+<h4 id="2-2、UDP报文头部"><a href="#2-2、UDP报文头部" class="headerlink" title="2.2、UDP报文头部"></a>2.2、UDP报文头部</h4><p>当应用层数据从上面转移到传输层时，下层的数据单元会把上层数据单元的所有内容包含进来，作为下层协议数据单元的有效载荷。</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149014016-9c2f42e5-447c-4431-bcc3-5c3ba04bd699.png" alt="img"></p>
+<p>以应用层UDP协议为例，当应用层数据从上面转移到传输层，UDP协议会在应用层数据的基础上拼接一个UDP头部信息，封装成一个UDP报文段。</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/jpg/46028877/1783149014091-c67f1a11-fcdd-4549-b422-f988d69c6e46.jpg" alt="img"></p>
+<p>UDP头部格式</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149014189-f0409dd2-793b-48ee-8cc4-31b1b1738321.png" alt="img"></p>
+<p>注意：这个UDP长度 &#x3D; UDP头部长度+数据长度</p>
+<h2 id="五、网络层"><a href="#五、网络层" class="headerlink" title="五、网络层"></a>五、网络层</h2><p>网络层是计算机网络体系结构中的第三层，负责处理在多个网络之间发送数据包的任务。这一层解决了不同网络间的通信问题，确保数据能从源点到达目的地。网络层的主要协议有ICMP、IGMP以及最重要的IP协议。</p>
+<h3 id="1、IP协议概述"><a href="#1、IP协议概述" class="headerlink" title="1、IP协议概述"></a>1、IP协议概述</h3><p>IP协议是四层模型中的核心协议,  TCP、UDP协议都是基于IP协议的,   TCP和UDP数据都通过IP数据报传输。 IP提供一种尽力而为（即不可靠）、无连接的数据报交付服务。不可靠意味着如传递过程中出现差错， IP层可以选择丢弃数据， 而无重传机制；无连接意味着IP协议不会记录传递过程中的路径，那同样的两端发生的不同数据报可能会走不同的路径，并且有可能不按顺序到达。</p>
+<h3 id="2、IP地址-拓展"><a href="#2、IP地址-拓展" class="headerlink" title="2、IP地址:拓展"></a>2、IP地址:拓展</h3><p>IP协议规定网络上所有的设备都必须有一个独一无二的IP地址, 一个IP地址共由32比特构成&#x2F;4字节，IP地址是一个主机在计算机网络上的位置标识。</p>
+<p>当数据在网络上传输时,   数据包根据指定的IP地址,  才在互联网上的茫茫主机中能找到目标主机。</p>
+<h3 id="3、ipconfig-ifconfig"><a href="#3、ipconfig-ifconfig" class="headerlink" title="3、ipconfig&amp;ifconfig"></a>3、ipconfig&amp;ifconfig</h3><p>ipconfig和ifconfig都是用于配置和查看网络接口的工具。在Windows系统中，我们可以通过ipconfig是用于显示当前主机的配置:   包括IP地址、子网掩码、默认网关等重要网络配置信息。在Linux系统中，对应的工具是ifconfig: 可以查看主机的IP地址、掩码、广播地址、网关等。</p>
+<h3 id="4、IP地址分类"><a href="#4、IP地址分类" class="headerlink" title="4、IP地址分类"></a>4、IP地址分类</h3><p>我们按照IPv4为例, IP的地址长度为32位，为了方便描述，通常将其按8位一组分隔，并用.号隔开，这种就是点分十进制，比如<code>255.255.255.255</code> 、<code>210.168.10.2</code>、<code>150.168.11.111</code>、<code>117.32.255.100</code>、<code>43.117.6.15</code>、<code>0.0.0.0</code>…。</p>
+<p>IP地址的组成是由两部分构成:    &lt;网络号&gt;.&lt;主机号&gt;</p>
+<p>210.168.10.2:   &lt;210.168.10&gt;.&lt;2&gt;	<br>150.168.11.111: &lt;150.168&gt;.&lt;11.111&gt;	<br>43.117.6.15:	&lt;43&gt;.&lt;117.6.15&gt;	</p>
+<p>我们可以把IP地址可分为五大类:</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149014270-d7191c8a-beab-42c2-a0bd-339407e70c68.png" alt="img"></p>
+<p>(1)A类地址：1.X.X.X~126.X.X.X<br>网络号占用1字节 (网络号的字节构成位0XXX XXXX ),每一个网络下可以包含主机1677214台 (2^24 - 2) (24次方是因为主机号占用3字节, 主机号占用1字节)(-2是因为网络本身、广播IP)</p>
+<p>(2)B类地址：128.0.X.X~191.255.X.X<br>网络号占用2字节 (网络号的字节构成位10XX XXXX XXXX XXXX  ),每一个网络下可以包含主机65534台 (2^16 - 2) </p>
+<p>(3)C类地址：192.0.0.X~223.255.255.X<br>网络号占用3字节 (网络号的字节构成位110X XXXX XXXX XXXX  ),每一个网络下可以包含主机254台 (2^8 - 2) </p>
+<p>(4)D类地址：(224-239)是多播地址，主要用于多路广播用户, 非常用IP(D类地址没有划分为网络号和主机号)。</p>
+<p>(5)E类地址：(240-255)保留地址，目前尚未定义具体的用途。 </p>
+<p>广播IP:   专门用于向该IP所在网络中所有IP主机进行发送广播数据行为的一个IP地址。广播地址的主机号全为1。 </p>
+<p>网络本身IP: 用于标识该网络号的网络本身, 主机号全为0。 </p>
+<p>认知练习：下各个IP地址的类型,网络号和主机号各是多少?</p>
+<p>210.168.10.2:<br>C类地址<br>网络号&lt;210.168.10&gt;<br>主机号&lt;2&gt;	</p>
+<p>150.168.11.111:<br>B类地址<br>网络号&lt;150.168&gt;<br> 主机号&lt;11.111&gt;	</p>
+<p>43.117.6.15:<br>A类地址<br>网络号&lt;43&gt;<br>主机号&lt;117.6.15&gt;	</p>
+<p>118.255.255.255<br>A类地址<br>网络号&lt;118&gt;<br>118网络的广播地址</p>
+<p>214.0.0.0<br>C类地址<br>网络号&lt;214.0.0&gt;<br>214.0.0网络的网络本身编号</p>
+<h3 id="5、子网掩码-CIDR"><a href="#5、子网掩码-CIDR" class="headerlink" title="5、子网掩码&amp;CIDR"></a>5、子网掩码&amp;CIDR</h3><p>随着Internet逐渐发展，以上述ABCDE类的形式划分IP, 这种死板的分类方式已经不适应人们的需求。 更新的子网和子网掩码以及CIDR(无分类域间路由选择)的出现逐渐取代了传统的ABC类划分IP.</p>
+<p>子网掩码划分:</p>
+<p>两级IP划分(即:&lt;网络号&gt;.&lt;主机号&gt;)地址空间利用率有时很低(假设一个X组织申请了一个A类地址, 但是实际上这个组织根本没有1677214台主机, 或者每一个主机都使用公网IP太过于浪费资源); 并且不够灵活.</p>
+<p>自1985年起, 在IP地址中新增加了一个”子网号字段”,让IP地址变为三级结构, IP&#x3D;&lt;网络号&gt;&lt;子网号&gt;&lt;主机号&gt;</p>
+<p>而识别一个IP地址子网络地址的方式就是通过子网掩码:<br>子网掩码是一个32位的二进制, 它是由一串连续的1跟着一串连续的0组成. 1的位数对应IP地址中的网络号和子网号.而0对应主机号, 计算机只需要将IP地址和其对应子网掩码逐位”与”, 就可以得出响应的网络地址.</p>
+<figure class="highlight shell"><table><tr><td class="code"><pre><span class="line">假设一个IP地址位43.141.6.15, 子网掩码为255.192.0.0, 那么这个IP地址属于哪类地址,子网号多少, 主机号多少?</span><br><span class="line">(1)确定IP地址的类别:</span><br><span class="line">IP地址 43.141.6.15 的第一个字节是43，落在 1.0.0.0 到 126.255.255.255 的范围内，所以它是A类地址。</span><br><span class="line"></span><br><span class="line">(2)计算子网号:</span><br><span class="line">子网掩码 255.192.0.0 转换为二进制是: 11111111.11000000.00000000.00000000。</span><br><span class="line">将IP地址 43.141.6.15 转换为二进制是：00101011.10001101.00000110.00001111。</span><br><span class="line">将IP地址与子网掩码进行逐位逻辑与运算来获取子网号:00101011.10000000.00000000.00000000            							  </span><br><span class="line">(3)计算主机号:</span><br><span class="line">主机号是IP地址中未被子网掩码覆盖的部分,让我们进行计算。00000000.00001101.00000110.00001111</span><br><span class="line"></span><br><span class="line">结论:对于IP地址 43.141.6.15和子网掩码255.192.0.0：</span><br><span class="line">属于A类地址</span><br><span class="line">子网号为 43.128.0.0</span><br><span class="line">主机号为 0.13.6.15</span><br></pre></td></tr></table></figure>
+
+<p>CIDR</p>
+<p>CIDR:无分类域间路由选择, 它在子网掩码的基础上消除了传统A、B、C类网络划分.<br>IP地址 &#x3D; &lt;网络前缀&gt;,&lt;主机号&gt;<br>网络前缀生成的方式如上子网掩码方式,并且CIDR还是用斜线法,记录网络前缀所占二进制位数。</p>
+<figure class="highlight shell"><table><tr><td class="code"><pre><span class="line">128.14.33.5/20 </span><br><span class="line"></span><br><span class="line">子网掩码20位长度: 11111111.11111111.11110000.00000000</span><br><span class="line">128.14.33.5   : 10000000.00001110.00100001.00000101</span><br><span class="line">网络前缀	   : 10000000.00001110.00100000.00000000 -&gt; 128.14.32.0</span><br><span class="line">主机号			: 00000000.00000000.00000001.00000101 -&gt; 0.0.1.5</span><br></pre></td></tr></table></figure>
+
+<h3 id="6、一些特殊的IP地址"><a href="#6、一些特殊的IP地址" class="headerlink" title="6、一些特殊的IP地址"></a>6、一些特殊的IP地址</h3><p>下面是一些常见的用于特殊用途的IP地址：</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149014336-cbfff99b-c06a-4bda-8d78-5eee1cc576d5.png" alt="img"></p>
+<h3 id="7、局域网"><a href="#7、局域网" class="headerlink" title="7、局域网"></a>7、局域网</h3><p>局域网是指在一个较小的范围内,将各个主机通过网络连接起来, 局域网有诸多好处(eg: 高带宽,低延时,方便广播….), 而我们如果从IP地址分配这个角度来看, 其中一个非常重要的好处就是节省IP地址. <strong>而这个地方涉及到NAT地址转换.</strong></p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149014409-f916e1bf-2541-4bd7-9522-8c9e1ebbbb7e.png" alt="img"></p>
+<h3 id="8、IPv4和IPv6"><a href="#8、IPv4和IPv6" class="headerlink" title="8、IPv4和IPv6"></a>8、IPv4和IPv6</h3><p>IPv4（Internet Protocol version 4）和IPv6（Internet Protocol version 6）是互联网使用的两个主要版本的互联网协议：</p>
+<p>(1)地址长度<br>IPv4地址是32位的，通常以点分十进制格式表示，例如 192.168.1.1。<br>IPv6地址是128位的，通常以点分十六进制格式表示，例如 2001:0db8:85a3:0000:0000:8a2e:0370:7334。</p>
+<p>(2)地址空间<br>IPv4提供大约43亿个唯一地址，这在现今互联网规模下已经显得不足。<br>Pv6拥有极大的地址空间，提供了几乎无限数量的唯一地址，解决了IPv4地址耗尽的问题。</p>
+<p>(3)其他(还有不少区别, 有兴趣可以去了解, 上面两个是比较重要的区别)</p>
+<p>总的来说，IPv6是对IPv4的一种改进和扩展，它提供了更大的地址空间、更高的安全性、更简单的网络配置和管理以及改进的其他特性，以满足不断增长的互联网需求。</p>
+<h3 id="9、-IP数据报格式"><a href="#9、-IP数据报格式" class="headerlink" title="9、 IP数据报格式"></a>9、 IP数据报格式</h3><p>当应用层数据从上面转移到网络时，下层的数据单元会把上层数据单元的所有内容包含进来，作为下层协议数据单元的有效载荷。</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149014477-7a2420bd-06b0-4ccd-aec5-dd32a073aa4f.png" alt="img"></p>
+<p>以网络层IP协议为例，当传输层数据(UDP报文&#x2F;TCP报文)从上面转移到网络层，IP协议会在传输层数据(UDP报文&#x2F;TCP报文)的基础上拼接一个IP头部信息，封装成一个IP数据报&#x2F;IP分组。</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/jpg/46028877/1783149014562-f7af8a9b-567e-4465-ad1f-1ca2f712727b.jpg" alt="img"></p>
+<p>IPv4头部格式</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149014663-33629ebf-1512-40b0-a32e-f654eda960c7.png" alt="img"></p>
+<p>各字段意义：(拓展)</p>
+<p>(1)版本<br>值为4时代表IPV4；值为6时代表IPV6, 目前广泛使用版本为4.</p>
+<p>(2)首部长度<br>IP首部的长度, IP首部最小20字节, 最大60字节(4位表示最大数值: 2^4-1&#x3D;15, 15*4字节对齐&#x3D;60), (也就意味着可选字段长度+填充&#x3D;0字节~40字节)</p>
+<p>(3)区分服务<br>只有在有<strong>QoS差分服务&#x2F;服务质量</strong>要求时这个字段才起作用。(暂时忽略)。</p>
+<p>(4)总长度<br>总长度表示大小0~65535, 单位字节; 表示着整个首部+数据长度。</p>
+<p>(5)标识<br>当IP报文长度超过传输网络的MTU(以以太网为例以太网帧限制位:1500字节)时需要分片，在分片的时候, 把这个标识字段的值复制给所有数据分片的标识字段中，使得这些分片在达到最终目的地时可以依照标识字段的内容重新组成原先的数据。</p>
+<p>(6)标志<br>标志位（3比特位）,用来标识是否分片.（低位MF&#x3D;1标识后面还有分片，MF&#x3D;0表示后续无分片）（中间位DF&#x3D;0不允许切片，DF&#x3D;1允许切片）</p>
+<p>(7)片偏移<br>该字段表示当前分片在原数据报中的相对位置，也就是相对偏移量。需要注意的是，偏移量的单位是8字节，(因为: 偏移量最大为2^13&#x3D;8192,   65536&#x2F;8192 &#x3D; 8  ) 。</p>
+<p>(8)生存时间<br>该字段表示当前报文还能生存多久。每经过一个路由器，这个值减1，当减到0时，数据报被丢弃，并返回一个ICMP超时消息给发送方。</p>
+<p>(9)协议<br>该字段指出IP报文携带的数据使用的是那种协议(UDP?TCP?)，以便目的主机的IP层能知道要将数据报上交到哪个协议处理。</p>
+<p>(10)首部效验和<br>首部效验</p>
+<p>(11)源地址IP<br>该数据报来自那个IP主机</p>
+<p>(12)目的地址IP<br>该数据报发往那个IP主机</p>
+<h3 id="10、IP报文的分片重组"><a href="#10、IP报文的分片重组" class="headerlink" title="10、IP报文的分片重组"></a>10、IP报文的分片重组</h3><p>需要注意的是我们通过IP协议组装的IP数据报是网络层的行为，当我们把IP数据包交给数据链路层， 数据链路层在还需要把IP数据报组装程<strong>数据帧</strong>. </p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149014745-3815233f-e4fc-447c-a930-46e702863ae2.png" alt="img"></p>
+<p>但是需要注意的是， 一个数据链路层数据帧能承载的数据部分（仅仅数据部分，不包含帧头部和CRC）最大传送单元（即MTU）， 是有大小限制的。 （以以太网标砖来讲一般是1500字节）。</p>
+<p>所以当一个IP数据报过大（帧内的IP数据报&gt;1500）， 我们需要把IP数据报进行拆分、分片发送，以满足数据在链路层传输要求；并且每隔经过分片的IP数据报在网络之间独立传输。 一旦到达 终点的目的主机之后（中间不会重组），目的主机的网络层会将分片重组&#x2F;还原成一个大IP数据报。</p>
+<p>如下图：</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149014819-1938710d-20b1-4169-820f-7b4a59a25ec2.png" alt="img"></p>
+<p>了解：拓展</p>
+<p>在实际现实中， 一般来说，当一个请求中数据实在过长, 超过MTU， 在组装TCP报文段的时候会根据TCP协议进行数据拆分， 拆分成多个TCP报文段； 而非是等到TCP报文段组装完毕， 发现IP数据报过长的时候分片。</p>
+<p>同时需要注意的是：UDP与TCP不同，它不像TCP一样提供分段、重传、确认或连接管理等特性。当使用UDP发送数据时, 如果数据长度超过MTU，那么数据拆分发生在IP层而不是UDP层。</p>
+<p>如果任何分片在到达目的地之前丢失或损坏，目标主机将无法正确重组原始数据包。在这种情况下，除非应用层有自己的恢复机制(一般没有)，否则整个数据包会被丢弃。</p>
+<h3 id="11、路由器-路由表-路由转发"><a href="#11、路由器-路由表-路由转发" class="headerlink" title="11、路由器&amp;路由表&amp;路由转发"></a>11、路由器&amp;路由表&amp;路由转发</h3><p>在计算机网络上路由器具有多重重要的功能， 路由器之间的相互连通和路由中转是构建互联网联通的基石。</p>
+<p>路由器维护一个路由表，路由表存储着指向特定网络地址的路径， 当路由器收到一个数据包时，它检查该数据包的目的IP地址，并在路由表中查找一个路由器觉得最适合的路径，然后把这个数据包转发给下一个路由器或者主机， 这种逐跳传输信息的方式又被称为多跳。也就是一个路由器实际上只能决定数据报下一跳能转发到哪一个邻居，而不能直接和最终的目的地建立连接。在这种逐跳通信的网络之中寻找来源和目的之间一条合适的通路过程以及最终生成的通路称为路由。</p>
+<p>而路由器可以充当一个端到端通信系统当中的中间结点。部分主机也支持路由功能。</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149014933-a5a73a83-74b0-407a-8783-fe4dd3815fe6.png" alt="img"></p>
+<p><strong>路由表</strong>:(拓展,可以不用了解)</p>
+<p>路由表是路由器或任何可以执行路由功能的网络设备中的一个关键组成部分。它是一个路由信息的集合，它提供了数据包转发决策所需的信息。</p>
+<p>了解: 查看主机上的路由表(部分主机也支持路由功能) (以Linux为例route -n ) (比如windows: route print)</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149015004-46d1a3da-3269-4b38-af29-50a8937c1a19.png" alt="img"></p>
+<p>路由器中路由表中一般包括：</p>
+<p>Destination：目的地址，用来标识IP包的目的地址或者目的网络。<br>Mask：网络掩码，与目的地址一起标识目的主机或者路由器所在的网段的地址。<br>Pre：标识路由加入IP路由表的优先级。(可能到达一个目的地有多条路由，但是优先级的存在让他们先选择优先级高的路由进行利用。)<br>Cost：路由开销(不同路由协议计算Cost的算法不一样)。<br>Interface：输出接口，IP包将从该路由器哪个接口转发。<br>NextHop：下一跳IP地址，说明IP包所经过的下一个路由器。</p>
+<p>路由器的路由表信息来源</p>
+<p>路由信息可以通过直连、静态、动态路由学习到.<br>直连路由:<br>和路由器直接连接的每个网络自动添加路由条目。即: 如果路由器有一个接口直接连接到特定网络，那么该网络的路由会自动出现在路由表中。</p>
+<p>静态路由:<br>网络管理员手动配置路由信息，指定网络目的地及其对应的下一跳地址或接口。</p>
+<p>动态路由:<br>通过动态路由协议（如RIP, OSPF, BGP等）进行路由交换信息获得的路由信息。</p>
+<p>路由器怎么根据路由表转发</p>
+<p>当路由器接收到一个数据包, 从数据包中取出目的IP地址, 和目的网络进行匹配.<br>目的网络: 来自路由表中, 目的地址和其网络掩码的计算得到。</p>
+<p>一个路由表项: 目的地址112.48.32.50, 网络掩码255.255.128.0。得到该表项代表的-&gt;目的网络为112.48.0.0</p>
+<p>遍历路由表, 从数据报中取出的目的IP地址, 和路由每一项路由目的网络地址匹配, 如果该目的IP是在该网络中, 并且最匹配,则取出该项的下一跳的地址, 把数据向下一跳发送.</p>
+<p>最匹配: 匹配的网络前缀越长, 则为越匹配; 匹配网络前缀最长, 则为最佳匹配<br>如果没有找到匹配项，路由器将使用默认路由进行转发.</p>
+<p>路由器会修改MAC地址</p>
+<p>路由器在转发数据的时候, 会重组数据帧, 会修改数据帧的源MAC地址以及目的MAC地址.</p>
+<p>在NAT时,甚至会修改源IP地址和源端口</p>
+<h3 id="12、-NAT简述"><a href="#12、-NAT简述" class="headerlink" title="12、 NAT简述"></a>12、 NAT简述</h3><p>NAT&#x2F;Network Address Translation技术是在网络之间进行网络地址转化的一种网络技术, 而对于我们来讲, 这个技术比较常用的地方在与路由器进行局域网IP端口和公网IP端口的转换.</p>
+<p>IPv4地址空间有限，而且在全球范围内已经枯竭。由于大量设备需要连接到互联网，IP地址短缺成为一个问题。NAT允许多个设备在局域网内使用相同的私有IP地址，只在路由器上使用一个公有IP地址来访问互联网。NAT有效地延长了可用的IPv4地址。</p>
+<p>路由器具有NAT功能:</p>
+<p>当局域网内的设备发送数据包到互联网时，NAT路由器会修改数据包的源IP地址。它会将源IP地址从局域网内的私有IP地址更改为NAT路由器的公有IP地址。<br>因为局域网内多个不同私有IP的主机共享同一个公有IP地址，在进行NAT数据包转发的时候, 只把局域网IP转化为公网IP, 当数据响应回来的时候, 将无法区分时那个局域网主机发送的.</p>
+<p>所以NAT还会执行端口转换PAT&#x2F;Port Address Translation操作。NAT设备会分配不同的端口号给不同的局域网设备端口，以便唯一标识它们。 </p>
+<p>这就意味着,从局域网中发出的包, 传输层的报文头部(TCP&#x2F;UDP)的<strong>源端口</strong>将会被修改, 网络层的报文头部(IP)的源IP地址将会被修改NAT设备除了进行数据替换, 它会维护一个转发表，用于跟踪内部设备的私有IP地址、端口号和相应的公有IP地址及端口号。用以, 当对应的数据包返回到NAT设备时, 能将它们正确路由回到发送设备。</p>
+<h3 id="13、DHCP-ICMP-拓展"><a href="#13、DHCP-ICMP-拓展" class="headerlink" title="13、DHCP&amp;ICMP:拓展"></a>13、DHCP&amp;ICMP:拓展</h3><h4 id="13-1、DHCP协议"><a href="#13-1、DHCP协议" class="headerlink" title="13.1、DHCP协议"></a>13.1、DHCP协议</h4><p>DHCP&#x2F;动态主机配置协议&#x2F;Dynamic Host Configuration Protocol;  实际上是个基于UDP的应用层协议,  用于给加入网络的主机动态分配IP地址.</p>
+<p>当一个主机接入网络的时候(例如:插上网线OR连接WIFI), 主机主机会主动在连接上的网络上发送一条广播报文信息&#x2F;DHCP报文, 该所在网络上所有主机都能收到该信息(如果没有隔离的话), 但是只有DHCP服务器才能回答&#x2F;响应次广播报文(在常见的家庭OR日常网络中, 一般很少专门配置专用DHCP服务器, 很多家用路由器都内置了DHCP服务功能),  DHCP服务器在回答(其实也是广播回答)的时候, 在自己维护的DHCP记录中查找该主机的IP地址, 若找到,则返回找到的IP地址, 若没找到,则从该服务器的IP地址池中取出一个IP地址分配给该主机.</p>
+<p> DHCP服务器分配给DHCP客户主机的IP地址是临时的。这是因为DHCP服务器通常会为每个客户分配一个租约期，当租约期到期时，客户需要重新申请IP地址才能继续使用 (当然, DHCP也可以在自己的请求IP地址的报文里提出租期要求)。</p>
+<h4 id="13-2、ICMP协议"><a href="#13-2、ICMP协议" class="headerlink" title="13.2、ICMP协议"></a>13.2、ICMP协议</h4><p>ICMP&#x2F;报文控制协议&#x2F;Internet Control Message Protocol;   用以提供与IP协议的诊断和控制信息; 以ICMP差错报文为例, 它可以让到达目标主机的路径上的路由器向源主机报告差错和异常情况.。 ICMP一般认为是网络层的一部分，但是它的实现却需要基于IP，</p>
+<p>ICMP数据包是放置在IP数据报之中， 所以可以认为ICMP是一种位于网络层和传输层之间的 协议。</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149015093-505003c2-b6b8-4328-8609-51a2e9bc98de.png" alt="img"></p>
+<p>比如Ping就使用ICMP协议的请求和回答报文,分析连通性等信息.</p>
+<p>比如traceroute操作(在Windows下为tracert),  就基于ICMP协议用来跟踪数据报的经过的路由.</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149015180-d273182e-d5f6-4a6a-af79-0d75a9c42734.png" alt="img"></p>
+<h2 id="六、以太网"><a href="#六、以太网" class="headerlink" title="六、以太网"></a>六、以太网</h2><p>TCP&#x2F;IP协议套件主要集中在网络层(IP协议)和传输层(TCP和UDP协议)的定义上，以实现端到端的数据传输和路由。它假定底层的数据链路和物理层已经由底层的标准和技术定义好了，如以太网、Wi-Fi、光纤、电缆等。TCP&#x2F;IP协议套件没有完整定义数据链路和物理层。</p>
+<p>所以我们研究物理层和数据链路层, 就要参考以太网标准:  因为数据链路层和物理层通常由完全不同类型的硬件和驱动组成，这些硬件和驱动在不同类型的物理介质上提供了不同的连接和传输方法,  IEEE 802.3这组以太网&#x2F;Ethernet标准技术，它定义了局域网的数据传输, 比如数据链路层以太网帧格式, 比如物理层规范，包括传输媒体、电缆类型、传输速率和连接方式.</p>
+<h3 id="1、交换机"><a href="#1、交换机" class="headerlink" title="1、交换机"></a>1、交换机</h3><p>早期以太网的结构通常是共享的：多个主机共享一个网络介质传播数据，如果多个主机同时发送数据，则需要采用一些算法来避免碰撞。随着网络速度不断提升，共享以太网逐渐被一个星形拓扑接口的网络取代了:主机通过一条独享的网线和交换机连接，由交换机负责在为每个主机提供全双工通信。 </p>
+<p>网桥和交换机（就是高性能版网桥）是工作在数据链路层上的设备，它们可以用来将多个链路层网络连接起来，从而构成一个拓展的局域网。交换机拥有自己的MAC地址，并且有许多对外连接的接口，通过一段时间的“学习” ，交换机可以构建一个列表(端口地址表)，里面存储了MAC地址和接口编号的对应关系。</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149015259-c3cad52e-443b-4b0b-bb5c-29c553faca11.png" alt="img"></p>
+<p>交换机有效的拓展了网络的范围,隔离冲突域, 提升数据传输速度.</p>
+<h3 id="2、以太网帧"><a href="#2、以太网帧" class="headerlink" title="2、以太网帧"></a>2、以太网帧</h3><p>当应用层数据从上面转移到网络时，下层的数据单元会把上层数据单元的所有内容包含进来，作为下层协议数据单元的有效载荷。</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149015332-64d0f4c4-33ea-49b5-956e-465908ce7636.png" alt="img"></p>
+<p>以太网中处理的协议数据单元是以太网帧。一个典型以太网帧如下图所示：</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149015436-6e71081c-ca0d-46b9-8dac-f2da76dc0063.png" alt="img"></p>
+<p>各字段意义：(拓展)</p>
+<p>(1)目的地址<br>数据帧发往的目的主机的MAC地址(MAC地址6字节, eg: 3c:9c:0f:16:0e:f9  OR    3c-9c-0f-16-0e-f9  )</p>
+<p>(2)目的地址<br>数据帧来源的主机的MAC地址</p>
+<p>(3)类型<br>指出数据帧中的数据, 应该交给那个协议处理(用于标识上一层使用的协议) (eg: 0x0800 IP协议,  0x86DD IPv6)</p>
+<p>(4)数据<br>最短46字节,不够则填充0  (整个帧最小64字节,   64字节-6-6-2-4 &#x3D; 46)</p>
+<p>最大1500字节</p>
+<p>(5)FCS<br>帧校验序列, 用以效验数据是否出现比特跳变</p>
+<p>前导码:</p>
+<p><img src="https://cdn.nlark.com/yuque/0/2026/png/46028877/1783149015509-f7dba6c1-50be-48be-8d33-aa2098ce5951.png" alt="img"></p>
+<p>为了使接收端和发送端时钟同步, 前面插入8字节的前导码</p>
+<p>同步码: 实现帧的比特同步, 交替1010。</p>
+<p>定界符: 表示后面就是<strong>数据帧,</strong> 10101011。</p>
+<p>前导码不计入数据帧。</p>
+<h3 id="3、ARP协议"><a href="#3、ARP协议" class="headerlink" title="3、ARP协议"></a>3、ARP协议</h3><p>在网络传输中，我们使用IP地址来定位主机的位置，通常来说IP地址并不是固定的(容易产生变化)，但是网络设备在链路层上的MAC地址是由生产厂商分配是固定的。当我们为了传输数据构建以太网帧时，我们需要知道目的地址的MAC地址,   但是一开始我们可能仅具有目的地址的IP地址。我们需要使用一种协议来执行地址解析，即IP地址和 MAC地址之间的映射转换，这就是ARP&#x2F;地址解析协议&#x2F;Address Resolution Protocol协议。 ARP协议可以将32位的IPv4地址映射成48位的MAC地址。</p>
+<p>假设IP地址为192.168.1.5的主机A,  向IP地址为192.168.1.9的主机B上发送数据帧</p>
+<p>(1)首先, A主机会检测自己的ARP缓存 (eg: Windows Linux: arp -a ),  看其中是否存储有B主机的IP地址对应的MAC, 有则使用</p>
+<p>(2)在本机缓存没有找到, A主机会在当前网络上,发送一个ARP广播, 该广播的目的MAC设置为FF-FF-FF-FF-FF-FF(即:广播帧), A主机所在网络中, 都收到这个广播,  但是只有B主机进行匹配发现是根据自己的IP地址询问自己的MAC地址,  所以B向A响应一个数据帧, 帧中包含自己的MAC地址和IP地址,  A收到B的响应后, 将B的MAC地址和IP地址, 写入自己的缓存, 然后接着发送本来要发送的数据帧.</p>
+<h3 id="4、网络回环设备"><a href="#4、网络回环设备" class="headerlink" title="4、网络回环设备"></a>4、网络回环设备</h3><p>在有些情况，通信的服务端和客户端会位于同一台主机之上，操作系统提供了一种环回网络接口来实现同一主机上两端通信，环回设备是一种虚拟的网络设备，通常来说环回数据会通过内核协议栈的部分层次， 一般是指传输层和网络层，但是不会走到物理层设备（网 卡）上。通常来说环回设备的通信不会受到MTU的限制。</p>
+<h3 id="5、网卡-拓展"><a href="#5、网卡-拓展" class="headerlink" title="5、网卡:拓展"></a>5、网卡:拓展</h3><p>当操作系统封装好以太网帧之后, 操作系统会把以太网帧发送给网卡, 交由网卡把数字信号转换为电信号,并通过物理媒介(如网线)发送出去。而对于一个主机而言,  封装数据帧和之后发送数据的整个过程，是由操作系统和网卡协同工作的。并且DMA(直接内存访问&#x2F;DMA, DMA允许网卡直接从系统内存读取数据，而无需CPU的介入，这极大地提高了数据传输的效率)在这个过程中起着关键作用，因为它允许快速且高效的数据传输，减少了CPU的负担。</p>
+]]></content>
+      <categories>
+        <category>学习笔记</category>
+        <category>网络</category>
+      </categories>
+      <tags>
+        <tag>网络</tag>
+        <tag>计算机网络</tag>
+      </tags>
+  </entry>
+</search>
