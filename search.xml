@@ -1,311 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <search>
   <entry>
-    <title>C++学习</title>
-    <url>/2026/11/06/C++-%E5%AD%A6%E4%B9%A0/</url>
-    <content><![CDATA[<h1 id="数据类型"><a href="#数据类型" class="headerlink" title="数据类型"></a>数据类型</h1><p>整型：short(2)  int (4)  long int (4)    long long (8)</p>
-<p>浮点型： float( 4) 低精度 double (8)高精度（1.0f&#x2F;1.0F    是以float为类型）小数默认是double类型</p>
-<p>字符型：char(1)   <strong>归类到整型</strong>   —— 字符（128）可以通过ASCII字符集可以转为编号(整型)</p>
-<p>ASCII字符集常用的字符：’a’:97    ‘A’:65   ‘0’48</p>
-<p>布尔型： bool (1)       true&#x2F;false  1&#x2F;0   —&gt; 真假值(c++中的类型)</p>
-<hr>
-<p>1字节数据类型(8位) 数值的取值范围（-128~127）</p>
-<p>%d  –&gt;是用来格式化输出的整型    %c –&gt;是格式化输出字符型 </p>
-<p> %f–&gt;浮点型（小数）   %s–&gt;字符串      %x输出的是16进制</p>
-<p>%p–&gt;输出的是地址      \n是换行符</p>
-<p><strong>变量定义</strong></p>
-<p>定义一个变量 ，有变量名和数据及数据类型，等号为赋值作用 </p>
-<p>没有赋值的变量可以作为声明  eg：int result；&#x2F;&#x2F;变量的声明</p>
-<p>常量定义：宏常量（  eg：#define SIZE 50；）和常变量（eg：const  int &#x3D;10；&#x2F;&#x2F;常变量）</p>
-<p>const –&gt;关键字   修饰常变量     scanf–&gt;输入（eg：scanf(“%d”,&amp;num);    &amp;num取的是地址）    printf–&gt;输出</p>
-<h1 id="运算符和语句"><a href="#运算符和语句" class="headerlink" title="运算符和语句"></a>运算符和语句</h1><p>运算符：算术运算符(+ - * &#x2F;)   输出的格式化类型要匹配（语言中的小数会默认为double类型）</p>
-<p>类型转换： short  res&#x3D;1；(2字节)  </p>
-<p>​                    int  num &#x3D;res；(4字节)</p>
-<p>隐式转换：  小类型用大类型直接定义，不需要额外的操作</p>
-<p>强制转换：需要数据的截取  int res&#x3D;1； short num&#x3D;(short)res-&gt;括号内为截取数据  </p>
-<p> %为取余符号  ++自增1   –自减1(单目运算符) eg：num++等价于num&#x3D;num+1</p>
-<p>++ 和其他运算符结合使用的时候(num++与++num有区别) eg： int  res&#x3D;num++;  </p>
-<p>int  res&#x3D;num++;   先取num值，在赋值给res，最后自增</p>
-<p>int  res&#x3D;++num;   先取num值，在自增，最后赋值给res</p>
-<p>关系运算符  ：&lt; ,&gt;,&#x3D;，&gt;&#x3D;,&lt;&#x3D;,&#x3D;&#x3D;,!&#x3D;      逻辑运算符：&amp;&amp;(逻辑与)   ||(逻辑或) </p>
-<p>复合运算符：num&#x3D;num+1等价于num+&#x3D;1；+可以替换 * &#x2F;  -</p>
-<p>位运算：&amp;按位与  |按位或  ^异或   &lt;&lt;左移(扩大)     &gt;&gt;右移(缩小)   </p>
-<p>eg：按位与 10&amp;3  将其写成二进制进行 按位与(一方为0，则为0，双方为1，才为1) 结果为2 </p>
-<p> 按位或  进行 或运算(一方为1，结果为1，否则0) 结果为11</p>
-<p>异或  10^3 将其写为二进制，相同为0，不同为1</p>
-<p>左移 10&lt;&lt;1将10写成二进制然后向左移一位 右移 10&gt;&gt;1将10写成二进制然后向右一位 （空位用0来补位）</p>
-<p>当对负数左移或者右移时（负数补位前用1补后用0补），先求补码(按位取反在加一)，左移或者右移之后进行补码转原码（按位取反在加一（符号位不动））解得原码进行计算</p>
-<p>二进制区分奇偶数看二进制末尾一位 为0则为偶 为1则为奇</p>
-<p>运算符会存在优先级顺序（可以查）</p>
-<p>查询网址：<a href="https://blog.csdn.net/belAYYY/article/details/140059198?ops_request_misc=%7B%22request_id%22:%226c0c7f394b44c77b60d437ebd7b2ae46%22,%22scm%22:%2220140713.130102334..%22%7D&request_id=6c0c7f394b44c77b60d437ebd7b2ae46&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~all~sobaiduend~default-1-140059198-null-null.142%5Ev102%5Epc_search_result_base7&utm_term=c%E8%AF%AD%E8%A8%80%E8%BF%90%E7%AE%97%E6%B3%95%E4%BC%98%E5%85%88%E7%BA%A7&spm=1018.2226.3001.4187">C语言运算符，运算符优先级（超详细运算符详解）_c语言运算符优先级-CSDN博客</a></p>
-<p>语句：分支语句: if……else    switch……case （多分支采用 if…..else if….else语句）  循环语句：for()    while()    do()…..while</p>
-<p>关键字  break；可以跳出当前的循环语句，如果不加break关键子可能会死循环或者一直匹配break</p>
-<p>for语句; for(初始化语句；条件判断；迭代)  初始化只有一次，满足循环条件才能执行循环体，不满足循环条件则跳出循环 </p>
-<p> while语句；while(判断循环的条件) 或者do(判断循环的条件)…….while;</p>
-<h1 id="语句"><a href="#语句" class="headerlink" title="语句"></a>语句</h1><p>变量命名：字母，下划线                          语句必须以分号结尾，没有分号则为表达式</p>
-<p>调试：可以先确定问题部分，然后进行加断点</p>
-<p>断点：程序执行起来，执行断点位置阻塞</p>
-<p>三目运算符：….？… ：…,   eg max&#x3D;a&gt;b?a:b;翻译为如果a&gt;b则将a赋值否则就将b赋值</p>
-<h6 id="调试-五个步骤"><a href="#调试-五个步骤" class="headerlink" title="调试(五个步骤)"></a>调试(五个步骤)</h6><p>1.下断点  2.点击开始调试 3.点击逐过程，一步步调试，看流程  4.定位问题，修改问题,停止调试  5.修改问题</p>
-<p>次方函数pow(a,b)–&gt;是a的b次方    要引入头文件#include&lt;math.h&gt;</p>
-<p>doule是8个字节–&gt;转变为int类型为4个字节，即为强转  eg：(int&#x2F;float&#x2F;double..)(….)即将结果强转为int类型</p>
-<h1 id="函数"><a href="#函数" class="headerlink" title="函数"></a>函数</h1><p>函数有形参和实参，形参是对实参值进行一个拷贝</p>
-<p>函数与函数之间的作用域不互通</p>
-<p>scanf();–&gt;只是从键盘输入数据–&gt;相当于一个输入缓冲区    </p>
-<p>eg；如果采用scanf(“请输入….”)，缓冲区输入要和双引号中的输入格式保持一致</p>
-<p>printf(); 控制台输出数据(打印)</p>
-<p>主函数为函数入口 main  ，  printf尽量不要放在功能封装中 ， 每个函数都拥有自己的作用域</p>
-<p>栈区  .stack–&gt;函数调用(给函数局部变量进行内存开辟) ，形参对于实参来讲是一种值拷贝</p>
-<p>断言作用仅限于调试版本，在发布(release)版本失效</p>
-<p>指针在32位操作系统下为4字节，在64位操作系统下为8字节</p>
-<p>‘\n’在缓冲区读取下也是一个字符</p>
-<p>判断数字或者字母等，获取字符串或者字符等–&gt;都有自己的库函数(需要记忆)</p>
-<h1 id="函数的使用"><a href="#函数的使用" class="headerlink" title="函数的使用"></a>函数的使用</h1><p>void–&gt;代表无返回值    </p>
-<p>函数的结构为（返回值   函数名(<strong>形</strong>式<strong>参</strong>数[类型  变量名，类型  变量名])  ）   变量名(不能数字开头) </p>
-<p>在功能实现部分，无提示信息的情况下，不要出现打印函数</p>
-<p>排列组合问题可以采用循环嵌套的方式进行解决</p>
-<p>枚举求解问题，即将所有可能的情况列举出来，根据我们的要求选出我们想要的结果(最笨的算法)</p>
-<p>字符的底层对应的数字是ASCII码值，eg  ‘a’&#x3D;97</p>
-<p>getchar()是一个库函数可以从键盘获取字符</p>
-<p>ctype.h–&gt;判断字母、数字等函数的库文件    string.h–&gt;字符串库函数文件</p>
-<p>常用的字符串函数：strlen(求字符串长度)、strcpy(字符串复制)、strcat(字符串拼接)、strcmp(字符串比较)</p>
-<p>受限制长度的strncpy、strncat、strncmp。用法相同。strstr(字符串查找)</p>
-<p>32位的操作系统对应内存32条</p>
-<p>内存大致可以分为：.text(文件区) .data(数据区) .heap(堆区)  .stack(栈区)</p>
-<p>函数调用在栈区，动态内存开辟在堆区，最后将代码区加载到文件区</p>
-<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20250918100241240.png" alt="null"><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469497727-1862190e-74a0-4600-9012-93c199125d51.png" alt="img"></p>
-<p>交换函数，函数在栈区实现调用，位置也跟着转化</p>
-<p>函数调用中数据是单向的，只能把实参的值传递给形参</p>
-<p>内存在申请空间时，在栈区会有栈顶指针和栈底指针(开辟内存就会牵扯指针)</p>
-<h1 id="一维数组"><a href="#一维数组" class="headerlink" title="一维数组"></a>一维数组</h1><h6 id="数组的定义"><a href="#数组的定义" class="headerlink" title="数组的定义"></a>数组的定义</h6><p>1.引入数组就可以对批量数据处理，数组即批量数据类型的集合</p>
-<p>2.开辟的是一段连续的空间 100个int-&gt;400字节</p>
-<p>0x开头的编码一般代表的是地址      </p>
-<p>eg：int  arr[10];定义数组，当没有给初始值的时候，数组里为随机值，在发布版本没有值</p>
-<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20250918114758373.png" alt="null"><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469518932-a1e33203-a55c-47ee-839c-7c0e6accf5c1.png" alt="img"></p>
-<p>当定义数组并输入元素时，元素的个数与数组长度不匹配的情况下，空余元素则为输入元素的类型默认值</p>
-<p>数组的长度不能为变量，只能为常量(常变量和宏常量)，根据编译语言场景不同选择</p>
-<p>宏变量的定义 结尾不需要加分号     </p>
-<p>乘号有三种作用效果，一是定义指针，二是解引用，三是乘法计算</p>
-<p>const 关键字可以是常量的值不被修改</p>
-<p>数组的元素一般都是通过下标访问的[0,元素的个数）</p>
-<p>数组名代表的含义是？数组名代表的是指向数组首元素的地址–&gt;&amp;arr[0]&#x3D;arr</p>
-<p>arr代表的是整个数组元素 –&gt;sizeof(int)可以求得数据类型的元素的字节长度 </p>
-<p>sizeof(arr)即数组长度，但同时要和定义的数组在同一作用域</p>
-<p>在进行元素查找时，循环语句中判断条件放成功或者失败二选一</p>
-<p>%和d之间添加数字，可以使得打印出的数据有间隔产生，一般默认是靠右对齐，数字前加负号则靠左对齐</p>
-<p>指针是地址的别名，变量是数据的别名</p>
-<h6 id="指针的简单使用"><a href="#指针的简单使用" class="headerlink" title="指针的简单使用"></a>指针的简单使用</h6><p>指针就是地址    指针变量又是（地址变量）</p>
-<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20250924093155281.png" alt="null"><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469544411-5a891918-30be-4fb7-be01-58b8430a8d6f.png" alt="img"></p>
-<p>字符数组的定义</p>
-<p>可以使  char arr[]&#x3D;{‘a’,’b’,’c’};   同时也可以是 char brr[]&#x3D;{“asd”}  还有 char crr[]&#x3D;”asd”</p>
-<p>字符串有个特点是以‘\0’结尾</p>
-<p>数组在赋值字符串的时候，‘\0’会作为元素，加入到数组之中</p>
-<p>访问到不该访问的内容程序是会崩掉的，即注意边界值问题</p>
-<p>指针就是地址，地址是一个特殊的整型值，在x86系统下指针占4个字节并且不区分数据类型</p>
-<h6 id="函数调用的过程"><a href="#函数调用的过程" class="headerlink" title="函数调用的过程"></a>函数调用的过程</h6><p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20250925100942625.png" alt="null"><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469556693-974d32ff-52db-4a95-8d3e-c15688d10775.png" alt="img"></p>
-<p>冒泡排序，思路即将最大值或者最小值根据两两交换，直至换到一边，然后减少个元素进行重复动作</p>
-<p>​                 （核心是存在不存在交换）</p>
-<p>当数组下标用到i+1或者i-1，要考虑一下子边界问题</p>
-<p>选择排序，思路即从未排序的数据中选取最小值，跟i位置交换</p>
-<p>插入排序，将待排序文件中的一个记录按照排序码的大小插入到一个有序序列的适当位置,使得插入后的序列仍然有序。用同样的方法可将所有记录全部插入到有序序列中，完成排序运算。</p>
-<h6 id="算法效率"><a href="#算法效率" class="headerlink" title="算法效率"></a>算法效率</h6><p>时间复杂度：语句总的执行次数  关于 问题规模的函数  记法O(f(n))  f(n)-&gt;次数关于规模的函数</p>
-<p>随着n的增大，f(n)增长最慢的算法为最优算法   常见的时间复杂度 ： O(1)  O(n) O(n^2)   O(logn)</p>
-<p>时间复杂度的推导方式：（核心代码的执行次数）</p>
-<p>1.常数项 化简为 1  2.次数 只保留根问题规模相关的最高项并且去除与 最高项相乘的常数  —–&gt;q求的是平均时间复杂度</p>
-<p>根据当前问题规模，来判断时间复杂度问题</p>
-<p>eg： 一维数组操作：一维数组的数据个数 -&gt;问题规模–&gt;访问数据的总次数(一般遍历的时间复杂度为O(n))</p>
-<h6 id="时间复杂度的排序"><a href="#时间复杂度的排序" class="headerlink" title="时间复杂度的排序"></a>时间复杂度的排序</h6><p><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469606712-0cfdd07c-6dfb-4b4d-be01-8fc46376ae4f.png" alt="img"></p>
-<p>二分查找的时间复杂度：O(logn)</p>
-<p>空间复杂度：额外开辟的内存空(问题规模相关)，没有额外开辟跟问题规模相关的内存：O(1)</p>
-<p>局部函数周期结束之后，函数内部元素就会被系统回收  -&gt;函数是在栈内存内开辟</p>
-<p>字符串函数，对象为字符串，或者是以’\0’结尾的字符串数组</p>
-<p>字符串没有结尾标记时，如果给的是静态长度，未初始化的默认值，在输出的时候会变成随机值</p>
-<p>char* p 是声明，是指p指针指向某个元素的地址，*p是解引用，即操作，表示获取指向地址中的元素</p>
-<p>strlen求字符串的长度，并且不包含‘\0’元素</p>
-<p>‘\0’以%c打印出来为空字符，以%的打印出来为数字字符</p>
-<p>my_atoi 可以字符串 转整型 eg：“123”-&gt;int 123</p>
-<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251015102722767.png" alt="null"></p>
-<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251015102750220.png" alt="null"></p>
-<p>0x 0000  0000 —&gt;是32位，因为16进制一个位，换算到二进制为8个位，16进制是按4个0划分，8进制是按照3个0在划分，16进制与二进制是4倍的关系，8进制是3倍的关系</p>
-<p>地址不存在负数，所以对于地址而言都是无符号位</p>
-<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251016111310669.png" alt="null"></p>
-<p>有符号类型和无符号类型的区别，无符号类型只有数值位，没有符号位，范围为0<del>255，有符号类型的有正负符号标记，范围为-128</del>127</p>
-<p>指针不允许去指向一个常量的，并且也不可以采用强转来骗过编译器(给常量一个强转，只能是语法上不报错，但不能如此操作)</p>
-<p>指针变量，一定保存的是相同类型的变量的地址，解引用即获取保存的变量地址中的数据元素</p>
-<p>指针的星号是与变量做结合的，并做以声明，因此在定义的时候要注意。</p>
-<p>野指针（悬挂指针）是指指针指向随机的地址内</p>
-<p>不管是普通变量还是指针变量，没有赋值之前（即初始化），不能直接进行访问，因为随机值可能会出现不能访问的情况</p>
-<p>NULL 在#include&lt;stdio.h&gt;中为定义的一个宏常量0</p>
-<p>指针保存的是谁的地址，则与谁关联</p>
-<p> scanf中输入元素，获取的地址可以是&amp;地址符号，也可以是保存地址符号的指针</p>
-<p>在scanf中double和float两种数据类型有点区别，得区分%lf和%f</p>
-<p>为什么不同类型的指针为什么不能赋值，因为指针加一或者减一都是在加一个单元格(指针类型)，就比如整型加一会加四个字节，eg指针+n  p向后偏移字节 -&gt;sizeof(数据类型)*n</p>
-<p>不同指针类型不能直接赋值，核心原因是指针的 “类型” 不仅代表它存储的是地址，更关联了 “如何解析该地址指向的内存数据”</p>
-<p>函数的封装  形参对实参的修改就是，传指针，解引用</p>
-<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251016162638978.png" alt="null"></p>
-<p>如图是指一种错误的处理方式，返回的是局部变量数组，作用域的问题，会出现调用其他函数时，将局部值给覆盖掉</p>
-<p>arr[i]和*(arr+i)在一般情况下是互通的，但我们优先会采用数组的方式，数组名为首元素地址，即指针，偏移量对应数组下标</p>
-<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251016165107106.png" alt="null"></p>
-<p>*arr++,会报错，即表达式那必须是可修改的左值，arr是数组首元素的地址，是一个值  *arr++相当于是10++</p>
-<p>前置++是先自增后取值，后置++是先取值后自增，当和指针运算符结合使用的时候得考虑运算符的优先级</p>
-<p>数组开辟的存储空间是连续的</p>
-<p>b&#x3D;*&amp;a,根据运算符的优先级，先和地址符结合在和星号结合</p>
-<p>数组名是指针，但同时也要考虑数组的大小分配，还要考虑边界越界</p>
-<p>指针为什么不能相加？指针相加没有任何意义，指针相减可以知道间隔几个单元格（即数据类型占据的字节）</p>
-<p>一块连续的内存空间中，求p1和p2的中间地址？ int midindex&#x3D;（p2-p1）&#x2F;2+p1   中间元素值 *(p1+midindex)</p>
-<p>求中间值（left+right）&#x2F;2      （right-left）&#x2F;2+left</p>
-<p>常量的特点，可以使用，但不能修改，常变量，兼容常量和变量的特点，同时常变量可以取地址，但值不能修改，因此不能对常变量进行，传指针，解引用  ，const对于基类型是透明的</p>
-<p>当const修饰指针时，无法修改解引用所指的变量值</p>
-<p>const  int *p 是定义指针类型的变量（是对盘指针解引用获取的数据加锁）  关联哪个变量，哪个变量的值不能改    通过指针不能修改变量的内容的值</p>
-<p> int * const p  修饰的是p本身，p变量的值不能被修改（是对p变量保存的地址变量加锁） 关联哪个变量，哪个变量的地址不能修改</p>
-<p>当用const声明一个常变量 const int a&#x3D;10；就不能声明int* p&#x3D;&amp;a；需写成const  int*p&#x3D;&amp;a；关联到a的值不能被修改</p>
-<p>当全局变量和局部变量命名冲突时，局部变量会采用就近原则</p>
-<p>char  ch[] &#x3D; “hello”; “hello”是以字符串常量的形式存在，指针可以指向字符串常量的首地址，但不能对其进行修改  因此需要定义成const char*ch[]&#x3D;”hello”;</p>
-<p>指针需要存储的是内存地址，不能附以整数常量</p>
-<p>数组和指针的关系，是数组在传参的时候，退化成指针了</p>
-<p>const char *p &#x3D; “hello”; p &#x3D; “world”;  这语句是合法的 ，前一句const修饰的是指针，关联的字符串常量的值不能修改，但是可以修改关联的字符串常量</p>
-<p>typedef关键字可以给数据类型重命名</p>
-<p>项目分为三个文件1.头文件.hpp 写函数声明 2.功能文件.cpp文件,用来实现项目功能 3.测试文件 .test文件，主函数在其中</p>
-<p>在输入缓冲区中，会存在获取换行字符的情况，需要注意一下子，可以用不要返回值的getchar()函数将其覆盖并丢弃掉</p>
-<p>指针可以通过关系运算符作比较</p>
-<p>int **q&#x3D;&amp;p；  q为二级指针 此语句定义声明了一个二级指针q指针指向指针p的 地址。解引用获取p指针保存的内容</p>
-<p>*p+1和 *(p+1)结果是否一致，关键要看运算符的优先级</p>
-<p>#define int_16  short（宏替换） 和typedef short  int_16（重命名） 宏定义是前者代替后者，使用typedef关键字是后者代替前者，都可以进行重命名</p>
-<p>int *p&#x3D;arr   和int ( *p )[]&#x3D;&amp;arr  前者为指针，指向数组；后者为数组指针，二者的区别是指针+1，前面是加单元格，后面是加整个数组</p>
-<p>数组指针： 指向整个数组的指针变量, +1加的是整个数组大小, 不是单元格大小</p>
-<p>char *arr[]&#x3D;{“hello”,”world”,”tulun”} &#x2F;&#x2F;数组中保存的字符串常量的内容不能被改变，但可以更换储存的字符串常量</p>
-<p>函数指针，落脚点为指针，指向一个返回值为int且有参数的函数</p>
-<p>不能取常量的指针地址      不能给本指针变量做赋值</p>
-<p>字符串指针在输出的时候，不需要解引用</p>
-<h1 id="动态内存管理"><a href="#动态内存管理" class="headerlink" title="动态内存管理"></a>动态内存管理</h1><p>int arr[10]此为静态分布，在栈区实现</p>
-<p>内存管理分布</p>
-<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251028142353822.png" alt="null"></p>
-<p>char* p&#x3D;(char*)malloc(sizeof(int <em>) * 100)  申请了100个单元格(char)  p-&gt;访问首位元素地址  访问第二个数据</em>（p+1）《&#x3D;》p[1]</p>
-<p>malloc  calloc realloc  等几个开辟内存函数，用的是#include的头文件</p>
-<p>malloc的使用，存在成功和失败两种情况，是通过返回值体现的，返回空则申请失败，不为空则申请成功</p>
-<p>free函数，释放内存，但是内存不能重复释放，当指针指向的地址为空是，释放内存会正常退出，当指针没有定义为野指针时，释放内存会崩断运行</p>
-<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251028154510869.png" alt="null"></p>
-<p>如果在一次释放完成后，将指针置为空（可以预防野指针出现），再次释放不会 出现问题，</p>
-<p>malloc的使用流程</p>
-<p>申请内存， 判断内存是否申请成功， 使用内存 ，释放内存</p>
-<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251028160707080.png" alt="null"></p>
-<p>realloc 可以进行扩容处理</p>
-<p>扩容有三种情况，第一种为第一次分配内存的地址后，还有足够大的空间，扩容后指针还是指向刚开辟的地址，第二种情况，当第一次分配内存的地址后，没有足够大的空间时，扩容会令开辟一片内存来达成内存扩容，第三种情况则为，扩容内存太大，连续空间不足，扩容失败的情况</p>
-<p>memset()函数可以进行空间置零操作</p>
-<p>不管是开辟内存，或者是扩容内存，使用完内存都得释放内存，防止内存泄漏，释放内存后，一定要置为空</p>
-<p>释放内存要注意，在开辟扩容内存失败的时候，如果开辟内存和扩容内存不是同一个内存，还要释放原有内存，以免内存泄漏</p>
-<p>realloc的函数使用步骤</p>
-<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251030162659671.png" alt="null"></p>
-<p>内存泄漏：动态申请  若不用该内容  必须free释放掉该内存，不然，内存泄漏</p>
-<p>栈内存什么情况下会被系统回收：free()   程序终止</p>
-<p>堆内存什么情况下会被系统回收：函数调用结束，占用的内存会被系统自动回收    程序终止</p>
-<p>在使用动态内存的时候，一定要多想一步，是否将内存释放      注意！！，若realloc扩容失败，指针指向空，指针指向的原有内存丢失，原有内存无法进行内存释放，会造成内存泄漏，在扩容的时候，尽量用两个指针去分别指向原有内存和扩容内存</p>
-<p><code>malloc</code> 开辟的空间<strong>既不是数组，也不是指针</strong>，而是一块<strong>连续的堆内存块</strong>。我们通过<strong>指针</strong>来访问和管理这块内存，而这块内存可以被当作 “数组” 来使用</p>
-<p>对于野指针，没有访问权限的指针，无法释放，否则系统会崩掉</p>
-<h1 id="结构体"><a href="#结构体" class="headerlink" title="结构体"></a>结构体</h1><p>设计过程如下：</p>
-<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251104161648829.png" alt="null"></p>
-<p>结构体指针变量&#x3D;&amp;结构体变量，结构体指针变量保存的是结构体变量的地址</p>
-<p>访问结构体采用  .成员 的方式    访问方式 stud.name《》p-&gt;name《》 (*p).name   后者的点的 访问优先级比指针的优先级高  </p>
-<p>在结构体中-&gt;为指向符，有解引用的作用</p>
-<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251104183418011.png" alt="null"></p>
-<p>此时的student是一个声明，即类型名，在类型名的后面也可以加指针，即声明一个指针数据类型 eg：Student，*Pstu 声明后，可以定义指针Pstu q；</p>
-<p>在进行访问的时候，p-&gt;name比student.name 要省空间</p>
-<p>结构体对齐，指定对齐值  预处理指令pragma pack()指令为几，则对齐为几的倍数      vs 8  gcc 4</p>
-<p>结构体设计，一般是在头文件中设计，实现功能，也在头文件中实现</p>
-<p>结构体指针变量&#x3D;&#x3D;&#x3D;保存的是结构体变量的地址，结构体指针变量对其解引用后，在访问结构体的成员变量  eg：struct Student *p&#x3D;stud stud.name《》( *p).name《》p-&gt;name,最常用的是前两种</p>
-<p>对于结构体赋值，我们需要用strcpy进行赋值。  -&gt;指向符有解引用的作用</p>
-<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20260108193225047.png" alt="null"></p>
-<p>通常采用左边定义结构体变量的方法，右边为定义结构体变量并直接赋值的类型</p>
-<p>当结构体变量和结构体指针使用次数很多时，可以重命名定义全局变量的结构体变量或者指针</p>
-<p>对结构体成员进行访问时，采用的是  结构体变量. 成员名</p>
-<p>结构体变量作为函数的形参进行传入的时候，用指针传参比较好，可以省内存，当直接作为变量传形参的时候结构体变量的字节长度为结构体变量的长度，耗费空间一点</p>
-<p>联合体和结构体的区别</p>
-<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20260112214023643.png" alt="null"></p>
-<p>枚举是 C 语言提供的一种<strong>用户自定义数据类型</strong>，核心用途是**将一组具有相关意义的「离散常量」命名，用直观的标识符代替无意义的数字</p>
-<p>头文件中定义的是声明，并非定义，为了便利于代码的书写，将项目的函数声明都放在头文件中，在执行程序的时候直接调用头文件就行</p>
-<p>从键盘获取字符串的时候，最后的回车也会被当成换行字符获取到字符串中。容易出现在运行编译中的错误</p>
-]]></content>
-      <categories>
-        <category>学习笔记</category>
-        <category>C++</category>
-      </categories>
-      <tags>
-        <tag>C++</tag>
-        <tag>编程基础</tag>
-      </tags>
-  </entry>
-  <entry>
-    <title>数据结构与算法</title>
-    <url>/2026/11/06/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95/</url>
-    <content><![CDATA[<h1 id="leetcode的100题"><a href="#leetcode的100题" class="headerlink" title="leetcode的100题"></a>leetcode的100题</h1><p><strong>总结算法：哈希，双指针，递归，迭代，快慢指针，深度优先搜索，广度优先搜索（二叉树常用），贪心算法，动态规划，分治算法</strong></p>
-<h3 id="相交链表（掌握第一个算法）"><a href="#相交链表（掌握第一个算法）" class="headerlink" title="相交链表（掌握第一个算法）"></a>相交链表（掌握第一个算法）</h3><p>算法一：采用哈希集进行存储数据，先保存一个链表的数据，在通过对比第二个链表结点，如果存在已经被标记的结点，就说明两个链表相交，如果遍历完哈希集合，依旧没有相同结点，则证明没有相交</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) &#123;</span><br><span class="line">        unordered_set&lt;ListNode *&gt; visited;</span><br><span class="line">        ListNode *temp=headA;</span><br><span class="line">        while(temp!=nullptr)//将数据先存入在哈希表中</span><br><span class="line">        &#123;</span><br><span class="line">            visited.insert(temp);</span><br><span class="line">            temp=temp-&gt;next;</span><br><span class="line">        &#125;</span><br><span class="line">        temp =headB;</span><br><span class="line">        while(temp !=nullptr)</span><br><span class="line">        &#123;</span><br><span class="line">            if(visited.count(temp))//遍历第二个单链表，是否存在相同结点</span><br><span class="line">            &#123;</span><br><span class="line">                return temp;</span><br><span class="line">            &#125;</span><br><span class="line">            temp=temp-&gt;next;</span><br><span class="line">        &#125;</span><br><span class="line">        return nullptr;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<p>算法二：采用双指针的方法，我通过计算链表长度之后，将两个链表的起点一致，然后用两个指针分别遍历两个链表，当两个指针指向同一个结点的时候，返回相交结点。如果没有相交结点，证明两条链表没有相交，返回空</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) &#123;</span><br><span class="line">       if(headA==NULL&amp;&amp;headB==NULL)</span><br><span class="line">      return NULL;</span><br><span class="line">      ListNode *p=headA;//用临时指针来保存原来指针</span><br><span class="line">      ListNode *q=headB;</span><br><span class="line">      int len1=0;</span><br><span class="line">      int len2=0;</span><br><span class="line">       while(p!=NULL)//通过这个临时指针来记录链表长度</span><br><span class="line">       &#123;</span><br><span class="line">         len1++;</span><br><span class="line">         p=p-&gt;next;</span><br><span class="line">       &#125;</span><br><span class="line">       while(q!=NULL)</span><br><span class="line">       &#123;</span><br><span class="line">       len2++;</span><br><span class="line">       q=q-&gt;next;</span><br><span class="line">       &#125;</span><br><span class="line">       if(len1&lt;len2)</span><br><span class="line">       &#123;</span><br><span class="line">         for(int i=0;i&lt;len2-len1;i++)//将两个链表的起点一致</span><br><span class="line">         &#123;</span><br><span class="line">            headB=headB-&gt;next;</span><br><span class="line">         &#125;</span><br><span class="line">       &#125;</span><br><span class="line">       else</span><br><span class="line">       &#123;</span><br><span class="line">        for(int i=0;i&lt;len1-len2;i++)</span><br><span class="line">        &#123;</span><br><span class="line">            headA=headA-&gt;next;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">       &#125;</span><br><span class="line">       while(headA!=NULL)//同时移动两个指针，查看是否存在相交节点</span><br><span class="line">       &#123;</span><br><span class="line">        if(headA==headB)</span><br><span class="line">        &#123;</span><br><span class="line">            return headA;</span><br><span class="line">        &#125;</span><br><span class="line">        headA=headA-&gt;next;</span><br><span class="line">        headB=headB-&gt;next;</span><br><span class="line">       &#125;</span><br><span class="line">       return NULL;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<h3 id="中序遍历"><a href="#中序遍历" class="headerlink" title="中序遍历"></a>中序遍历</h3><p>方法一：对二叉树进行中序遍历，可以用递归和迭代两种方法，该方法采用的是迭代方法，借助栈来完成算法的实现。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    vector&lt;int&gt; inorderTraversal(TreeNode* root) &#123;</span><br><span class="line">      vector&lt;int&gt;  res;//用容器定义了一个数组来存储遍历序列</span><br><span class="line">      stack&lt;TreeNode*&gt;  stk;//定义栈来完成中序遍历</span><br><span class="line">      while(root!=nullptr||!stk.empty())  //判断树或者栈是否为空</span><br><span class="line">      &#123;</span><br><span class="line">        while(root!=nullptr)  //根结点不为空，一直访问左子树直到所有左子树进站</span><br><span class="line">        &#123;</span><br><span class="line">            stk.push(root);</span><br><span class="line">            root=root-&gt;left;</span><br><span class="line">        &#125;</span><br><span class="line">        root=stk.top(); //获取栈顶结点，加入数组存储</span><br><span class="line">        stk.pop();//删除栈顶元素</span><br><span class="line">        res.push_back(root-&gt;val); //将获取结点的元素值放入数组存储</span><br><span class="line">        root=root-&gt;right; //遍历右子树</span><br><span class="line">      &#125;</span><br><span class="line">      return res;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<p>方法二：递归方法，可以通过递归的方式对二叉树进行遍历，需要一个递归的功能函数，和实现递归调用的主函数</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    void Inorder(TreeNode* root,vector&lt;int&gt;&amp; res)</span><br><span class="line">    &#123;</span><br><span class="line">        if(root==nullptr)&#123;</span><br><span class="line">            return;</span><br><span class="line">        &#125;</span><br><span class="line">        Inorder(root-&gt;left,res);</span><br><span class="line">        res.push_back(root-&gt;val);</span><br><span class="line">        Inorder(root-&gt;right,res);</span><br><span class="line">    &#125;</span><br><span class="line">    vector&lt;int&gt; inorderTraversal(TreeNode* root) &#123;</span><br><span class="line">       vector&lt;int&gt; res;</span><br><span class="line">       Inorder(root,res);</span><br><span class="line">       return res;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<h3 id="反转链表"><a href="#反转链表" class="headerlink" title="反转链表"></a>反转链表</h3><p>采用双指针的方法，对链表进行反转，一个指针保存当前节点，一个指针用来反转，每次对两个结点进行反转，如果有头结点，就从首元结点开始即head-&gt;next开始，反转到最后将首元结点和头结点相接，如果没有头结点就直接从第一个结点，head开始反转</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    ListNode* reverseList(ListNode* head) &#123;</span><br><span class="line">        if(head==NULL)//只有头指针</span><br><span class="line">        &#123;</span><br><span class="line">            return NULL;</span><br><span class="line">        &#125;</span><br><span class="line">        ListNode *pre=NULL;</span><br><span class="line">        ListNode *cur=head;</span><br><span class="line">        ListNode *next;</span><br><span class="line">        while(cur!=NULL)//开始反转</span><br><span class="line">        &#123;</span><br><span class="line">            next=cur-&gt;next;</span><br><span class="line">            cur-&gt;next=pre;</span><br><span class="line">            pre=cur;</span><br><span class="line">            cur=next;</span><br><span class="line">        &#125;</span><br><span class="line">      return pre;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<h3 id="回文链表"><a href="#回文链表" class="headerlink" title="回文链表"></a>回文链表</h3><p>使用一个数组，先将数据存储起来，然后通过双指针，从开始和末尾对数组进行遍历判断数值是否相同，还有个快慢指针的方法</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    bool isPalindrome(ListNode* head) &#123;</span><br><span class="line">        vector&lt;int&gt; nums;//定义个数组容器</span><br><span class="line">        if(head==nullptr)</span><br><span class="line">        &#123;</span><br><span class="line">            return 0;</span><br><span class="line">        &#125;</span><br><span class="line">        while(head!=nullptr)</span><br><span class="line">        &#123;</span><br><span class="line">            nums.push_back(head-&gt;val);//将链表的val值都存到数组里面</span><br><span class="line">            head=head-&gt;next;</span><br><span class="line">        &#125;</span><br><span class="line">        int low=0;</span><br><span class="line">        int high=nums.size()-1;</span><br><span class="line">        while(low&lt;high)//使用双指针进行首尾对比</span><br><span class="line">        &#123;</span><br><span class="line">            if(nums[low]!=nums[high])&#123;</span><br><span class="line">              return false;</span><br><span class="line">            &#125;</span><br><span class="line">            low++;</span><br><span class="line">            high--;</span><br><span class="line">        &#125;</span><br><span class="line">        return true;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<h3 id="环形链表"><a href="#环形链表" class="headerlink" title="环形链表"></a>环形链表</h3><p>使用STL标准模板可以中的无序哈希集合，通过集合保存链表中的指针，当有已经出现过的指针再次出现的时候，就是环形链表的产生，区别于此方法，还有个快慢指针</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    bool hasCycle(ListNode *head) &#123;</span><br><span class="line">       unordered_set&lt;ListNode*&gt; seen;</span><br><span class="line">       while(head!=NULL)&#123;</span><br><span class="line">       if(seen.count(head))&#123;</span><br><span class="line">        return true;</span><br><span class="line">       &#125;</span><br><span class="line">       seen.insert(head);</span><br><span class="line">       head =head-&gt;next;</span><br><span class="line">       &#125;</span><br><span class="line">       return false;</span><br><span class="line">        </span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<p>快慢指针：快指针在前，慢指针在后。存在环的情况下两个会相遇</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    bool hasCycle(ListNode *head) &#123;</span><br><span class="line">      if(head ==NULL||head-&gt;next==NULL)&#123;</span><br><span class="line">            return false;</span><br><span class="line">      &#125;</span><br><span class="line">      ListNode* low=head;</span><br><span class="line">      ListNode* high=head-&gt;next;</span><br><span class="line">      while(low!=high)&#123;</span><br><span class="line">        if(high==NULL||high-&gt;next==NULL)&#123;</span><br><span class="line">            return false;</span><br><span class="line">        &#125;</span><br><span class="line">         low=low-&gt;next;//快指针</span><br><span class="line">         high=high-&gt;next-&gt;next;//慢指针</span><br><span class="line">      &#125;</span><br><span class="line">      return true;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<h3 id="合并链表"><a href="#合并链表" class="headerlink" title="合并链表"></a>合并链表</h3><p>方法一，创建一个头节点，然后遍历两个链表比较大小，依次插入新创建的头节点后，同时保持指针向后移动，在最后如果有至多一个节点没有插入的话，将其接入到合并链表的末尾</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) &#123;</span><br><span class="line">       ListNode *prehead=new ListNode(-1);//新建头节点</span><br><span class="line">       ListNode* pre=prehead;</span><br><span class="line">        while(list1!=nullptr&amp;&amp;list2!=nullptr)</span><br><span class="line">        &#123;</span><br><span class="line">            if(list1-&gt;val&lt;list2-&gt;val)&#123;</span><br><span class="line">               pre-&gt;next=list1;</span><br><span class="line">               list1=list1-&gt;next;</span><br><span class="line">            &#125;</span><br><span class="line">            else&#123;</span><br><span class="line">                pre-&gt;next=list2;</span><br><span class="line">                list2=list2-&gt;next;</span><br><span class="line">            &#125;</span><br><span class="line">            pre=pre-&gt;next;</span><br><span class="line">        &#125;</span><br><span class="line">        pre-&gt;next=list1==nullptr?list2:list1;//末尾存在剩余</span><br><span class="line">        return prehead-&gt;next;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<p>方法二，递归方法</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    ListNode* mergeTwoLists(ListNode* l1, ListNode* l2) &#123;</span><br><span class="line">        if (l1 == nullptr) &#123;</span><br><span class="line">            return l2;</span><br><span class="line">        &#125; else if (l2 == nullptr) &#123;</span><br><span class="line">            return l1;</span><br><span class="line">        &#125; else if (l1-&gt;val &lt; l2-&gt;val) &#123;</span><br><span class="line">            l1-&gt;next = mergeTwoLists(l1-&gt;next, l2);//归并排序</span><br><span class="line">            return l1;</span><br><span class="line">        &#125; else &#123;</span><br><span class="line">            l2-&gt;next = mergeTwoLists(l1, l2-&gt;next);</span><br><span class="line">            return l2;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<h3 id="求二叉树的深度，即高度"><a href="#求二叉树的深度，即高度" class="headerlink" title="求二叉树的深度，即高度"></a>求二叉树的深度，即高度</h3><p>方法一，采用深度优先搜索的方法，通过递归来比较左右子树的高度，在加上根节点</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    int maxDepth(TreeNode* root) &#123;</span><br><span class="line">        if (root == nullptr) return 0;//判断二叉树是否为空</span><br><span class="line">        return max(maxDepth(root-&gt;left), maxDepth(root-&gt;right)) + 1;//递归调用，获取左右子树的树高</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<p>方法二，采用广度优先算法，借用队列来实现求树的深度，将树的每一次左右子树都进队，获取出队元素，将每一层出队后记录一层树高，最后所有元素出队后，得到二叉树的深度</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    int maxDepth(TreeNode* root) &#123;</span><br><span class="line">        if(root==nullptr)&#123;</span><br><span class="line">            return 0;</span><br><span class="line">        &#125;</span><br><span class="line">       queue&lt;TreeNode*&gt; Q;//队列，存储节点指针</span><br><span class="line">       Q.push(root);</span><br><span class="line">       int ans=0;</span><br><span class="line">       while(!Q.empty())&#123;</span><br><span class="line">         int sz=Q.size();获取队列长度，即每一层元素的个数</span><br><span class="line">         while(sz&gt;0)&#123;</span><br><span class="line">            TreeNode* node=Q.front();Q.pop();//获取队头元素，出队</span><br><span class="line">            if(node-&gt;left)Q.push(node-&gt;left);//将左右子树进队</span><br><span class="line">            if(node-&gt;right)Q.push(node-&gt;right);</span><br><span class="line">            sz-=1;//将记录的每层的队列长度出队</span><br><span class="line">         &#125;</span><br><span class="line">         ans+=1;//深度   即层数加一</span><br><span class="line">       &#125;</span><br><span class="line">       return ans;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<h3 id="反转二叉树"><a href="#反转二叉树" class="headerlink" title="反转二叉树"></a>反转二叉树</h3><p>方法，取一个临时的结点指针，然后借用这个临时的结点指针，将根结点，左孩子，右孩子进行交换，然后递归调用每个左右子树</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    TreeNode* invertTree(TreeNode* root) &#123;</span><br><span class="line">        if(root==nullptr)&#123;</span><br><span class="line">            return 0;</span><br><span class="line">        &#125;</span><br><span class="line">        TreeNode *tmpNode=root-&gt;left;</span><br><span class="line">        root-&gt;left=root-&gt;right;</span><br><span class="line">        root-&gt;right=tmpNode;</span><br><span class="line">        invertTree(root-&gt;left);</span><br><span class="line">        invertTree(root-&gt;right);</span><br><span class="line">        return root;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<h3 id="求对称的二叉树"><a href="#求对称的二叉树" class="headerlink" title="求对称的二叉树"></a>求对称的二叉树</h3><p>方法，就是判断树是否为镜像，先判断结点是否对称，在判断结点值是否对称</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    bool ismrrior(TreeNode*left,TreeNode* right)&#123;</span><br><span class="line">        if(left==nullptr&amp;&amp;right==nullptr)&#123;//判断左右子树结点是否为空，都为空就对称</span><br><span class="line">            return true;</span><br><span class="line">        &#125;</span><br><span class="line">        else if(left==nullptr||right==nullptr)&#123;//一个不为空就不对称</span><br><span class="line">            return false;</span><br><span class="line">        &#125;</span><br><span class="line">        return (left-&gt;val==right-&gt;val&amp;&amp;ismrrior(left-&gt;left,right-&gt;right)&amp;&amp;ismrrior(right-&gt;left,left-&gt;right));//保证第二层的两个结点值相等，递归后面结点</span><br><span class="line">    &#125;</span><br><span class="line">    bool isSymmetric(TreeNode* root) &#123;</span><br><span class="line">         return ismrrior(root-&gt;left,root-&gt;right);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<h3 id="构建二叉搜素树，即构建二叉树"><a href="#构建二叉搜素树，即构建二叉树" class="headerlink" title="构建二叉搜素树，即构建二叉树"></a>构建二叉搜素树，即构建二叉树</h3><p>方法，采用中序遍历，在有序的数组中，先确定中间结点为根结点，最后左右区间都为左右子树</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    TreeNode* helper(vector&lt;int&gt;&amp;nums,int left,int right )&#123;</span><br><span class="line">        if(left&gt;right)&#123;</span><br><span class="line">            return nullptr;</span><br><span class="line">        &#125;</span><br><span class="line">        int mid=(left+right)/2;//中间节点作为根结点</span><br><span class="line">        TreeNode* root=new TreeNode(nums[mid]);//新建根结点</span><br><span class="line">        root-&gt;left=helper(nums,left,mid-1);</span><br><span class="line">        root-&gt;right= helper(nums,mid+1,right);</span><br><span class="line">        return root;</span><br><span class="line">    &#125;</span><br><span class="line">    TreeNode* sortedArrayToBST(vector&lt;int&gt;&amp; nums) &#123;</span><br><span class="line">        return helper(nums,0,nums.size()-1);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<h3 id="搜索插入位置"><a href="#搜索插入位置" class="headerlink" title="搜索插入位置"></a>搜索插入位置</h3><p>方法，二分查找，通过两个变量来记录下标位置，为left，right 或者low，high ,mid下标为中间位置，每次划分一半区间来搜索元素。</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    int searchInsert(vector&lt;int&gt;&amp; nums, int target) &#123;</span><br><span class="line">       int low=0;</span><br><span class="line">       int high=nums.size()-1;</span><br><span class="line">       while(low&lt;=high)&#123;</span><br><span class="line">        int mid=(low+high)/2;</span><br><span class="line">        if(nums[mid]&lt;target)&#123;</span><br><span class="line">            low=mid+1;</span><br><span class="line">        &#125;</span><br><span class="line">        else&#123;</span><br><span class="line">            high=mid-1;</span><br><span class="line">        &#125;</span><br><span class="line">       &#125;</span><br><span class="line">        return low;</span><br><span class="line">        </span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<h3 id="求二叉树的直径"><a href="#求二叉树的直径" class="headerlink" title="求二叉树的直径"></a>求二叉树的直径</h3><p>方法，求二叉树的直径类似于求二叉树的深度，直径是指任意结点之间的最长路径。需要达到最长路径需求的会是从叶子结点到另外一个叶子节点的情况，这种情况下，就需要求左右子树的深度。左右子树的深度和的最大值就是二叉树的路径。路径长度即边数，同时也是路径上结点的个数减一</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    int ans=0;//全局变量用来记录长度</span><br><span class="line">    int depth(TreeNode* root)&#123;  //求深度函数</span><br><span class="line">    if(root==NULL)&#123;</span><br><span class="line">       return 0;</span><br><span class="line">    &#125;</span><br><span class="line">    int left=depth(root-&gt;left);</span><br><span class="line">    int right=depth(root-&gt;right);//此时的left和right都是左右子树的深度</span><br><span class="line">    ans=max(ans,left+right+1);//更新ans的值，ans存的是结点的数量</span><br><span class="line">    reutrn max(left,right)+1;//返回最大子树</span><br><span class="line">    &#125;</span><br><span class="line">    int diameterOfBinaryTree(TreeNode* root) &#123;</span><br><span class="line">    depth(root);</span><br><span class="line">    return ans-1;//边数等于结点数减一</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<h3 id="买卖股票的最佳时机"><a href="#买卖股票的最佳时机" class="headerlink" title="买卖股票的最佳时机"></a>买卖股票的最佳时机</h3><p>方法，暴力解法，直接求出任意两个元素的差值，求最大值</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    int maxProfit(vector&lt;int&gt;&amp; prices) &#123;</span><br><span class="line">        int n=(int)prices.size();</span><br><span class="line">        int ans=0;</span><br><span class="line">        for(int i=0;i&lt;n;i++)&#123;</span><br><span class="line">            for(int j=i+1;j&lt;n;j++)&#123;</span><br><span class="line">                ans=max(ans,prices[j]-prices[i]);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        return ans;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-<p>方法二，贪心算法：求得局部最优解，</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    int maxProfit(vector&lt;int&gt;&amp; prices) &#123;</span><br><span class="line">        int minprice=INT_MAX;//找最小的价格</span><br><span class="line">        int maxprofit=0;//最大收益</span><br><span class="line">        for(int i=0;i&lt;prices.size();i++)&#123;</span><br><span class="line">        if(prices[i]&lt;minprice)&#123;//寻找最低的价格来扩大利润</span><br><span class="line">        minprice=prices[i];</span><br><span class="line">        &#125;</span><br><span class="line">        int profit=prices[i]-minprice;//计算差价</span><br><span class="line">        if(profit&gt;maxprofit)&#123;</span><br><span class="line">        maxprofit=profit;//寻找最大利润</span><br><span class="line">        &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        return maxprofit;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
-
-]]></content>
-      <categories>
-        <category>学习笔记</category>
-        <category>算法</category>
-      </categories>
-      <tags>
-        <tag>算法</tag>
-        <tag>LeetCode</tag>
-      </tags>
-  </entry>
-  <entry>
     <title>Linux操作系统</title>
     <url>/2026/11/06/Linux%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/</url>
     <content><![CDATA[<h2 id="目录结构及基本命令"><a href="#目录结构及基本命令" class="headerlink" title="目录结构及基本命令"></a>目录结构及基本命令</h2><p>linux知识框架</p>
@@ -697,15 +392,308 @@
       </tags>
   </entry>
   <entry>
-    <title>面试经验</title>
-    <url>/2026/11/28/%E9%9D%A2%E8%AF%95%E7%BB%8F%E9%AA%8C/</url>
-    <content><![CDATA[]]></content>
+    <title>C++学习</title>
+    <url>/2026/11/06/C++-%E5%AD%A6%E4%B9%A0/</url>
+    <content><![CDATA[<h1 id="数据类型"><a href="#数据类型" class="headerlink" title="数据类型"></a>数据类型</h1><p>整型：short(2)  int (4)  long int (4)    long long (8)</p>
+<p>浮点型： float( 4) 低精度 double (8)高精度（1.0f&#x2F;1.0F    是以float为类型）小数默认是double类型</p>
+<p>字符型：char(1)   <strong>归类到整型</strong>   —— 字符（128）可以通过ASCII字符集可以转为编号(整型)</p>
+<p>ASCII字符集常用的字符：’a’:97    ‘A’:65   ‘0’48</p>
+<p>布尔型： bool (1)       true&#x2F;false  1&#x2F;0   —&gt; 真假值(c++中的类型)</p>
+<hr>
+<p>1字节数据类型(8位) 数值的取值范围（-128~127）</p>
+<p>%d  –&gt;是用来格式化输出的整型    %c –&gt;是格式化输出字符型 </p>
+<p> %f–&gt;浮点型（小数）   %s–&gt;字符串      %x输出的是16进制</p>
+<p>%p–&gt;输出的是地址      \n是换行符</p>
+<p><strong>变量定义</strong></p>
+<p>定义一个变量 ，有变量名和数据及数据类型，等号为赋值作用 </p>
+<p>没有赋值的变量可以作为声明  eg：int result；&#x2F;&#x2F;变量的声明</p>
+<p>常量定义：宏常量（  eg：#define SIZE 50；）和常变量（eg：const  int &#x3D;10；&#x2F;&#x2F;常变量）</p>
+<p>const –&gt;关键字   修饰常变量     scanf–&gt;输入（eg：scanf(“%d”,&amp;num);    &amp;num取的是地址）    printf–&gt;输出</p>
+<h1 id="运算符和语句"><a href="#运算符和语句" class="headerlink" title="运算符和语句"></a>运算符和语句</h1><p>运算符：算术运算符(+ - * &#x2F;)   输出的格式化类型要匹配（语言中的小数会默认为double类型）</p>
+<p>类型转换： short  res&#x3D;1；(2字节)  </p>
+<p>​                    int  num &#x3D;res；(4字节)</p>
+<p>隐式转换：  小类型用大类型直接定义，不需要额外的操作</p>
+<p>强制转换：需要数据的截取  int res&#x3D;1； short num&#x3D;(short)res-&gt;括号内为截取数据  </p>
+<p> %为取余符号  ++自增1   –自减1(单目运算符) eg：num++等价于num&#x3D;num+1</p>
+<p>++ 和其他运算符结合使用的时候(num++与++num有区别) eg： int  res&#x3D;num++;  </p>
+<p>int  res&#x3D;num++;   先取num值，在赋值给res，最后自增</p>
+<p>int  res&#x3D;++num;   先取num值，在自增，最后赋值给res</p>
+<p>关系运算符  ：&lt; ,&gt;,&#x3D;，&gt;&#x3D;,&lt;&#x3D;,&#x3D;&#x3D;,!&#x3D;      逻辑运算符：&amp;&amp;(逻辑与)   ||(逻辑或) </p>
+<p>复合运算符：num&#x3D;num+1等价于num+&#x3D;1；+可以替换 * &#x2F;  -</p>
+<p>位运算：&amp;按位与  |按位或  ^异或   &lt;&lt;左移(扩大)     &gt;&gt;右移(缩小)   </p>
+<p>eg：按位与 10&amp;3  将其写成二进制进行 按位与(一方为0，则为0，双方为1，才为1) 结果为2 </p>
+<p> 按位或  进行 或运算(一方为1，结果为1，否则0) 结果为11</p>
+<p>异或  10^3 将其写为二进制，相同为0，不同为1</p>
+<p>左移 10&lt;&lt;1将10写成二进制然后向左移一位 右移 10&gt;&gt;1将10写成二进制然后向右一位 （空位用0来补位）</p>
+<p>当对负数左移或者右移时（负数补位前用1补后用0补），先求补码(按位取反在加一)，左移或者右移之后进行补码转原码（按位取反在加一（符号位不动））解得原码进行计算</p>
+<p>二进制区分奇偶数看二进制末尾一位 为0则为偶 为1则为奇</p>
+<p>运算符会存在优先级顺序（可以查）</p>
+<p>查询网址：<a href="https://blog.csdn.net/belAYYY/article/details/140059198?ops_request_misc=%7B%22request_id%22:%226c0c7f394b44c77b60d437ebd7b2ae46%22,%22scm%22:%2220140713.130102334..%22%7D&request_id=6c0c7f394b44c77b60d437ebd7b2ae46&biz_id=0&utm_medium=distribute.pc_search_result.none-task-blog-2~all~sobaiduend~default-1-140059198-null-null.142%5Ev102%5Epc_search_result_base7&utm_term=c%E8%AF%AD%E8%A8%80%E8%BF%90%E7%AE%97%E6%B3%95%E4%BC%98%E5%85%88%E7%BA%A7&spm=1018.2226.3001.4187">C语言运算符，运算符优先级（超详细运算符详解）_c语言运算符优先级-CSDN博客</a></p>
+<p>语句：分支语句: if……else    switch……case （多分支采用 if…..else if….else语句）  循环语句：for()    while()    do()…..while</p>
+<p>关键字  break；可以跳出当前的循环语句，如果不加break关键子可能会死循环或者一直匹配break</p>
+<p>for语句; for(初始化语句；条件判断；迭代)  初始化只有一次，满足循环条件才能执行循环体，不满足循环条件则跳出循环 </p>
+<p> while语句；while(判断循环的条件) 或者do(判断循环的条件)…….while;</p>
+<h1 id="语句"><a href="#语句" class="headerlink" title="语句"></a>语句</h1><p>变量命名：字母，下划线                          语句必须以分号结尾，没有分号则为表达式</p>
+<p>调试：可以先确定问题部分，然后进行加断点</p>
+<p>断点：程序执行起来，执行断点位置阻塞</p>
+<p>三目运算符：….？… ：…,   eg max&#x3D;a&gt;b?a:b;翻译为如果a&gt;b则将a赋值否则就将b赋值</p>
+<h6 id="调试-五个步骤"><a href="#调试-五个步骤" class="headerlink" title="调试(五个步骤)"></a>调试(五个步骤)</h6><p>1.下断点  2.点击开始调试 3.点击逐过程，一步步调试，看流程  4.定位问题，修改问题,停止调试  5.修改问题</p>
+<p>次方函数pow(a,b)–&gt;是a的b次方    要引入头文件#include&lt;math.h&gt;</p>
+<p>doule是8个字节–&gt;转变为int类型为4个字节，即为强转  eg：(int&#x2F;float&#x2F;double..)(….)即将结果强转为int类型</p>
+<h1 id="函数"><a href="#函数" class="headerlink" title="函数"></a>函数</h1><p>函数有形参和实参，形参是对实参值进行一个拷贝</p>
+<p>函数与函数之间的作用域不互通</p>
+<p>scanf();–&gt;只是从键盘输入数据–&gt;相当于一个输入缓冲区    </p>
+<p>eg；如果采用scanf(“请输入….”)，缓冲区输入要和双引号中的输入格式保持一致</p>
+<p>printf(); 控制台输出数据(打印)</p>
+<p>主函数为函数入口 main  ，  printf尽量不要放在功能封装中 ， 每个函数都拥有自己的作用域</p>
+<p>栈区  .stack–&gt;函数调用(给函数局部变量进行内存开辟) ，形参对于实参来讲是一种值拷贝</p>
+<p>断言作用仅限于调试版本，在发布(release)版本失效</p>
+<p>指针在32位操作系统下为4字节，在64位操作系统下为8字节</p>
+<p>‘\n’在缓冲区读取下也是一个字符</p>
+<p>判断数字或者字母等，获取字符串或者字符等–&gt;都有自己的库函数(需要记忆)</p>
+<h1 id="函数的使用"><a href="#函数的使用" class="headerlink" title="函数的使用"></a>函数的使用</h1><p>void–&gt;代表无返回值    </p>
+<p>函数的结构为（返回值   函数名(<strong>形</strong>式<strong>参</strong>数[类型  变量名，类型  变量名])  ）   变量名(不能数字开头) </p>
+<p>在功能实现部分，无提示信息的情况下，不要出现打印函数</p>
+<p>排列组合问题可以采用循环嵌套的方式进行解决</p>
+<p>枚举求解问题，即将所有可能的情况列举出来，根据我们的要求选出我们想要的结果(最笨的算法)</p>
+<p>字符的底层对应的数字是ASCII码值，eg  ‘a’&#x3D;97</p>
+<p>getchar()是一个库函数可以从键盘获取字符</p>
+<p>ctype.h–&gt;判断字母、数字等函数的库文件    string.h–&gt;字符串库函数文件</p>
+<p>常用的字符串函数：strlen(求字符串长度)、strcpy(字符串复制)、strcat(字符串拼接)、strcmp(字符串比较)</p>
+<p>受限制长度的strncpy、strncat、strncmp。用法相同。strstr(字符串查找)</p>
+<p>32位的操作系统对应内存32条</p>
+<p>内存大致可以分为：.text(文件区) .data(数据区) .heap(堆区)  .stack(栈区)</p>
+<p>函数调用在栈区，动态内存开辟在堆区，最后将代码区加载到文件区</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20250918100241240.png" alt="null"><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469497727-1862190e-74a0-4600-9012-93c199125d51.png" alt="img"></p>
+<p>交换函数，函数在栈区实现调用，位置也跟着转化</p>
+<p>函数调用中数据是单向的，只能把实参的值传递给形参</p>
+<p>内存在申请空间时，在栈区会有栈顶指针和栈底指针(开辟内存就会牵扯指针)</p>
+<h1 id="一维数组"><a href="#一维数组" class="headerlink" title="一维数组"></a>一维数组</h1><h6 id="数组的定义"><a href="#数组的定义" class="headerlink" title="数组的定义"></a>数组的定义</h6><p>1.引入数组就可以对批量数据处理，数组即批量数据类型的集合</p>
+<p>2.开辟的是一段连续的空间 100个int-&gt;400字节</p>
+<p>0x开头的编码一般代表的是地址      </p>
+<p>eg：int  arr[10];定义数组，当没有给初始值的时候，数组里为随机值，在发布版本没有值</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20250918114758373.png" alt="null"><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469518932-a1e33203-a55c-47ee-839c-7c0e6accf5c1.png" alt="img"></p>
+<p>当定义数组并输入元素时，元素的个数与数组长度不匹配的情况下，空余元素则为输入元素的类型默认值</p>
+<p>数组的长度不能为变量，只能为常量(常变量和宏常量)，根据编译语言场景不同选择</p>
+<p>宏变量的定义 结尾不需要加分号     </p>
+<p>乘号有三种作用效果，一是定义指针，二是解引用，三是乘法计算</p>
+<p>const 关键字可以是常量的值不被修改</p>
+<p>数组的元素一般都是通过下标访问的[0,元素的个数）</p>
+<p>数组名代表的含义是？数组名代表的是指向数组首元素的地址–&gt;&amp;arr[0]&#x3D;arr</p>
+<p>arr代表的是整个数组元素 –&gt;sizeof(int)可以求得数据类型的元素的字节长度 </p>
+<p>sizeof(arr)即数组长度，但同时要和定义的数组在同一作用域</p>
+<p>在进行元素查找时，循环语句中判断条件放成功或者失败二选一</p>
+<p>%和d之间添加数字，可以使得打印出的数据有间隔产生，一般默认是靠右对齐，数字前加负号则靠左对齐</p>
+<p>指针是地址的别名，变量是数据的别名</p>
+<h6 id="指针的简单使用"><a href="#指针的简单使用" class="headerlink" title="指针的简单使用"></a>指针的简单使用</h6><p>指针就是地址    指针变量又是（地址变量）</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20250924093155281.png" alt="null"><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469544411-5a891918-30be-4fb7-be01-58b8430a8d6f.png" alt="img"></p>
+<p>字符数组的定义</p>
+<p>可以使  char arr[]&#x3D;{‘a’,’b’,’c’};   同时也可以是 char brr[]&#x3D;{“asd”}  还有 char crr[]&#x3D;”asd”</p>
+<p>字符串有个特点是以‘\0’结尾</p>
+<p>数组在赋值字符串的时候，‘\0’会作为元素，加入到数组之中</p>
+<p>访问到不该访问的内容程序是会崩掉的，即注意边界值问题</p>
+<p>指针就是地址，地址是一个特殊的整型值，在x86系统下指针占4个字节并且不区分数据类型</p>
+<h6 id="函数调用的过程"><a href="#函数调用的过程" class="headerlink" title="函数调用的过程"></a>函数调用的过程</h6><p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20250925100942625.png" alt="null"><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469556693-974d32ff-52db-4a95-8d3e-c15688d10775.png" alt="img"></p>
+<p>冒泡排序，思路即将最大值或者最小值根据两两交换，直至换到一边，然后减少个元素进行重复动作</p>
+<p>​                 （核心是存在不存在交换）</p>
+<p>当数组下标用到i+1或者i-1，要考虑一下子边界问题</p>
+<p>选择排序，思路即从未排序的数据中选取最小值，跟i位置交换</p>
+<p>插入排序，将待排序文件中的一个记录按照排序码的大小插入到一个有序序列的适当位置,使得插入后的序列仍然有序。用同样的方法可将所有记录全部插入到有序序列中，完成排序运算。</p>
+<h6 id="算法效率"><a href="#算法效率" class="headerlink" title="算法效率"></a>算法效率</h6><p>时间复杂度：语句总的执行次数  关于 问题规模的函数  记法O(f(n))  f(n)-&gt;次数关于规模的函数</p>
+<p>随着n的增大，f(n)增长最慢的算法为最优算法   常见的时间复杂度 ： O(1)  O(n) O(n^2)   O(logn)</p>
+<p>时间复杂度的推导方式：（核心代码的执行次数）</p>
+<p>1.常数项 化简为 1  2.次数 只保留根问题规模相关的最高项并且去除与 最高项相乘的常数  —–&gt;q求的是平均时间复杂度</p>
+<p>根据当前问题规模，来判断时间复杂度问题</p>
+<p>eg： 一维数组操作：一维数组的数据个数 -&gt;问题规模–&gt;访问数据的总次数(一般遍历的时间复杂度为O(n))</p>
+<h6 id="时间复杂度的排序"><a href="#时间复杂度的排序" class="headerlink" title="时间复杂度的排序"></a>时间复杂度的排序</h6><p><img src="https://cdn.nlark.com/yuque/0/2026/png/66487668/1773469606712-0cfdd07c-6dfb-4b4d-be01-8fc46376ae4f.png" alt="img"></p>
+<p>二分查找的时间复杂度：O(logn)</p>
+<p>空间复杂度：额外开辟的内存空(问题规模相关)，没有额外开辟跟问题规模相关的内存：O(1)</p>
+<p>局部函数周期结束之后，函数内部元素就会被系统回收  -&gt;函数是在栈内存内开辟</p>
+<p>字符串函数，对象为字符串，或者是以’\0’结尾的字符串数组</p>
+<p>字符串没有结尾标记时，如果给的是静态长度，未初始化的默认值，在输出的时候会变成随机值</p>
+<p>char* p 是声明，是指p指针指向某个元素的地址，*p是解引用，即操作，表示获取指向地址中的元素</p>
+<p>strlen求字符串的长度，并且不包含‘\0’元素</p>
+<p>‘\0’以%c打印出来为空字符，以%的打印出来为数字字符</p>
+<p>my_atoi 可以字符串 转整型 eg：“123”-&gt;int 123</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251015102722767.png" alt="null"></p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251015102750220.png" alt="null"></p>
+<p>0x 0000  0000 —&gt;是32位，因为16进制一个位，换算到二进制为8个位，16进制是按4个0划分，8进制是按照3个0在划分，16进制与二进制是4倍的关系，8进制是3倍的关系</p>
+<p>地址不存在负数，所以对于地址而言都是无符号位</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251016111310669.png" alt="null"></p>
+<p>有符号类型和无符号类型的区别，无符号类型只有数值位，没有符号位，范围为0<del>255，有符号类型的有正负符号标记，范围为-128</del>127</p>
+<p>指针不允许去指向一个常量的，并且也不可以采用强转来骗过编译器(给常量一个强转，只能是语法上不报错，但不能如此操作)</p>
+<p>指针变量，一定保存的是相同类型的变量的地址，解引用即获取保存的变量地址中的数据元素</p>
+<p>指针的星号是与变量做结合的，并做以声明，因此在定义的时候要注意。</p>
+<p>野指针（悬挂指针）是指指针指向随机的地址内</p>
+<p>不管是普通变量还是指针变量，没有赋值之前（即初始化），不能直接进行访问，因为随机值可能会出现不能访问的情况</p>
+<p>NULL 在#include&lt;stdio.h&gt;中为定义的一个宏常量0</p>
+<p>指针保存的是谁的地址，则与谁关联</p>
+<p> scanf中输入元素，获取的地址可以是&amp;地址符号，也可以是保存地址符号的指针</p>
+<p>在scanf中double和float两种数据类型有点区别，得区分%lf和%f</p>
+<p>为什么不同类型的指针为什么不能赋值，因为指针加一或者减一都是在加一个单元格(指针类型)，就比如整型加一会加四个字节，eg指针+n  p向后偏移字节 -&gt;sizeof(数据类型)*n</p>
+<p>不同指针类型不能直接赋值，核心原因是指针的 “类型” 不仅代表它存储的是地址，更关联了 “如何解析该地址指向的内存数据”</p>
+<p>函数的封装  形参对实参的修改就是，传指针，解引用</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251016162638978.png" alt="null"></p>
+<p>如图是指一种错误的处理方式，返回的是局部变量数组，作用域的问题，会出现调用其他函数时，将局部值给覆盖掉</p>
+<p>arr[i]和*(arr+i)在一般情况下是互通的，但我们优先会采用数组的方式，数组名为首元素地址，即指针，偏移量对应数组下标</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251016165107106.png" alt="null"></p>
+<p>*arr++,会报错，即表达式那必须是可修改的左值，arr是数组首元素的地址，是一个值  *arr++相当于是10++</p>
+<p>前置++是先自增后取值，后置++是先取值后自增，当和指针运算符结合使用的时候得考虑运算符的优先级</p>
+<p>数组开辟的存储空间是连续的</p>
+<p>b&#x3D;*&amp;a,根据运算符的优先级，先和地址符结合在和星号结合</p>
+<p>数组名是指针，但同时也要考虑数组的大小分配，还要考虑边界越界</p>
+<p>指针为什么不能相加？指针相加没有任何意义，指针相减可以知道间隔几个单元格（即数据类型占据的字节）</p>
+<p>一块连续的内存空间中，求p1和p2的中间地址？ int midindex&#x3D;（p2-p1）&#x2F;2+p1   中间元素值 *(p1+midindex)</p>
+<p>求中间值（left+right）&#x2F;2      （right-left）&#x2F;2+left</p>
+<p>常量的特点，可以使用，但不能修改，常变量，兼容常量和变量的特点，同时常变量可以取地址，但值不能修改，因此不能对常变量进行，传指针，解引用  ，const对于基类型是透明的</p>
+<p>当const修饰指针时，无法修改解引用所指的变量值</p>
+<p>const  int *p 是定义指针类型的变量（是对盘指针解引用获取的数据加锁）  关联哪个变量，哪个变量的值不能改    通过指针不能修改变量的内容的值</p>
+<p> int * const p  修饰的是p本身，p变量的值不能被修改（是对p变量保存的地址变量加锁） 关联哪个变量，哪个变量的地址不能修改</p>
+<p>当用const声明一个常变量 const int a&#x3D;10；就不能声明int* p&#x3D;&amp;a；需写成const  int*p&#x3D;&amp;a；关联到a的值不能被修改</p>
+<p>当全局变量和局部变量命名冲突时，局部变量会采用就近原则</p>
+<p>char  ch[] &#x3D; “hello”; “hello”是以字符串常量的形式存在，指针可以指向字符串常量的首地址，但不能对其进行修改  因此需要定义成const char*ch[]&#x3D;”hello”;</p>
+<p>指针需要存储的是内存地址，不能附以整数常量</p>
+<p>数组和指针的关系，是数组在传参的时候，退化成指针了</p>
+<p>const char *p &#x3D; “hello”; p &#x3D; “world”;  这语句是合法的 ，前一句const修饰的是指针，关联的字符串常量的值不能修改，但是可以修改关联的字符串常量</p>
+<p>typedef关键字可以给数据类型重命名</p>
+<p>项目分为三个文件1.头文件.hpp 写函数声明 2.功能文件.cpp文件,用来实现项目功能 3.测试文件 .test文件，主函数在其中</p>
+<p>在输入缓冲区中，会存在获取换行字符的情况，需要注意一下子，可以用不要返回值的getchar()函数将其覆盖并丢弃掉</p>
+<p>指针可以通过关系运算符作比较</p>
+<p>int **q&#x3D;&amp;p；  q为二级指针 此语句定义声明了一个二级指针q指针指向指针p的 地址。解引用获取p指针保存的内容</p>
+<p>*p+1和 *(p+1)结果是否一致，关键要看运算符的优先级</p>
+<p>#define int_16  short（宏替换） 和typedef short  int_16（重命名） 宏定义是前者代替后者，使用typedef关键字是后者代替前者，都可以进行重命名</p>
+<p>int *p&#x3D;arr   和int ( *p )[]&#x3D;&amp;arr  前者为指针，指向数组；后者为数组指针，二者的区别是指针+1，前面是加单元格，后面是加整个数组</p>
+<p>数组指针： 指向整个数组的指针变量, +1加的是整个数组大小, 不是单元格大小</p>
+<p>char *arr[]&#x3D;{“hello”,”world”,”tulun”} &#x2F;&#x2F;数组中保存的字符串常量的内容不能被改变，但可以更换储存的字符串常量</p>
+<p>函数指针，落脚点为指针，指向一个返回值为int且有参数的函数</p>
+<p>不能取常量的指针地址      不能给本指针变量做赋值</p>
+<p>字符串指针在输出的时候，不需要解引用</p>
+<h1 id="动态内存管理"><a href="#动态内存管理" class="headerlink" title="动态内存管理"></a>动态内存管理</h1><p>int arr[10]此为静态分布，在栈区实现</p>
+<p>内存管理分布</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251028142353822.png" alt="null"></p>
+<p>char* p&#x3D;(char*)malloc(sizeof(int <em>) * 100)  申请了100个单元格(char)  p-&gt;访问首位元素地址  访问第二个数据</em>（p+1）《&#x3D;》p[1]</p>
+<p>malloc  calloc realloc  等几个开辟内存函数，用的是#include的头文件</p>
+<p>malloc的使用，存在成功和失败两种情况，是通过返回值体现的，返回空则申请失败，不为空则申请成功</p>
+<p>free函数，释放内存，但是内存不能重复释放，当指针指向的地址为空是，释放内存会正常退出，当指针没有定义为野指针时，释放内存会崩断运行</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251028154510869.png" alt="null"></p>
+<p>如果在一次释放完成后，将指针置为空（可以预防野指针出现），再次释放不会 出现问题，</p>
+<p>malloc的使用流程</p>
+<p>申请内存， 判断内存是否申请成功， 使用内存 ，释放内存</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251028160707080.png" alt="null"></p>
+<p>realloc 可以进行扩容处理</p>
+<p>扩容有三种情况，第一种为第一次分配内存的地址后，还有足够大的空间，扩容后指针还是指向刚开辟的地址，第二种情况，当第一次分配内存的地址后，没有足够大的空间时，扩容会令开辟一片内存来达成内存扩容，第三种情况则为，扩容内存太大，连续空间不足，扩容失败的情况</p>
+<p>memset()函数可以进行空间置零操作</p>
+<p>不管是开辟内存，或者是扩容内存，使用完内存都得释放内存，防止内存泄漏，释放内存后，一定要置为空</p>
+<p>释放内存要注意，在开辟扩容内存失败的时候，如果开辟内存和扩容内存不是同一个内存，还要释放原有内存，以免内存泄漏</p>
+<p>realloc的函数使用步骤</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251030162659671.png" alt="null"></p>
+<p>内存泄漏：动态申请  若不用该内容  必须free释放掉该内存，不然，内存泄漏</p>
+<p>栈内存什么情况下会被系统回收：free()   程序终止</p>
+<p>堆内存什么情况下会被系统回收：函数调用结束，占用的内存会被系统自动回收    程序终止</p>
+<p>在使用动态内存的时候，一定要多想一步，是否将内存释放      注意！！，若realloc扩容失败，指针指向空，指针指向的原有内存丢失，原有内存无法进行内存释放，会造成内存泄漏，在扩容的时候，尽量用两个指针去分别指向原有内存和扩容内存</p>
+<p><code>malloc</code> 开辟的空间<strong>既不是数组，也不是指针</strong>，而是一块<strong>连续的堆内存块</strong>。我们通过<strong>指针</strong>来访问和管理这块内存，而这块内存可以被当作 “数组” 来使用</p>
+<p>对于野指针，没有访问权限的指针，无法释放，否则系统会崩掉</p>
+<h1 id="结构体"><a href="#结构体" class="headerlink" title="结构体"></a>结构体</h1><p>设计过程如下：</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251104161648829.png" alt="null"></p>
+<p>结构体指针变量&#x3D;&amp;结构体变量，结构体指针变量保存的是结构体变量的地址</p>
+<p>访问结构体采用  .成员 的方式    访问方式 stud.name《》p-&gt;name《》 (*p).name   后者的点的 访问优先级比指针的优先级高  </p>
+<p>在结构体中-&gt;为指向符，有解引用的作用</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20251104183418011.png" alt="null"></p>
+<p>此时的student是一个声明，即类型名，在类型名的后面也可以加指针，即声明一个指针数据类型 eg：Student，*Pstu 声明后，可以定义指针Pstu q；</p>
+<p>在进行访问的时候，p-&gt;name比student.name 要省空间</p>
+<p>结构体对齐，指定对齐值  预处理指令pragma pack()指令为几，则对齐为几的倍数      vs 8  gcc 4</p>
+<p>结构体设计，一般是在头文件中设计，实现功能，也在头文件中实现</p>
+<p>结构体指针变量&#x3D;&#x3D;&#x3D;保存的是结构体变量的地址，结构体指针变量对其解引用后，在访问结构体的成员变量  eg：struct Student *p&#x3D;stud stud.name《》( *p).name《》p-&gt;name,最常用的是前两种</p>
+<p>对于结构体赋值，我们需要用strcpy进行赋值。  -&gt;指向符有解引用的作用</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20260108193225047.png" alt="null"></p>
+<p>通常采用左边定义结构体变量的方法，右边为定义结构体变量并直接赋值的类型</p>
+<p>当结构体变量和结构体指针使用次数很多时，可以重命名定义全局变量的结构体变量或者指针</p>
+<p>对结构体成员进行访问时，采用的是  结构体变量. 成员名</p>
+<p>结构体变量作为函数的形参进行传入的时候，用指针传参比较好，可以省内存，当直接作为变量传形参的时候结构体变量的字节长度为结构体变量的长度，耗费空间一点</p>
+<p>联合体和结构体的区别</p>
+<p><img src="/./C:/Users/MECHREVO/AppData/Roaming/Typora/typora-user-images/image-20260112214023643.png" alt="null"></p>
+<p>枚举是 C 语言提供的一种<strong>用户自定义数据类型</strong>，核心用途是**将一组具有相关意义的「离散常量」命名，用直观的标识符代替无意义的数字</p>
+<p>头文件中定义的是声明，并非定义，为了便利于代码的书写，将项目的函数声明都放在头文件中，在执行程序的时候直接调用头文件就行</p>
+<p>从键盘获取字符串的时候，最后的回车也会被当成换行字符获取到字符串中。容易出现在运行编译中的错误</p>
+]]></content>
       <categories>
-        <category>求职</category>
-        <category>面试</category>
+        <category>学习笔记</category>
+        <category>C++</category>
       </categories>
       <tags>
-        <tag>面试</tag>
+        <tag>C++</tag>
+        <tag>编程基础</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>数据结构与算法</title>
+    <url>/2026/11/06/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84%E4%B8%8E%E7%AE%97%E6%B3%95/</url>
+    <content><![CDATA[<h1 id="leetcode的100题"><a href="#leetcode的100题" class="headerlink" title="leetcode的100题"></a>leetcode的100题</h1><p><strong>总结算法：哈希，双指针，递归，迭代，快慢指针，深度优先搜索，广度优先搜索（二叉树常用），贪心算法，动态规划，分治算法</strong></p>
+<h3 id="相交链表（掌握第一个算法）"><a href="#相交链表（掌握第一个算法）" class="headerlink" title="相交链表（掌握第一个算法）"></a>相交链表（掌握第一个算法）</h3><p>算法一：采用哈希集进行存储数据，先保存一个链表的数据，在通过对比第二个链表结点，如果存在已经被标记的结点，就说明两个链表相交，如果遍历完哈希集合，依旧没有相同结点，则证明没有相交</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) &#123;</span><br><span class="line">        unordered_set&lt;ListNode *&gt; visited;</span><br><span class="line">        ListNode *temp=headA;</span><br><span class="line">        while(temp!=nullptr)//将数据先存入在哈希表中</span><br><span class="line">        &#123;</span><br><span class="line">            visited.insert(temp);</span><br><span class="line">            temp=temp-&gt;next;</span><br><span class="line">        &#125;</span><br><span class="line">        temp =headB;</span><br><span class="line">        while(temp !=nullptr)</span><br><span class="line">        &#123;</span><br><span class="line">            if(visited.count(temp))//遍历第二个单链表，是否存在相同结点</span><br><span class="line">            &#123;</span><br><span class="line">                return temp;</span><br><span class="line">            &#125;</span><br><span class="line">            temp=temp-&gt;next;</span><br><span class="line">        &#125;</span><br><span class="line">        return nullptr;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>算法二：采用双指针的方法，我通过计算链表长度之后，将两个链表的起点一致，然后用两个指针分别遍历两个链表，当两个指针指向同一个结点的时候，返回相交结点。如果没有相交结点，证明两条链表没有相交，返回空</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) &#123;</span><br><span class="line">       if(headA==NULL&amp;&amp;headB==NULL)</span><br><span class="line">      return NULL;</span><br><span class="line">      ListNode *p=headA;//用临时指针来保存原来指针</span><br><span class="line">      ListNode *q=headB;</span><br><span class="line">      int len1=0;</span><br><span class="line">      int len2=0;</span><br><span class="line">       while(p!=NULL)//通过这个临时指针来记录链表长度</span><br><span class="line">       &#123;</span><br><span class="line">         len1++;</span><br><span class="line">         p=p-&gt;next;</span><br><span class="line">       &#125;</span><br><span class="line">       while(q!=NULL)</span><br><span class="line">       &#123;</span><br><span class="line">       len2++;</span><br><span class="line">       q=q-&gt;next;</span><br><span class="line">       &#125;</span><br><span class="line">       if(len1&lt;len2)</span><br><span class="line">       &#123;</span><br><span class="line">         for(int i=0;i&lt;len2-len1;i++)//将两个链表的起点一致</span><br><span class="line">         &#123;</span><br><span class="line">            headB=headB-&gt;next;</span><br><span class="line">         &#125;</span><br><span class="line">       &#125;</span><br><span class="line">       else</span><br><span class="line">       &#123;</span><br><span class="line">        for(int i=0;i&lt;len1-len2;i++)</span><br><span class="line">        &#123;</span><br><span class="line">            headA=headA-&gt;next;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">       &#125;</span><br><span class="line">       while(headA!=NULL)//同时移动两个指针，查看是否存在相交节点</span><br><span class="line">       &#123;</span><br><span class="line">        if(headA==headB)</span><br><span class="line">        &#123;</span><br><span class="line">            return headA;</span><br><span class="line">        &#125;</span><br><span class="line">        headA=headA-&gt;next;</span><br><span class="line">        headB=headB-&gt;next;</span><br><span class="line">       &#125;</span><br><span class="line">       return NULL;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="中序遍历"><a href="#中序遍历" class="headerlink" title="中序遍历"></a>中序遍历</h3><p>方法一：对二叉树进行中序遍历，可以用递归和迭代两种方法，该方法采用的是迭代方法，借助栈来完成算法的实现。</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    vector&lt;int&gt; inorderTraversal(TreeNode* root) &#123;</span><br><span class="line">      vector&lt;int&gt;  res;//用容器定义了一个数组来存储遍历序列</span><br><span class="line">      stack&lt;TreeNode*&gt;  stk;//定义栈来完成中序遍历</span><br><span class="line">      while(root!=nullptr||!stk.empty())  //判断树或者栈是否为空</span><br><span class="line">      &#123;</span><br><span class="line">        while(root!=nullptr)  //根结点不为空，一直访问左子树直到所有左子树进站</span><br><span class="line">        &#123;</span><br><span class="line">            stk.push(root);</span><br><span class="line">            root=root-&gt;left;</span><br><span class="line">        &#125;</span><br><span class="line">        root=stk.top(); //获取栈顶结点，加入数组存储</span><br><span class="line">        stk.pop();//删除栈顶元素</span><br><span class="line">        res.push_back(root-&gt;val); //将获取结点的元素值放入数组存储</span><br><span class="line">        root=root-&gt;right; //遍历右子树</span><br><span class="line">      &#125;</span><br><span class="line">      return res;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>方法二：递归方法，可以通过递归的方式对二叉树进行遍历，需要一个递归的功能函数，和实现递归调用的主函数</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    void Inorder(TreeNode* root,vector&lt;int&gt;&amp; res)</span><br><span class="line">    &#123;</span><br><span class="line">        if(root==nullptr)&#123;</span><br><span class="line">            return;</span><br><span class="line">        &#125;</span><br><span class="line">        Inorder(root-&gt;left,res);</span><br><span class="line">        res.push_back(root-&gt;val);</span><br><span class="line">        Inorder(root-&gt;right,res);</span><br><span class="line">    &#125;</span><br><span class="line">    vector&lt;int&gt; inorderTraversal(TreeNode* root) &#123;</span><br><span class="line">       vector&lt;int&gt; res;</span><br><span class="line">       Inorder(root,res);</span><br><span class="line">       return res;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="反转链表"><a href="#反转链表" class="headerlink" title="反转链表"></a>反转链表</h3><p>采用双指针的方法，对链表进行反转，一个指针保存当前节点，一个指针用来反转，每次对两个结点进行反转，如果有头结点，就从首元结点开始即head-&gt;next开始，反转到最后将首元结点和头结点相接，如果没有头结点就直接从第一个结点，head开始反转</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    ListNode* reverseList(ListNode* head) &#123;</span><br><span class="line">        if(head==NULL)//只有头指针</span><br><span class="line">        &#123;</span><br><span class="line">            return NULL;</span><br><span class="line">        &#125;</span><br><span class="line">        ListNode *pre=NULL;</span><br><span class="line">        ListNode *cur=head;</span><br><span class="line">        ListNode *next;</span><br><span class="line">        while(cur!=NULL)//开始反转</span><br><span class="line">        &#123;</span><br><span class="line">            next=cur-&gt;next;</span><br><span class="line">            cur-&gt;next=pre;</span><br><span class="line">            pre=cur;</span><br><span class="line">            cur=next;</span><br><span class="line">        &#125;</span><br><span class="line">      return pre;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="回文链表"><a href="#回文链表" class="headerlink" title="回文链表"></a>回文链表</h3><p>使用一个数组，先将数据存储起来，然后通过双指针，从开始和末尾对数组进行遍历判断数值是否相同，还有个快慢指针的方法</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    bool isPalindrome(ListNode* head) &#123;</span><br><span class="line">        vector&lt;int&gt; nums;//定义个数组容器</span><br><span class="line">        if(head==nullptr)</span><br><span class="line">        &#123;</span><br><span class="line">            return 0;</span><br><span class="line">        &#125;</span><br><span class="line">        while(head!=nullptr)</span><br><span class="line">        &#123;</span><br><span class="line">            nums.push_back(head-&gt;val);//将链表的val值都存到数组里面</span><br><span class="line">            head=head-&gt;next;</span><br><span class="line">        &#125;</span><br><span class="line">        int low=0;</span><br><span class="line">        int high=nums.size()-1;</span><br><span class="line">        while(low&lt;high)//使用双指针进行首尾对比</span><br><span class="line">        &#123;</span><br><span class="line">            if(nums[low]!=nums[high])&#123;</span><br><span class="line">              return false;</span><br><span class="line">            &#125;</span><br><span class="line">            low++;</span><br><span class="line">            high--;</span><br><span class="line">        &#125;</span><br><span class="line">        return true;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="环形链表"><a href="#环形链表" class="headerlink" title="环形链表"></a>环形链表</h3><p>使用STL标准模板可以中的无序哈希集合，通过集合保存链表中的指针，当有已经出现过的指针再次出现的时候，就是环形链表的产生，区别于此方法，还有个快慢指针</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    bool hasCycle(ListNode *head) &#123;</span><br><span class="line">       unordered_set&lt;ListNode*&gt; seen;</span><br><span class="line">       while(head!=NULL)&#123;</span><br><span class="line">       if(seen.count(head))&#123;</span><br><span class="line">        return true;</span><br><span class="line">       &#125;</span><br><span class="line">       seen.insert(head);</span><br><span class="line">       head =head-&gt;next;</span><br><span class="line">       &#125;</span><br><span class="line">       return false;</span><br><span class="line">        </span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>快慢指针：快指针在前，慢指针在后。存在环的情况下两个会相遇</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    bool hasCycle(ListNode *head) &#123;</span><br><span class="line">      if(head ==NULL||head-&gt;next==NULL)&#123;</span><br><span class="line">            return false;</span><br><span class="line">      &#125;</span><br><span class="line">      ListNode* low=head;</span><br><span class="line">      ListNode* high=head-&gt;next;</span><br><span class="line">      while(low!=high)&#123;</span><br><span class="line">        if(high==NULL||high-&gt;next==NULL)&#123;</span><br><span class="line">            return false;</span><br><span class="line">        &#125;</span><br><span class="line">         low=low-&gt;next;//快指针</span><br><span class="line">         high=high-&gt;next-&gt;next;//慢指针</span><br><span class="line">      &#125;</span><br><span class="line">      return true;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="合并链表"><a href="#合并链表" class="headerlink" title="合并链表"></a>合并链表</h3><p>方法一，创建一个头节点，然后遍历两个链表比较大小，依次插入新创建的头节点后，同时保持指针向后移动，在最后如果有至多一个节点没有插入的话，将其接入到合并链表的末尾</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    ListNode* mergeTwoLists(ListNode* list1, ListNode* list2) &#123;</span><br><span class="line">       ListNode *prehead=new ListNode(-1);//新建头节点</span><br><span class="line">       ListNode* pre=prehead;</span><br><span class="line">        while(list1!=nullptr&amp;&amp;list2!=nullptr)</span><br><span class="line">        &#123;</span><br><span class="line">            if(list1-&gt;val&lt;list2-&gt;val)&#123;</span><br><span class="line">               pre-&gt;next=list1;</span><br><span class="line">               list1=list1-&gt;next;</span><br><span class="line">            &#125;</span><br><span class="line">            else&#123;</span><br><span class="line">                pre-&gt;next=list2;</span><br><span class="line">                list2=list2-&gt;next;</span><br><span class="line">            &#125;</span><br><span class="line">            pre=pre-&gt;next;</span><br><span class="line">        &#125;</span><br><span class="line">        pre-&gt;next=list1==nullptr?list2:list1;//末尾存在剩余</span><br><span class="line">        return prehead-&gt;next;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>方法二，递归方法</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    ListNode* mergeTwoLists(ListNode* l1, ListNode* l2) &#123;</span><br><span class="line">        if (l1 == nullptr) &#123;</span><br><span class="line">            return l2;</span><br><span class="line">        &#125; else if (l2 == nullptr) &#123;</span><br><span class="line">            return l1;</span><br><span class="line">        &#125; else if (l1-&gt;val &lt; l2-&gt;val) &#123;</span><br><span class="line">            l1-&gt;next = mergeTwoLists(l1-&gt;next, l2);//归并排序</span><br><span class="line">            return l1;</span><br><span class="line">        &#125; else &#123;</span><br><span class="line">            l2-&gt;next = mergeTwoLists(l1, l2-&gt;next);</span><br><span class="line">            return l2;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="求二叉树的深度，即高度"><a href="#求二叉树的深度，即高度" class="headerlink" title="求二叉树的深度，即高度"></a>求二叉树的深度，即高度</h3><p>方法一，采用深度优先搜索的方法，通过递归来比较左右子树的高度，在加上根节点</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    int maxDepth(TreeNode* root) &#123;</span><br><span class="line">        if (root == nullptr) return 0;//判断二叉树是否为空</span><br><span class="line">        return max(maxDepth(root-&gt;left), maxDepth(root-&gt;right)) + 1;//递归调用，获取左右子树的树高</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>方法二，采用广度优先算法，借用队列来实现求树的深度，将树的每一次左右子树都进队，获取出队元素，将每一层出队后记录一层树高，最后所有元素出队后，得到二叉树的深度</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    int maxDepth(TreeNode* root) &#123;</span><br><span class="line">        if(root==nullptr)&#123;</span><br><span class="line">            return 0;</span><br><span class="line">        &#125;</span><br><span class="line">       queue&lt;TreeNode*&gt; Q;//队列，存储节点指针</span><br><span class="line">       Q.push(root);</span><br><span class="line">       int ans=0;</span><br><span class="line">       while(!Q.empty())&#123;</span><br><span class="line">         int sz=Q.size();获取队列长度，即每一层元素的个数</span><br><span class="line">         while(sz&gt;0)&#123;</span><br><span class="line">            TreeNode* node=Q.front();Q.pop();//获取队头元素，出队</span><br><span class="line">            if(node-&gt;left)Q.push(node-&gt;left);//将左右子树进队</span><br><span class="line">            if(node-&gt;right)Q.push(node-&gt;right);</span><br><span class="line">            sz-=1;//将记录的每层的队列长度出队</span><br><span class="line">         &#125;</span><br><span class="line">         ans+=1;//深度   即层数加一</span><br><span class="line">       &#125;</span><br><span class="line">       return ans;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="反转二叉树"><a href="#反转二叉树" class="headerlink" title="反转二叉树"></a>反转二叉树</h3><p>方法，取一个临时的结点指针，然后借用这个临时的结点指针，将根结点，左孩子，右孩子进行交换，然后递归调用每个左右子树</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    TreeNode* invertTree(TreeNode* root) &#123;</span><br><span class="line">        if(root==nullptr)&#123;</span><br><span class="line">            return 0;</span><br><span class="line">        &#125;</span><br><span class="line">        TreeNode *tmpNode=root-&gt;left;</span><br><span class="line">        root-&gt;left=root-&gt;right;</span><br><span class="line">        root-&gt;right=tmpNode;</span><br><span class="line">        invertTree(root-&gt;left);</span><br><span class="line">        invertTree(root-&gt;right);</span><br><span class="line">        return root;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="求对称的二叉树"><a href="#求对称的二叉树" class="headerlink" title="求对称的二叉树"></a>求对称的二叉树</h3><p>方法，就是判断树是否为镜像，先判断结点是否对称，在判断结点值是否对称</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    bool ismrrior(TreeNode*left,TreeNode* right)&#123;</span><br><span class="line">        if(left==nullptr&amp;&amp;right==nullptr)&#123;//判断左右子树结点是否为空，都为空就对称</span><br><span class="line">            return true;</span><br><span class="line">        &#125;</span><br><span class="line">        else if(left==nullptr||right==nullptr)&#123;//一个不为空就不对称</span><br><span class="line">            return false;</span><br><span class="line">        &#125;</span><br><span class="line">        return (left-&gt;val==right-&gt;val&amp;&amp;ismrrior(left-&gt;left,right-&gt;right)&amp;&amp;ismrrior(right-&gt;left,left-&gt;right));//保证第二层的两个结点值相等，递归后面结点</span><br><span class="line">    &#125;</span><br><span class="line">    bool isSymmetric(TreeNode* root) &#123;</span><br><span class="line">         return ismrrior(root-&gt;left,root-&gt;right);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="构建二叉搜素树，即构建二叉树"><a href="#构建二叉搜素树，即构建二叉树" class="headerlink" title="构建二叉搜素树，即构建二叉树"></a>构建二叉搜素树，即构建二叉树</h3><p>方法，采用中序遍历，在有序的数组中，先确定中间结点为根结点，最后左右区间都为左右子树</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    TreeNode* helper(vector&lt;int&gt;&amp;nums,int left,int right )&#123;</span><br><span class="line">        if(left&gt;right)&#123;</span><br><span class="line">            return nullptr;</span><br><span class="line">        &#125;</span><br><span class="line">        int mid=(left+right)/2;//中间节点作为根结点</span><br><span class="line">        TreeNode* root=new TreeNode(nums[mid]);//新建根结点</span><br><span class="line">        root-&gt;left=helper(nums,left,mid-1);</span><br><span class="line">        root-&gt;right= helper(nums,mid+1,right);</span><br><span class="line">        return root;</span><br><span class="line">    &#125;</span><br><span class="line">    TreeNode* sortedArrayToBST(vector&lt;int&gt;&amp; nums) &#123;</span><br><span class="line">        return helper(nums,0,nums.size()-1);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="搜索插入位置"><a href="#搜索插入位置" class="headerlink" title="搜索插入位置"></a>搜索插入位置</h3><p>方法，二分查找，通过两个变量来记录下标位置，为left，right 或者low，high ,mid下标为中间位置，每次划分一半区间来搜索元素。</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    int searchInsert(vector&lt;int&gt;&amp; nums, int target) &#123;</span><br><span class="line">       int low=0;</span><br><span class="line">       int high=nums.size()-1;</span><br><span class="line">       while(low&lt;=high)&#123;</span><br><span class="line">        int mid=(low+high)/2;</span><br><span class="line">        if(nums[mid]&lt;target)&#123;</span><br><span class="line">            low=mid+1;</span><br><span class="line">        &#125;</span><br><span class="line">        else&#123;</span><br><span class="line">            high=mid-1;</span><br><span class="line">        &#125;</span><br><span class="line">       &#125;</span><br><span class="line">        return low;</span><br><span class="line">        </span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="求二叉树的直径"><a href="#求二叉树的直径" class="headerlink" title="求二叉树的直径"></a>求二叉树的直径</h3><p>方法，求二叉树的直径类似于求二叉树的深度，直径是指任意结点之间的最长路径。需要达到最长路径需求的会是从叶子结点到另外一个叶子节点的情况，这种情况下，就需要求左右子树的深度。左右子树的深度和的最大值就是二叉树的路径。路径长度即边数，同时也是路径上结点的个数减一</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    int ans=0;//全局变量用来记录长度</span><br><span class="line">    int depth(TreeNode* root)&#123;  //求深度函数</span><br><span class="line">    if(root==NULL)&#123;</span><br><span class="line">       return 0;</span><br><span class="line">    &#125;</span><br><span class="line">    int left=depth(root-&gt;left);</span><br><span class="line">    int right=depth(root-&gt;right);//此时的left和right都是左右子树的深度</span><br><span class="line">    ans=max(ans,left+right+1);//更新ans的值，ans存的是结点的数量</span><br><span class="line">    reutrn max(left,right)+1;//返回最大子树</span><br><span class="line">    &#125;</span><br><span class="line">    int diameterOfBinaryTree(TreeNode* root) &#123;</span><br><span class="line">    depth(root);</span><br><span class="line">    return ans-1;//边数等于结点数减一</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h3 id="买卖股票的最佳时机"><a href="#买卖股票的最佳时机" class="headerlink" title="买卖股票的最佳时机"></a>买卖股票的最佳时机</h3><p>方法，暴力解法，直接求出任意两个元素的差值，求最大值</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    int maxProfit(vector&lt;int&gt;&amp; prices) &#123;</span><br><span class="line">        int n=(int)prices.size();</span><br><span class="line">        int ans=0;</span><br><span class="line">        for(int i=0;i&lt;n;i++)&#123;</span><br><span class="line">            for(int j=i+1;j&lt;n;j++)&#123;</span><br><span class="line">                ans=max(ans,prices[j]-prices[i]);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        return ans;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>方法二，贪心算法：求得局部最优解，</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">class Solution &#123;</span><br><span class="line">public:</span><br><span class="line">    int maxProfit(vector&lt;int&gt;&amp; prices) &#123;</span><br><span class="line">        int minprice=INT_MAX;//找最小的价格</span><br><span class="line">        int maxprofit=0;//最大收益</span><br><span class="line">        for(int i=0;i&lt;prices.size();i++)&#123;</span><br><span class="line">        if(prices[i]&lt;minprice)&#123;//寻找最低的价格来扩大利润</span><br><span class="line">        minprice=prices[i];</span><br><span class="line">        &#125;</span><br><span class="line">        int profit=prices[i]-minprice;//计算差价</span><br><span class="line">        if(profit&gt;maxprofit)&#123;</span><br><span class="line">        maxprofit=profit;//寻找最大利润</span><br><span class="line">        &#125;</span><br><span class="line">        &#125;</span><br><span class="line">        return maxprofit;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+]]></content>
+      <categories>
+        <category>学习笔记</category>
+        <category>算法</category>
+      </categories>
+      <tags>
+        <tag>算法</tag>
+        <tag>LeetCode</tag>
       </tags>
   </entry>
   <entry>
@@ -1123,6 +1111,18 @@
         <tag>C++</tag>
         <tag>高并发</tag>
         <tag>项目</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>面试经验</title>
+    <url>/2026/11/28/%E9%9D%A2%E8%AF%95%E7%BB%8F%E9%AA%8C/</url>
+    <content><![CDATA[]]></content>
+      <categories>
+        <category>求职</category>
+        <category>面试</category>
+      </categories>
+      <tags>
+        <tag>面试</tag>
       </tags>
   </entry>
   <entry>
